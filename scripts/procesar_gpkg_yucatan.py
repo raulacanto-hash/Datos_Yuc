@@ -62,7 +62,7 @@ YUCATAN_MUN_NAMES = {
 def pct(num, den):
     if not den or den <= 0 or num is None:
         return 0.0
-    return round((num / den) * 100.0, 1)
+    return round(min(100.0, (num / den) * 100.0), 1)
 
 
 def fmt_int(n):
@@ -710,7 +710,7 @@ def build_indicators(mun_data, regiones_gj, rezago_global):
                     "axisId": "demografia",
                     "badge": f"{pct(tot_pnacoe, tot_pob)}% nació fuera del estado",
                     "title": "Atracción migratoria y población nacida en otra entidad",
-                    "narrative": f"En Yucatán residen {fmt_int(tot_pnacoe)} personas nacidas en otra entidad federativa ({pct(tot_pnacoe, tot_pob)}%) y {fmt_int(tot_pres15)} habitantes que vivían en otro estado en 2015 ({pct(tot_pres15, tot_pob)}%). El fenómeno se concentra en la {{Zona Metropolitana*}} de Mérida y el litoral costero.",
+                    "narrative": f"En Yucatán residen {fmt_int(tot_pnacoe)} personas nacidas en otra entidad federativa ({pct(tot_pnacoe, tot_pob)}%) y {fmt_int(tot_pres15)} habitantes que vivían en otro estado en 2015 ({pct(tot_pres15, tot_pob)}%). El fenómeno se concentra en la {{{{Zona Metropolitana*}}}} de Mérida y el litoral costero.",
                     "kpiValue": fmt_int(tot_pnacoe),
                     "kpiUnit": f"personas nacidas en otra entidad (PNACOE · {pct(tot_pnacoe, tot_pob)}%)",
                     "municipalField": "PNACOE_PCT",
@@ -892,7 +892,7 @@ def build_indicators(mun_data, regiones_gj, rezago_global):
                     "axisId": "territorio",
                     "badge": f"{fmt_int(tot_agebs)} AGEB · {fmt_int(tot_sec)} secciones",
                     "title": "Desagregación territorial: manzanas, AGEB y secciones",
-                    "narrative": f"La cartografía base integra {fmt_int(tot_mza)} manzanas ({fmt_int(tot_mza_urb)} urbanas y {fmt_int(tot_mza_rur)} rurales), {fmt_int(tot_agebs)} {{AGEB*}} urbanas y {fmt_int(tot_sec)} secciones electorales agrupadas en {len(df_rows)} distritos federales.",
+                    "narrative": f"La cartografía base integra {fmt_int(tot_mza)} manzanas ({fmt_int(tot_mza_urb)} urbanas y {fmt_int(tot_mza_rur)} rurales), {fmt_int(tot_agebs)} {{{{AGEB*}}}} urbanas y {fmt_int(tot_sec)} secciones electorales agrupadas en {len(df_rows)} distritos federales.",
                     "kpiValue": fmt_int(tot_mza),
                     "kpiUnit": f"manzanas georreferenciadas ({fmt_int(tot_agebs)} AGEB urbanas)",
                     "municipalField": "MANZANAS_TOT",
@@ -927,7 +927,7 @@ def build_indicators(mun_data, regiones_gj, rezago_global):
                     "axisId": "rezago",
                     "badge": f"{fmt_int(rez_alto + rez_muy_alto)} AGEB en Alto / Muy alto",
                     "title": "Grado de Rezago Social en AGEB urbanas",
-                    "narrative": f"De las {fmt_int(tot_agebs)} {{AGEB*}} urbanas clasificadas por {{CONEVAL*}} en Yucatán, {fmt_int(rez_muy_alto)} presentan grado Muy alto ({pct(rez_muy_alto, rez_valid)}%) y {fmt_int(rez_alto)} grado Alto ({pct(rez_alto, rez_valid)}%). En contraste, {fmt_int(rez_muy_bajo + rez_bajo)} AGEB ({pct(rez_muy_bajo + rez_bajo, rez_valid)}%) se ubican en rezago Bajo o Muy bajo.",
+                    "narrative": f"De las {fmt_int(tot_agebs)} {{{{AGEB*}}}} urbanas clasificadas por {{{{CONEVAL*}}}} en Yucatán, {fmt_int(rez_muy_alto)} presentan grado Muy alto ({pct(rez_muy_alto, rez_valid)}%) y {fmt_int(rez_alto)} grado Alto ({pct(rez_alto, rez_valid)}%). En contraste, {fmt_int(rez_muy_bajo + rez_bajo)} AGEB ({pct(rez_muy_bajo + rez_bajo, rez_valid)}%) se ubican en rezago Bajo o Muy bajo.",
                     "kpiValue": f"{pct(rez_alto + rez_muy_alto, rez_valid)}%",
                     "kpiUnit": f"de las AGEB urbanas en rezago Alto o Muy alto ({fmt_int(rez_alto + rez_muy_alto)} de {fmt_int(rez_valid)})",
                     "municipalField": "REZAGO_ALTO_PCT",
@@ -1000,7 +1000,7 @@ def build_indicators(mun_data, regiones_gj, rezago_global):
                     "axisId": "bienestar",
                     "badge": f"Mujeres {esc_f_est} · Hombres {esc_m_est} años",
                     "title": "Grado promedio de escolaridad por municipio",
-                    "narrative": f"La población de 15 años y más en Yucatán alcanza un {{Grado de escolaridad*}} ponderado de {esc_est} años ({esc_f_est} en mujeres y {esc_m_est} en hombres). La diferencia entre los municipios metropolitanos y los rurales supera los 4 años de escolaridad.",
+                    "narrative": f"La población de 15 años y más en Yucatán alcanza un {{{{Grado de escolaridad*}}}} ponderado de {esc_est} años ({esc_f_est} en mujeres y {esc_m_est} en hombres). La diferencia entre los municipios metropolitanos y los rurales supera los 4 años de escolaridad.",
                     "kpiValue": f"{esc_est}",
                     "kpiUnit": "años promedio de escolaridad (GRAPROES, 15+ años)",
                     "municipalField": "GRAPROES",
@@ -1070,7 +1070,7 @@ def build_indicators(mun_data, regiones_gj, rezago_global):
                     "axisId": "economia",
                     "badge": f"{pct(tot_ocup, tot_pea)}% tasa de ocupación",
                     "title": "Población Económicamente Activa (PEA)",
-                    "narrative": f"En las manzanas censales de Yucatán la {{PEA*}} asciende a {fmt_int(tot_pea)} personas ({pct(tot_pea, tot_p15)}% de la población de 15 años y más), con {fmt_int(tot_ocup)} personas ocupadas ({pct(tot_ocup, tot_pea)}% de ocupación).",
+                    "narrative": f"En las manzanas censales de Yucatán la {{{{PEA*}}}} asciende a {fmt_int(tot_pea)} personas ({pct(tot_pea, tot_p15)}% de la población de 15 años y más), con {fmt_int(tot_ocup)} personas ocupadas ({pct(tot_ocup, tot_pea)}% de ocupación).",
                     "kpiValue": fmt_int(tot_pea),
                     "kpiUnit": f"personas económicamente activas ({pct(tot_ocup, tot_pea)}% ocupadas)",
                     "municipalField": "PEA_PCT",
