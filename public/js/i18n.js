@@ -19,7 +19,7 @@ export const TRANSLATIONS = {
     heroDesc:
       'Los temas reúnen indicadores del <strong>INEGI</strong> (Censo de Población y Vivienda 2020 y Marco Geoestadístico), CONAPO, INAH y fuentes oficiales estatales. Recórrelos <em>eje por eje</em> a nivel estatal o filtra por municipio.',
     scopeLabel: 'ÁMBITO TERRITORIAL',
-    scopeStateOption: 'Todo el estado de Yucatán (Estatal)',
+    scopeStateOption: 'Todo Yucatán (106 mun.)',
     scopeReset: 'Ver estatal',
     topicsWord: 'TEMAS',
     axisPrefix: 'EJE',
@@ -48,7 +48,7 @@ export const TRANSLATIONS = {
     mapOpacity: 'OPACIDAD DE CAPA',
     mapDownloadLayer: 'Descargar capas GeoJSON',
     mapLayersBtn: 'Capas',
-    baseVector: 'Vector',
+    baseVector: 'Mapa',
     baseLight: 'Claro',
     baseDark: 'Oscuro',
     baseSat: 'Satélite',

@@ -1218,6 +1218,7 @@ button {
 
 /* 1. Search Card (White Pill + Forest Green "Ir" button) */
 .dock-search-card {
+  flex-shrink: 0;
   background: #ffffff;
   border-radius: 12px;
   padding: 6px 6px 6px 14px;
@@ -1256,6 +1257,7 @@ button {
 
 /* Collapsible White Dock Cards */
 .dock-card {
+  flex-shrink: 0;
   background: #ffffff;
   border-radius: 14px;
   box-shadow: var(--shadow-float);
