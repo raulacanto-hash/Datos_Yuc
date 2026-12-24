@@ -100,7 +100,30 @@ function renderAxesNav() {
   });
 }
 
+function updateHeroKpiStrip() {
+  const mun = getSelectedMunObj();
+  const pobEl = document.getElementById('hkpi-pob');
+  const vivEl = document.getElementById('hkpi-viv');
+  const escEl = document.getElementById('hkpi-esc');
+  const mayaEl = document.getElementById('hkpi-maya');
+  if (!pobEl) return;
+
+  if (mun) {
+    pobEl.textContent = Number(mun.POBTOT || 0).toLocaleString('es-MX');
+    vivEl.textContent = Number(mun.TVIVPARHAB || 0).toLocaleString('es-MX');
+    escEl.textContent = `${Number(mun.GRAPROES || 0).toFixed(1)} años`;
+    mayaEl.textContent = `${Number(mun.MAYA_PCT || 0).toFixed(1)}%`;
+  } else {
+    const meta = state.indicators?.meta || {};
+    pobEl.textContent = Number(meta.totalPoblacion || 2320898).toLocaleString('es-MX');
+    vivEl.textContent = Number(meta.totalViviendas || 658085).toLocaleString('es-MX');
+    escEl.textContent = '9.6 años';
+    mayaEl.textContent = '23.7%';
+  }
+}
+
 function renderActiveAxis() {
+  updateHeroKpiStrip();
   const axes = state.indicators.axes;
   const axisIdx = Math.max(
     0,

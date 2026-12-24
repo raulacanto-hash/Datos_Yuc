@@ -2,10 +2,10 @@ const THEMATIC_LAYERS = [
   {
     id: 'pob_total',
     field: 'POBTOT',
-    label: 'Población censada (2020)',
+    label: 'Población total (2020)',
     unit: 'hab.',
-    breaks: [3000, 8000, 20000, 50000],
-    palette: ['#EFE8DC', '#D8B994', '#BA8654', '#8F5B2E', '#5A3416'],
+    breaks: [4000, 10000, 25000, 60000],
+    palette: ['#E6F3F0', '#A8DCD0', '#54BAA4', '#168772', '#0B4D42'],
     format: (v) => Number(v || 0).toLocaleString('es-MX'),
   },
   {
@@ -14,7 +14,7 @@ const THEMATIC_LAYERS = [
     label: 'AGEB en Rezago Social Alto / Muy alto (%)',
     unit: '%',
     breaks: [20, 45, 70, 90],
-    palette: ['#E8F3EE', '#A9D2BE', '#E5BC67', '#D96B43', '#892E18'],
+    palette: ['#E8F4F0', '#A4D4C5', '#F2C063', '#D96B43', '#9E2A2B'],
     format: (v) => `${Number(v || 0).toFixed(1)}%`,
   },
   {
@@ -23,7 +23,7 @@ const THEMATIC_LAYERS = [
     label: 'Hablantes de lengua maya (%)',
     unit: '%',
     breaks: [15, 30, 50, 70],
-    palette: ['#F4E8EE', '#DFB6CA', '#C37CA0', '#9E4773', '#6E244A'],
+    palette: ['#F7EAF0', '#E4B7CB', '#C97B9F', '#9B365C', '#621B37'],
     format: (v) => `${Number(v || 0).toFixed(1)}%`,
   },
   {
@@ -32,7 +32,7 @@ const THEMATIC_LAYERS = [
     label: 'Grado promedio de escolaridad (años)',
     unit: 'años',
     breaks: [7.2, 7.9, 8.6, 9.6],
-    palette: ['#E9EEF5', '#BCCAE0', '#879EC4', '#5571A0', '#2E446E'],
+    palette: ['#EAF0F7', '#B9CDE5', '#7EA3CE', '#3B5B8A', '#1E3457'],
     format: (v) => `${Number(v || 0).toFixed(1)} años`,
   },
   {
@@ -41,7 +41,7 @@ const THEMATIC_LAYERS = [
     label: 'Viviendas con internet (%)',
     unit: '%',
     breaks: [15, 25, 38, 52],
-    palette: ['#E5F2EE', '#B1DACF', '#6EB8A8', '#338C7B', '#145C4F'],
+    palette: ['#E4F3F6', '#A7D7E3', '#5DB4C9', '#1F8199', '#0D4B5C'],
     format: (v) => `${Number(v || 0).toFixed(1)}%`,
   },
   {
@@ -49,9 +49,18 @@ const THEMATIC_LAYERS = [
     field: 'TVIVPARHAB',
     label: 'Viviendas particulares habitadas',
     unit: 'viv.',
-    breaks: [800, 2000, 5000, 15000],
-    palette: ['#F5EFE2', '#E5CF9F', '#D0A65B', '#A87828', '#734E10'],
+    breaks: [1000, 2500, 6000, 18000],
+    palette: ['#FDF3E6', '#F4D4A7', '#E6A858', '#C96A2B', '#843D12'],
     format: (v) => Number(v || 0).toLocaleString('es-MX'),
+  },
+  {
+    id: 'auto',
+    field: 'AUTO_PCT',
+    label: 'Viviendas con automóvil (%)',
+    unit: '%',
+    breaks: [12, 20, 30, 45],
+    palette: ['#E8F1F8', '#B3D1EB', '#6EA6DA', '#2176AE', '#0F456B'],
+    format: (v) => `${Number(v || 0).toFixed(1)}%`,
   },
   {
     id: 'agua',
@@ -59,7 +68,7 @@ const THEMATIC_LAYERS = [
     label: 'Viviendas con agua entubada (%)',
     unit: '%',
     breaks: [90, 94, 96.5, 98],
-    palette: ['#E8F3F7', '#B2D8E6', '#6DB5D1', '#2E89B0', '#125675'],
+    palette: ['#E6F3F7', '#AED8E6', '#67B5D1', '#2684A8', '#114F69'],
     format: (v) => `${Number(v || 0).toFixed(1)}%`,
   },
   {
@@ -68,7 +77,7 @@ const THEMATIC_LAYERS = [
     label: 'Afiliación a servicios de salud (%)',
     unit: '%',
     breaks: [70, 76, 82, 88],
-    palette: ['#EDF1F7', '#C2CFE4', '#8FA6CC', '#5A76A8', '#334C7A'],
+    palette: ['#EDF1F7', '#C0CFE5', '#89A3CB', '#3B5B8A', '#1E3559'],
     format: (v) => `${Number(v || 0).toFixed(1)}%`,
   },
   {
@@ -77,7 +86,7 @@ const THEMATIC_LAYERS = [
     label: 'Participación económica PEA (%)',
     unit: '%',
     breaks: [54, 60, 65, 70],
-    palette: ['#F5F0E3', '#E3D1A1', '#C8AC5E', '#9C7E2B', '#6A5212'],
+    palette: ['#FBF3E4', '#F0D59D', '#DFAD4F', '#B87214', '#744406'],
     format: (v) => `${Number(v || 0).toFixed(1)}%`,
   },
   {
@@ -86,7 +95,7 @@ const THEMATIC_LAYERS = [
     label: 'Nacidos en otra entidad (%)',
     unit: '%',
     breaks: [2, 5, 10, 18],
-    palette: ['#F7EFE8', '#E9C6A8', '#D99464', '#B96231', '#7A3814'],
+    palette: ['#F9EFE8', '#ECC5A8', '#DC905F', '#B85A28', '#75310E'],
     format: (v) => `${Number(v || 0).toFixed(1)}%`,
   },
   {
@@ -95,7 +104,7 @@ const THEMATIC_LAYERS = [
     label: 'Hogares con jefatura femenina (%)',
     unit: '%',
     breaks: [20, 25, 30, 35],
-    palette: ['#F5ECF3', '#DFBBD8', '#C084B5', '#964E8A', '#63265A'],
+    palette: ['#F6ECF4', '#DFB9D7', '#BE7FB2', '#8F4683', '#5A2152'],
     format: (v) => `${Number(v || 0).toFixed(1)}%`,
   },
   {
@@ -104,7 +113,7 @@ const THEMATIC_LAYERS = [
     label: 'Población con discapacidad (%)',
     unit: '%',
     breaks: [4.5, 6.0, 7.5, 9.5],
-    palette: ['#EDF2F4', '#BED2DC', '#84A8BA', '#4A788E', '#214A5E'],
+    palette: ['#ECF3F5', '#BCD3DC', '#80AAB9', '#41778B', '#1C4859'],
     format: (v) => `${Number(v || 0).toFixed(1)}%`,
   },
   {
@@ -113,18 +122,18 @@ const THEMATIC_LAYERS = [
     label: 'Densidad poblacional (hab/km²)',
     unit: 'hab/km²',
     breaks: [15, 35, 75, 200],
-    palette: ['#E7F2EC', '#B0D9C3', '#6CB892', '#2E9163', '#125E3B'],
+    palette: ['#E6F3EE', '#A9DAC6', '#60B896', '#1E7E5B', '#0D4A34'],
     format: (v) => `${Number(v || 0).toLocaleString('es-MX')} hab/km²`,
   },
 ];
 
 const REZAGO_COLORS = {
-  'Muy alto': '#892E18',
-  Alto: '#D95D48',
-  Medio: '#E0A526',
-  Bajo: '#4F9A8A',
-  'Muy bajo': '#1B8A5A',
-  'Sin dato': '#A8A49B',
+  'Muy alto': '#9E2A2B',
+  Alto: '#D96B43',
+  Medio: '#D4831A',
+  Bajo: '#3A9D8F',
+  'Muy bajo': '#0E8A72',
+  'Sin dato': '#9BA8AB',
 };
 
 const COLORBLIND_SCALE = ['#EFF3FF', '#BDD7E7', '#6BAED6', '#E66101', '#993404'];
@@ -222,7 +231,7 @@ export class TerritoryMap {
 
   getColorForValue(val, thematic) {
     const colors = this.getScaleColors(thematic);
-    if (val === null || val === undefined || Number.isNaN(Number(val))) return '#DCD8CE';
+    if (val === null || val === undefined || Number.isNaN(Number(val))) return '#D6DFDD';
     const num = Number(val);
     const b = thematic.breaks;
     if (num <= b[0]) return colors[0];
@@ -248,7 +257,7 @@ export class TerritoryMap {
           fillColor: this.getColorForValue(val, thematic),
           weight: isSelected ? 2.8 : 0.85,
           opacity: 1,
-          color: isSelected ? '#1A1916' : 'rgba(26,25,22,0.45)',
+          color: isSelected ? '#0C262B' : 'rgba(12,38,43,0.42)',
           fillOpacity: this.opacity,
         };
       },
@@ -261,7 +270,7 @@ export class TerritoryMap {
         );
         layer.on({
           mouseover: (e) => {
-            e.target.setStyle({ weight: 2.2, color: '#1A1916' });
+            e.target.setStyle({ weight: 2.2, color: '#0C262B' });
             if (e.target.bringToFront) e.target.bringToFront();
           },
           mouseout: (e) => {
@@ -274,7 +283,6 @@ export class TerritoryMap {
       },
     }).addTo(this.map);
 
-    // Mantener capas superpuestas por encima de municipios
     for (const overlay of this.overlayLayers.values()) {
       if (this.map.hasLayer(overlay) && overlay.bringToFront) {
         overlay.bringToFront();
@@ -376,8 +384,8 @@ export class TerritoryMap {
         style: (feature) => {
           const rez = feature.properties?.REZAGO || 'Sin dato';
           return {
-            fillColor: REZAGO_COLORS[rez] || '#A8A49B',
-            color: 'rgba(26,25,22,0.45)',
+            fillColor: REZAGO_COLORS[rez] || '#9BA8AB',
+            color: 'rgba(12,38,43,0.45)',
             weight: 0.6,
             fillOpacity: 0.85,
           };
@@ -392,46 +400,30 @@ export class TerritoryMap {
           );
         },
       }).addTo(this.map);
+    } else if (layerId === 'zmm_2026') {
+      layer = L.geoJSON(geo, {
+        interactive: false,
+        style: () => ({
+          color: '#D4831A',
+          weight: 2.6,
+          fillColor: '#F2A83B',
+          fillOpacity: 0.12,
+        }),
+      }).addTo(this.map);
     } else if (layerId === 'regiones_yucatan') {
       layer = L.geoJSON(geo, {
         interactive: false,
         style: () => ({
-          color: '#1A1916',
+          color: '#0C262B',
           weight: 2.2,
           dashArray: '5 4',
           fill: false,
         }),
       }).addTo(this.map);
-    } else if (layerId === 'secciones_ine') {
-      layer = L.geoJSON(geo, {
-        style: () => ({
-          color: '#2E446E',
-          weight: 1.0,
-          fillColor: '#495878',
-          fillOpacity: 0.1,
-        }),
-        onEachFeature: (feature, lyr) => {
-          const p = feature.properties || {};
-          lyr.bindTooltip(
-            `<strong>Sección ${p.SECCION} · ${p.MUNICIPIO}</strong><br/>` +
-              `<span style="font-family:JetBrains Mono,monospace;font-size:11px">DF ${p.DISTRITO_F} · DL ${p.DISTRITO_L}<br/>` +
-              `Pob. 18+: ${Number(p.P_18YMAS || 0).toLocaleString('es-MX')} · Pob. tot: ${Number(p.POBTOT || 0).toLocaleString('es-MX')}</span>`,
-            { sticky: true, direction: 'top' }
-          );
-        },
-      }).addTo(this.map);
     } else {
       layer = L.geoJSON(geo, {
-        pointToLayer: (_feature, latlng) =>
-          L.circleMarker(latlng, {
-            radius: 5.5,
-            fillColor: '#D95D48',
-            color: '#1A1916',
-            weight: 1.2,
-            fillOpacity: 0.88,
-          }),
         style: () => ({
-          color: '#1A1916',
+          color: '#0C262B',
           weight: 1.8,
           fillOpacity: 0.12,
         }),
@@ -453,9 +445,9 @@ export class TerritoryMap {
     if (cfg) {
       this.tileLayer = L.tileLayer(cfg.url, { attribution: cfg.attribution, maxZoom: 18 }).addTo(this.map);
       this.tileLayer.bringToBack();
-      stage.style.background = key === 'dark' ? '#1c1c1c' : '#ede9df';
+      stage.style.background = key === 'dark' ? '#141d1f' : '#e7eeec';
     } else {
-      stage.style.background = '#ede9df';
+      stage.style.background = '#e7eeec';
     }
     document.querySelectorAll('.basemap-btn').forEach((b) => {
       b.classList.toggle('is-active', b.dataset.basemap === key);
@@ -523,9 +515,10 @@ export class TerritoryMap {
 
     const panel = document.getElementById('map-inspector');
     panel.hidden = false;
-    document.getElementById('insp-cvegeo').textContent = `CVEGEO ${props.CVEGEO || '31'} · ${props.AREA_KM2 || 0} km²`;
+    const zmmTag = props.EN_ZMM ? ' · ZMM' : '';
+    document.getElementById('insp-cvegeo').textContent = `CVEGEO ${props.CVEGEO || '31'} · ${props.AREA_KM2 || 0} km²${zmmTag}`;
     document.getElementById('insp-name').textContent = props.NOMGEO || 'Municipio';
-    document.getElementById('insp-region').textContent = `Región ${props.REGION || 'Yucatán'} · ${props.AGEBS_TOT || 0} AGEB · ${props.SECCIONES_INE || 0} sec.`;
+    document.getElementById('insp-region').textContent = `Región ${props.REGION || 'Yucatán'} · ${props.LOCALIDADES || 0} loc. · ${props.AGEBS_TOT || 0} AGEB`;
 
     const stats = [
       { label: 'Población 2020', val: Number(props.POBTOT || 0).toLocaleString('es-MX') },
