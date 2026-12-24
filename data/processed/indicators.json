@@ -1,0 +1,1660 @@
+{
+  "meta": {
+    "stateName": "Yucatán",
+    "cveEnt": "31",
+    "totalMunicipiosOficial": 106,
+    "loadedMunicipios": 28,
+    "sourceMode": "muestra",
+    "updatedAt": "2026-12-24T15:00:48.035Z"
+  },
+  "municipalities": [
+    {
+      "CVEGEO": "31050",
+      "CVE_MUN": "050",
+      "NOMGEO": "Mérida",
+      "REGION": "Noroeste (ZM Mérida)",
+      "POBTOT": 995129,
+      "POB2010": 830732,
+      "CREC_10_20": 19.8,
+      "MAYA_PCT": 10.6,
+      "GRAPROES": 11.4,
+      "TVIVPARHAB": 300161,
+      "INTERNET_PCT": 74.2,
+      "AGUA_PCT": 98.4,
+      "DRENAJE_PCT": 96.5,
+      "SALUD_PCT": 77.8,
+      "PEA_PCT": 64.9,
+      "DENSIDAD": 1126.4
+    },
+    {
+      "CVEGEO": "31041",
+      "CVE_MUN": "041",
+      "NOMGEO": "Kanasín",
+      "REGION": "Noroeste (ZM Mérida)",
+      "POBTOT": 141939,
+      "POB2010": 78709,
+      "CREC_10_20": 80.3,
+      "MAYA_PCT": 18.2,
+      "GRAPROES": 9.7,
+      "TVIVPARHAB": 40560,
+      "INTERNET_PCT": 61.3,
+      "AGUA_PCT": 96.8,
+      "DRENAJE_PCT": 93.1,
+      "SALUD_PCT": 73.1,
+      "PEA_PCT": 65.8,
+      "DENSIDAD": 1388.8
+    },
+    {
+      "CVEGEO": "31101",
+      "CVE_MUN": "101",
+      "NOMGEO": "Umán",
+      "REGION": "Noroeste (ZM Mérida)",
+      "POBTOT": 69147,
+      "POB2010": 50993,
+      "CREC_10_20": 35.6,
+      "MAYA_PCT": 20.4,
+      "GRAPROES": 9.5,
+      "TVIVPARHAB": 19480,
+      "INTERNET_PCT": 55.8,
+      "AGUA_PCT": 96.4,
+      "DRENAJE_PCT": 91.2,
+      "SALUD_PCT": 76.2,
+      "PEA_PCT": 64.1,
+      "DENSIDAD": 195.2
+    },
+    {
+      "CVEGEO": "31059",
+      "CVE_MUN": "059",
+      "NOMGEO": "Progreso",
+      "REGION": "Litoral Centro",
+      "POBTOT": 66008,
+      "POB2010": 53958,
+      "CREC_10_20": 22.3,
+      "MAYA_PCT": 7.9,
+      "GRAPROES": 9.9,
+      "TVIVPARHAB": 19870,
+      "INTERNET_PCT": 65.4,
+      "AGUA_PCT": 97.6,
+      "DRENAJE_PCT": 94.8,
+      "SALUD_PCT": 74.5,
+      "PEA_PCT": 63.2,
+      "DENSIDAD": 153.4
+    },
+    {
+      "CVEGEO": "31013",
+      "CVE_MUN": "013",
+      "NOMGEO": "Conkal",
+      "REGION": "Noroeste (ZM Mérida)",
+      "POBTOT": 16671,
+      "POB2010": 9143,
+      "CREC_10_20": 82.3,
+      "MAYA_PCT": 12.8,
+      "GRAPROES": 10.9,
+      "TVIVPARHAB": 5120,
+      "INTERNET_PCT": 70.5,
+      "AGUA_PCT": 98.1,
+      "DRENAJE_PCT": 95.3,
+      "SALUD_PCT": 79.4,
+      "PEA_PCT": 64.7,
+      "DENSIDAD": 263.4
+    },
+    {
+      "CVEGEO": "31038",
+      "CVE_MUN": "038",
+      "NOMGEO": "Hunucmá",
+      "REGION": "Poniente",
+      "POBTOT": 35137,
+      "POB2010": 30731,
+      "CREC_10_20": 14.3,
+      "MAYA_PCT": 22.9,
+      "GRAPROES": 8.6,
+      "TVIVPARHAB": 9240,
+      "INTERNET_PCT": 44.1,
+      "AGUA_PCT": 95.2,
+      "DRENAJE_PCT": 84.5,
+      "SALUD_PCT": 74.8,
+      "PEA_PCT": 60.5,
+      "DENSIDAD": 41.8
+    },
+    {
+      "CVEGEO": "31011",
+      "CVE_MUN": "011",
+      "NOMGEO": "Celestún",
+      "REGION": "Poniente",
+      "POBTOT": 8389,
+      "POB2010": 6831,
+      "CREC_10_20": 22.8,
+      "MAYA_PCT": 11.4,
+      "GRAPROES": 7.9,
+      "TVIVPARHAB": 2290,
+      "INTERNET_PCT": 36.2,
+      "AGUA_PCT": 92.8,
+      "DRENAJE_PCT": 86.1,
+      "SALUD_PCT": 68.4,
+      "PEA_PCT": 61.9,
+      "DENSIDAD": 14
+    },
+    {
+      "CVEGEO": "31048",
+      "CVE_MUN": "048",
+      "NOMGEO": "Maxcanú",
+      "REGION": "Poniente",
+      "POBTOT": 23991,
+      "POB2010": 21704,
+      "CREC_10_20": 10.5,
+      "MAYA_PCT": 46.8,
+      "GRAPROES": 8.1,
+      "TVIVPARHAB": 5980,
+      "INTERNET_PCT": 29.4,
+      "AGUA_PCT": 94.1,
+      "DRENAJE_PCT": 71.8,
+      "SALUD_PCT": 76.1,
+      "PEA_PCT": 56.8,
+      "DENSIDAD": 26.3
+    },
+    {
+      "CVEGEO": "31033",
+      "CVE_MUN": "033",
+      "NOMGEO": "Halachó",
+      "REGION": "Poniente",
+      "POBTOT": 21255,
+      "POB2010": 19072,
+      "CREC_10_20": 11.4,
+      "MAYA_PCT": 52.3,
+      "GRAPROES": 8.2,
+      "TVIVPARHAB": 5340,
+      "INTERNET_PCT": 31.8,
+      "AGUA_PCT": 94.7,
+      "DRENAJE_PCT": 73.2,
+      "SALUD_PCT": 77.9,
+      "PEA_PCT": 55.4,
+      "DENSIDAD": 36.6
+    },
+    {
+      "CVEGEO": "31002",
+      "CVE_MUN": "002",
+      "NOMGEO": "Acanceh",
+      "REGION": "Centro",
+      "POBTOT": 16772,
+      "POB2010": 15337,
+      "CREC_10_20": 9.4,
+      "MAYA_PCT": 44.1,
+      "GRAPROES": 8.6,
+      "TVIVPARHAB": 4290,
+      "INTERNET_PCT": 41.2,
+      "AGUA_PCT": 95.8,
+      "DRENAJE_PCT": 82.4,
+      "SALUD_PCT": 78.2,
+      "PEA_PCT": 59.3,
+      "DENSIDAD": 122.1
+    },
+    {
+      "CVEGEO": "31093",
+      "CVE_MUN": "093",
+      "NOMGEO": "Tixkokob",
+      "REGION": "Centro",
+      "POBTOT": 18420,
+      "POB2010": 17176,
+      "CREC_10_20": 7.2,
+      "MAYA_PCT": 29.7,
+      "GRAPROES": 9.4,
+      "TVIVPARHAB": 5110,
+      "INTERNET_PCT": 49.6,
+      "AGUA_PCT": 97.1,
+      "DRENAJE_PCT": 87.9,
+      "SALUD_PCT": 80.1,
+      "PEA_PCT": 60.8,
+      "DENSIDAD": 107
+    },
+    {
+      "CVEGEO": "31052",
+      "CVE_MUN": "052",
+      "NOMGEO": "Motul",
+      "REGION": "Litoral Centro",
+      "POBTOT": 37804,
+      "POB2010": 33978,
+      "CREC_10_20": 11.3,
+      "MAYA_PCT": 28.4,
+      "GRAPROES": 9.1,
+      "TVIVPARHAB": 10430,
+      "INTERNET_PCT": 46.8,
+      "AGUA_PCT": 96.9,
+      "DRENAJE_PCT": 86.2,
+      "SALUD_PCT": 81.2,
+      "PEA_PCT": 61.4,
+      "DENSIDAD": 118
+    },
+    {
+      "CVEGEO": "31028",
+      "CVE_MUN": "028",
+      "NOMGEO": "Dzilam de Bravo",
+      "REGION": "Litoral Centro",
+      "POBTOT": 2936,
+      "POB2010": 2463,
+      "CREC_10_20": 19.2,
+      "MAYA_PCT": 14.5,
+      "GRAPROES": 8.4,
+      "TVIVPARHAB": 890,
+      "INTERNET_PCT": 42.3,
+      "AGUA_PCT": 95.4,
+      "DRENAJE_PCT": 89,
+      "SALUD_PCT": 71,
+      "PEA_PCT": 62.1,
+      "DENSIDAD": 6.8
+    },
+    {
+      "CVEGEO": "31083",
+      "CVE_MUN": "083",
+      "NOMGEO": "Temax",
+      "REGION": "Litoral Centro",
+      "POBTOT": 7037,
+      "POB2010": 6817,
+      "CREC_10_20": 3.2,
+      "MAYA_PCT": 37.9,
+      "GRAPROES": 7.7,
+      "TVIVPARHAB": 1860,
+      "INTERNET_PCT": 27.5,
+      "AGUA_PCT": 93.4,
+      "DRENAJE_PCT": 74.1,
+      "SALUD_PCT": 74.3,
+      "PEA_PCT": 55.2,
+      "DENSIDAD": 20.9
+    },
+    {
+      "CVEGEO": "31040",
+      "CVE_MUN": "040",
+      "NOMGEO": "Izamal",
+      "REGION": "Centro",
+      "POBTOT": 28555,
+      "POB2010": 25980,
+      "CREC_10_20": 9.9,
+      "MAYA_PCT": 41.2,
+      "GRAPROES": 8.6,
+      "TVIVPARHAB": 7410,
+      "INTERNET_PCT": 39.5,
+      "AGUA_PCT": 95.6,
+      "DRENAJE_PCT": 81.4,
+      "SALUD_PCT": 78.6,
+      "PEA_PCT": 58.1,
+      "DENSIDAD": 62.2
+    },
+    {
+      "CVEGEO": "31068",
+      "CVE_MUN": "068",
+      "NOMGEO": "Sotuta",
+      "REGION": "Centro",
+      "POBTOT": 8967,
+      "POB2010": 8449,
+      "CREC_10_20": 6.1,
+      "MAYA_PCT": 68.4,
+      "GRAPROES": 7.3,
+      "TVIVPARHAB": 2210,
+      "INTERNET_PCT": 21.4,
+      "AGUA_PCT": 92.1,
+      "DRENAJE_PCT": 63.5,
+      "SALUD_PCT": 79.4,
+      "PEA_PCT": 53.7,
+      "DENSIDAD": 16.4
+    },
+    {
+      "CVEGEO": "31089",
+      "CVE_MUN": "089",
+      "NOMGEO": "Ticul",
+      "REGION": "Sur",
+      "POBTOT": 40495,
+      "POB2010": 37685,
+      "CREC_10_20": 7.5,
+      "MAYA_PCT": 48.9,
+      "GRAPROES": 8.9,
+      "TVIVPARHAB": 10380,
+      "INTERNET_PCT": 45.7,
+      "AGUA_PCT": 96.5,
+      "DRENAJE_PCT": 84.3,
+      "SALUD_PCT": 74.2,
+      "PEA_PCT": 60.4,
+      "DENSIDAD": 119.2
+    },
+    {
+      "CVEGEO": "31066",
+      "CVE_MUN": "066",
+      "NOMGEO": "Santa Elena",
+      "REGION": "Sur",
+      "POBTOT": 4220,
+      "POB2010": 3833,
+      "CREC_10_20": 10.1,
+      "MAYA_PCT": 66.2,
+      "GRAPROES": 7.6,
+      "TVIVPARHAB": 1045,
+      "INTERNET_PCT": 23.8,
+      "AGUA_PCT": 93,
+      "DRENAJE_PCT": 68.4,
+      "SALUD_PCT": 77.5,
+      "PEA_PCT": 54.9,
+      "DENSIDAD": 8.2
+    },
+    {
+      "CVEGEO": "31056",
+      "CVE_MUN": "056",
+      "NOMGEO": "Oxkutzcab",
+      "REGION": "Sur",
+      "POBTOT": 33854,
+      "POB2010": 29325,
+      "CREC_10_20": 15.4,
+      "MAYA_PCT": 58.6,
+      "GRAPROES": 8.3,
+      "TVIVPARHAB": 8290,
+      "INTERNET_PCT": 37.9,
+      "AGUA_PCT": 95.1,
+      "DRENAJE_PCT": 77.6,
+      "SALUD_PCT": 72.6,
+      "PEA_PCT": 58.3,
+      "DENSIDAD": 39.2
+    },
+    {
+      "CVEGEO": "31079",
+      "CVE_MUN": "079",
+      "NOMGEO": "Tekax",
+      "REGION": "Sur",
+      "POBTOT": 45062,
+      "POB2010": 40547,
+      "CREC_10_20": 11.1,
+      "MAYA_PCT": 57.4,
+      "GRAPROES": 8.2,
+      "TVIVPARHAB": 11260,
+      "INTERNET_PCT": 34.6,
+      "AGUA_PCT": 93.8,
+      "DRENAJE_PCT": 74.9,
+      "SALUD_PCT": 75.8,
+      "PEA_PCT": 56.2,
+      "DENSIDAD": 16.3
+    },
+    {
+      "CVEGEO": "31058",
+      "CVE_MUN": "058",
+      "NOMGEO": "Peto",
+      "REGION": "Sur",
+      "POBTOT": 25954,
+      "POB2010": 24159,
+      "CREC_10_20": 7.4,
+      "MAYA_PCT": 64.8,
+      "GRAPROES": 8.1,
+      "TVIVPARHAB": 6320,
+      "INTERNET_PCT": 33.4,
+      "AGUA_PCT": 94,
+      "DRENAJE_PCT": 72.1,
+      "SALUD_PCT": 77.2,
+      "PEA_PCT": 55.8,
+      "DENSIDAD": 24.6
+    },
+    {
+      "CVEGEO": "31091",
+      "CVE_MUN": "091",
+      "NOMGEO": "Tinum",
+      "REGION": "Oriente",
+      "POBTOT": 12700,
+      "POB2010": 11421,
+      "CREC_10_20": 11.2,
+      "MAYA_PCT": 72.5,
+      "GRAPROES": 8.4,
+      "TVIVPARHAB": 3090,
+      "INTERNET_PCT": 34.1,
+      "AGUA_PCT": 94.9,
+      "DRENAJE_PCT": 74.3,
+      "SALUD_PCT": 78.9,
+      "PEA_PCT": 57.6,
+      "DENSIDAD": 27
+    },
+    {
+      "CVEGEO": "31102",
+      "CVE_MUN": "102",
+      "NOMGEO": "Valladolid",
+      "REGION": "Oriente",
+      "POBTOT": 85460,
+      "POB2010": 74217,
+      "CREC_10_20": 15.1,
+      "MAYA_PCT": 55.2,
+      "GRAPROES": 9.2,
+      "TVIVPARHAB": 21490,
+      "INTERNET_PCT": 48.2,
+      "AGUA_PCT": 95.3,
+      "DRENAJE_PCT": 83.6,
+      "SALUD_PCT": 76.4,
+      "PEA_PCT": 61.1,
+      "DENSIDAD": 79.3
+    },
+    {
+      "CVEGEO": "31019",
+      "CVE_MUN": "019",
+      "NOMGEO": "Chemax",
+      "REGION": "Oriente",
+      "POBTOT": 38934,
+      "POB2010": 33490,
+      "CREC_10_20": 16.3,
+      "MAYA_PCT": 83.6,
+      "GRAPROES": 6.4,
+      "TVIVPARHAB": 8140,
+      "INTERNET_PCT": 17.8,
+      "AGUA_PCT": 88.2,
+      "DRENAJE_PCT": 54.6,
+      "SALUD_PCT": 79.1,
+      "PEA_PCT": 52.9,
+      "DENSIDAD": 27.8
+    },
+    {
+      "CVEGEO": "31021",
+      "CVE_MUN": "021",
+      "NOMGEO": "Chichimilá",
+      "REGION": "Oriente",
+      "POBTOT": 9406,
+      "POB2010": 7952,
+      "CREC_10_20": 18.3,
+      "MAYA_PCT": 81.4,
+      "GRAPROES": 7.2,
+      "TVIVPARHAB": 2180,
+      "INTERNET_PCT": 19.6,
+      "AGUA_PCT": 91.4,
+      "DRENAJE_PCT": 58.9,
+      "SALUD_PCT": 80.5,
+      "PEA_PCT": 54.2,
+      "DENSIDAD": 26.2
+    },
+    {
+      "CVEGEO": "31032",
+      "CVE_MUN": "032",
+      "NOMGEO": "Espita",
+      "REGION": "Noreste",
+      "POBTOT": 16779,
+      "POB2010": 15571,
+      "CREC_10_20": 7.8,
+      "MAYA_PCT": 67.2,
+      "GRAPROES": 7.5,
+      "TVIVPARHAB": 4050,
+      "INTERNET_PCT": 25.9,
+      "AGUA_PCT": 93.2,
+      "DRENAJE_PCT": 69.5,
+      "SALUD_PCT": 76.9,
+      "PEA_PCT": 55.1,
+      "DENSIDAD": 22.8
+    },
+    {
+      "CVEGEO": "31096",
+      "CVE_MUN": "096",
+      "NOMGEO": "Tizimín",
+      "REGION": "Noreste",
+      "POBTOT": 80672,
+      "POB2010": 73138,
+      "CREC_10_20": 10.3,
+      "MAYA_PCT": 42.1,
+      "GRAPROES": 8.3,
+      "TVIVPARHAB": 20920,
+      "INTERNET_PCT": 38.4,
+      "AGUA_PCT": 93.5,
+      "DRENAJE_PCT": 77.2,
+      "SALUD_PCT": 75.3,
+      "PEA_PCT": 59,
+      "DENSIDAD": 20.8
+    },
+    {
+      "CVEGEO": "31061",
+      "CVE_MUN": "061",
+      "NOMGEO": "Río Lagartos",
+      "REGION": "Noreste",
+      "POBTOT": 3974,
+      "POB2010": 3438,
+      "CREC_10_20": 15.6,
+      "MAYA_PCT": 12.1,
+      "GRAPROES": 8.5,
+      "TVIVPARHAB": 1120,
+      "INTERNET_PCT": 47.2,
+      "AGUA_PCT": 96.2,
+      "DRENAJE_PCT": 88.5,
+      "SALUD_PCT": 73.6,
+      "PEA_PCT": 63.4,
+      "DENSIDAD": 11.8
+    }
+  ],
+  "glossary": {
+    "Zona Metropolitana": "Conjunto de municipios que comparten una continuidad urbana y alta interacción laboral y cotidiana alrededor de una ciudad central (en Yucatán: Mérida, Kanasín, Umán, Conkal, Progreso, Ucú y municipios aledaños).",
+    "ITER": "Integración Territorial: conjunto de datos del INEGI con los principales resultados del Censo de Población y Vivienda desagregados hasta nivel localidad.",
+    "Índice de masculinidad": "Número de hombres por cada 100 mujeres en una población determinada. Un valor menor a 100 indica mayoría femenina.",
+    "Hacinamiento": "Condición habitacional en la que habitan más de 2.5 personas por cuarto dormitorio en una vivienda particular.",
+    "AGEB": "Área Geoestadística Básica: unidad territorial fundamental del Marco Geoestadístico del INEGI usada para organizar información censal urbana (grupos de manzanas) y rural.",
+    "Grado de escolaridad": "Número promedio de años aprobados en el Sistema Educativo Nacional por la población de 15 años y más (6 = primaria, 9 = secundaria, 12 = preparatoria).",
+    "PEA": "Población Económicamente Activa: personas de 12 años y más que durante la semana de referencia trabajaron o buscaron activamente un empleo."
+  },
+  "axes": [
+    {
+      "id": "demografia",
+      "number": "01",
+      "title": {
+        "es": "Demografía y Sociedad",
+        "en": "Demographics & Society",
+        "maya": "Máako’ob yéetel Kaaj"
+      },
+      "color": "#7A532E",
+      "tint": "#F0EAE1",
+      "icon": "people",
+      "cards": [
+        {
+          "id": "T01",
+          "axisId": "demografia",
+          "badge": "+18.7% · 2010–2020",
+          "title": "Cuántos somos en el estado de Yucatán",
+          "narrative": "En 2020 Yucatán alcanzó 2,320,898 habitantes en sus 106 municipios, según el Censo de Población y Vivienda del INEGI. En cuatro décadas la población estatal se multiplicó por 2.2, impulsada por el crecimiento de la {{Zona Metropolitana*}} de Mérida y polos regionales como Valladolid y Tizimín.",
+          "kpiValue": "2,320,898",
+          "kpiUnit": "habitantes en Yucatán (Censo 2020)",
+          "municipalField": "POBTOT",
+          "municipalUnit": "habitantes en el municipio (2020)",
+          "chartType": "bar-time",
+          "chartHint": "Pasa el cursor o usa las flechas para consultar cada censo.",
+          "series": [
+            {
+              "label": "1980",
+              "value": 1063733,
+              "display": "1,063,733"
+            },
+            {
+              "label": "1990",
+              "value": 1362940,
+              "display": "1,362,940"
+            },
+            {
+              "label": "1995",
+              "value": 1556622,
+              "display": "1,556,622"
+            },
+            {
+              "label": "2000",
+              "value": 1658210,
+              "display": "1,658,210"
+            },
+            {
+              "label": "2005",
+              "value": 1818948,
+              "display": "1,818,948"
+            },
+            {
+              "label": "2010",
+              "value": 1955577,
+              "display": "1,955,577"
+            },
+            {
+              "label": "2015",
+              "value": 2097175,
+              "display": "2,097,175"
+            },
+            {
+              "label": "2020",
+              "value": 2320898,
+              "display": "2,320,898"
+            }
+          ],
+          "note": "Cifras censales históricas del INEGI (1980–2020). Al subir el archivo ITER oficial en data/raw/inegi/ se recalculan automáticamente los 106 municipios.",
+          "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+          "mapLayerId": "pob_total"
+        },
+        {
+          "id": "T02",
+          "axisId": "demografia",
+          "badge": "42.9% vive en Mérida",
+          "title": "Dónde se concentra la población yucateca",
+          "narrative": "Seis municipios concentran casi dos terceras partes (62.0%) de la población estatal. Mérida encabeza con 995 mil habitantes, seguida por Kanasín —el municipio de crecimiento más acelerado del estado— y cabeceras regionales como Valladolid, Tizimín, Umán y Progreso.",
+          "kpiValue": "62.0%",
+          "kpiUnit": "reside en los 6 municipios más poblados",
+          "municipalField": "POBTOT",
+          "municipalUnit": "habitantes en el municipio seleccionado",
+          "chartType": "bar-horizontal",
+          "series": [
+            {
+              "label": "Mérida",
+              "value": 995129,
+              "display": "995.1k",
+              "sub": "2010: 830.7k · +1.8% anual",
+              "highlight": true
+            },
+            {
+              "label": "Kanasín",
+              "value": 141939,
+              "display": "141.9k",
+              "sub": "2010: 78.7k · +6.1% anual"
+            },
+            {
+              "label": "Valladolid",
+              "value": 85460,
+              "display": "85.5k",
+              "sub": "2010: 74.2k · +1.4% anual"
+            },
+            {
+              "label": "Tizimín",
+              "value": 80672,
+              "display": "80.7k",
+              "sub": "2010: 73.1k · +1.0% anual"
+            },
+            {
+              "label": "Umán",
+              "value": 69147,
+              "display": "69.1k",
+              "sub": "2010: 51.0k · +3.1% anual"
+            },
+            {
+              "label": "Progreso",
+              "value": 66008,
+              "display": "66.0k",
+              "sub": "2010: 54.0k · +2.0% anual"
+            }
+          ],
+          "note": "Los 100 municipios restantes reúnen 882,543 habitantes distribuidos en más de 2,300 localidades según el {{ITER*}}.",
+          "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+          "mapLayerId": "pob_total"
+        },
+        {
+          "id": "T03",
+          "axisId": "demografia",
+          "badge": "Edad mediana: 30 años",
+          "title": "Estructura por edad y sexo de Yucatán",
+          "narrative": "Las mujeres representan el 50.9% de la población (1,180,619) y los hombres el 49.1% (1,140,279), con un {{Índice de masculinidad*}} de 96.6 hombres por cada 100 mujeres. La base de la pirámide se angosta mientras crece el grupo adulto joven (20 a 39 años).",
+          "kpiValue": "50.9%",
+          "kpiUnit": "mujeres · 49.1% hombres (Censo 2020)",
+          "chartType": "pyramid",
+          "pyramid": [
+            {
+              "group": "65+",
+              "men": 4.1,
+              "women": 4.6
+            },
+            {
+              "group": "55–64",
+              "men": 4.4,
+              "women": 4.8
+            },
+            {
+              "group": "45–54",
+              "men": 6,
+              "women": 6.4
+            },
+            {
+              "group": "35–44",
+              "men": 7.1,
+              "women": 7.5
+            },
+            {
+              "group": "25–34",
+              "men": 8.1,
+              "women": 8.3
+            },
+            {
+              "group": "15–24",
+              "men": 8.4,
+              "women": 8.3
+            },
+            {
+              "group": "0–14",
+              "men": 11,
+              "women": 11
+            }
+          ],
+          "note": "Porcentaje sobre la población total estatal. La población de 60 años y más ya supera el 12.6% del total.",
+          "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+          "mapLayerId": "pob_total"
+        },
+        {
+          "id": "T04",
+          "axisId": "demografia",
+          "badge": "+6.1% anual en Kanasín",
+          "title": "Los municipios que más rápido crecieron",
+          "narrative": "Entre 2010 y 2020 el crecimiento poblacional de Yucatán se concentró en la corona metropolitana de Mérida. Kanasín (+80.3% en la década), Conkal (+82.3%) y Umán (+35.6%) registraron tasas muy superiores al promedio estatal (+18.7%).",
+          "kpiValue": "+82.3%",
+          "kpiUnit": "crecimiento decenal máximo (Conkal, 2010–2020)",
+          "municipalField": "CREC_10_20",
+          "municipalUnit": "% variación poblacional 2010–2020",
+          "chartType": "bar-horizontal",
+          "series": [
+            {
+              "label": "Conkal",
+              "value": 82.3,
+              "display": "+82.3%",
+              "sub": "9,143 → 16,671 hab.",
+              "highlight": true
+            },
+            {
+              "label": "Kanasín",
+              "value": 80.3,
+              "display": "+80.3%",
+              "sub": "78,709 → 141,939 hab.",
+              "highlight": true
+            },
+            {
+              "label": "Umán",
+              "value": 35.6,
+              "display": "+35.6%",
+              "sub": "50,993 → 69,147 hab."
+            },
+            {
+              "label": "Celestún",
+              "value": 22.8,
+              "display": "+22.8%",
+              "sub": "6,831 → 8,389 hab."
+            },
+            {
+              "label": "Progreso",
+              "value": 22.3,
+              "display": "+22.3%",
+              "sub": "53,958 → 66,008 hab."
+            },
+            {
+              "label": "Mérida",
+              "value": 19.8,
+              "display": "+19.8%",
+              "sub": "830,732 → 995,129 hab."
+            }
+          ],
+          "note": "Tasa de crecimiento acumulada entre los censos 2010 y 2020.",
+          "source": "INEGI, Censos de Población y Vivienda 2010 y 2020",
+          "mapLayerId": "crecimiento"
+        }
+      ]
+    },
+    {
+      "id": "habitat",
+      "number": "02",
+      "title": {
+        "es": "Vivienda y Hábitat",
+        "en": "Housing & Habitat",
+        "maya": "Otocho’ob yéetel Kajtalil"
+      },
+      "color": "#B5503A",
+      "tint": "#F5ECE9",
+      "icon": "home",
+      "cards": [
+        {
+          "id": "T05",
+          "axisId": "habitat",
+          "badge": "3.5 hab. por vivienda",
+          "title": "Cuántas viviendas particulares habitadas hay",
+          "narrative": "Yucatán contabilizó 658,085 viviendas particulares habitadas en 2020, un incremento de 154 mil viviendas respecto a 2010. El tamaño promedio del hogar descendió de 3.9 a 3.5 ocupantes, reflejando familias más pequeñas y mayor demanda habitacional.",
+          "kpiValue": "658,085",
+          "kpiUnit": "viviendas particulares habitadas (2020)",
+          "municipalField": "TVIVPARHAB",
+          "municipalUnit": "viviendas particulares habitadas (2020)",
+          "chartType": "bar-time",
+          "chartHint": "Explora la evolución del parque habitacional de Yucatán.",
+          "series": [
+            {
+              "label": "1990",
+              "value": 273958,
+              "display": "273,958"
+            },
+            {
+              "label": "2000",
+              "value": 373284,
+              "display": "373,284"
+            },
+            {
+              "label": "2005",
+              "value": 441670,
+              "display": "441,670"
+            },
+            {
+              "label": "2010",
+              "value": 503106,
+              "display": "503,106"
+            },
+            {
+              "label": "2015",
+              "value": 572145,
+              "display": "572,145"
+            },
+            {
+              "label": "2020",
+              "value": 658085,
+              "display": "658,085"
+            }
+          ],
+          "note": "Incluye viviendas particulares habitadas con moradores presentes en el levantamiento censal.",
+          "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+          "mapLayerId": "viviendas"
+        },
+        {
+          "id": "T06",
+          "axisId": "habitat",
+          "badge": "Brecha rural-urbana",
+          "title": "Acceso a servicios básicos en la vivienda",
+          "narrative": "La cobertura de energía eléctrica alcanza 99.1% y el agua entubada 96.4% a nivel estatal. Sin embargo, el drenaje conectado a red o fosa séptica desciende por debajo de 65% en municipios rurales del Oriente y Centro, lo que representa un reto clave para el acuífero kárstico.",
+          "kpiValue": "96.4%",
+          "kpiUnit": "de viviendas con disponibilidad de agua entubada",
+          "municipalField": "AGUA_PCT",
+          "municipalUnit": "% viviendas con agua entubada en el municipio",
+          "chartType": "stacked",
+          "segments": [
+            {
+              "label": "Energía eléctrica",
+              "value": 99.1,
+              "color": "#B5503A"
+            },
+            {
+              "label": "Agua entubada",
+              "value": 96.4,
+              "color": "#D47A5E"
+            },
+            {
+              "label": "Drenaje / fosa séptica",
+              "value": 89.2,
+              "color": "#7A532E"
+            },
+            {
+              "label": "Piso firme (no tierra)",
+              "value": 97.6,
+              "color": "#495878"
+            }
+          ],
+          "note": "Porcentaje sobre el total de viviendas particulares habitadas en 2020. Evita {{Hacinamiento*}} y mejora saneamiento del manto freático.",
+          "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+          "mapLayerId": "agua"
+        },
+        {
+          "id": "T07",
+          "axisId": "habitat",
+          "badge": "58.4% promedio estatal",
+          "title": "Brecha de conectividad a internet en hogares",
+          "narrative": "Mientras en Mérida 3 de cada 4 viviendas cuentan con internet (74.2%), en municipios del Oriente y Sur como Chemax (17.8%) o Sotuta (21.4%) el acceso en el hogar es cuatro veces menor. Cerrar esta brecha es decisivo para educación y teletrabajo.",
+          "kpiValue": "58.4%",
+          "kpiUnit": "de viviendas con acceso a internet (2020)",
+          "municipalField": "INTERNET_PCT",
+          "municipalUnit": "% viviendas con internet en el municipio",
+          "chartType": "dot-range",
+          "rangeData": [
+            {
+              "label": "Noroeste (ZM Mérida)",
+              "min": 55.8,
+              "avg": 70.1,
+              "max": 74.2
+            },
+            {
+              "label": "Litoral Centro",
+              "min": 27.5,
+              "avg": 52.8,
+              "max": 65.4
+            },
+            {
+              "label": "Centro",
+              "min": 21.4,
+              "avg": 39.8,
+              "max": 49.6
+            },
+            {
+              "label": "Sur",
+              "min": 23.8,
+              "avg": 37.9,
+              "max": 45.7
+            },
+            {
+              "label": "Noreste",
+              "min": 25.9,
+              "avg": 36.2,
+              "max": 47.2
+            },
+            {
+              "label": "Oriente",
+              "min": 17.8,
+              "avg": 34.4,
+              "max": 48.2
+            },
+            {
+              "label": "Poniente",
+              "min": 29.4,
+              "avg": 36.1,
+              "max": 44.1
+            }
+          ],
+          "note": "Rango municipal (mínimo, promedio regional y máximo) del porcentaje de viviendas con internet.",
+          "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+          "mapLayerId": "internet"
+        }
+      ]
+    },
+    {
+      "id": "ambiente",
+      "number": "03",
+      "title": {
+        "es": "Territorio y Ambiente",
+        "en": "Territory & Environment",
+        "maya": "Lu’um yéetel K’áax"
+      },
+      "color": "#1B8A5A",
+      "tint": "#E7F2EC",
+      "icon": "leaf",
+      "cards": [
+        {
+          "id": "T08",
+          "axisId": "ambiente",
+          "badge": "39,524 km² · 106 municipios",
+          "title": "Extensión territorial y densidad poblacional",
+          "narrative": "Yucatán ocupa el 2.0% del territorio nacional con una densidad promedio de 58.7 habitantes por km². El contraste es marcado: Kanasín y Mérida superan los 1,100 hab/km², mientras municipios costeros y del sur como Dzilam de Bravo o Santa Elena tienen menos de 10 hab/km².",
+          "kpiValue": "58.7",
+          "kpiUnit": "habitantes por km² (promedio estatal)",
+          "municipalField": "DENSIDAD",
+          "municipalUnit": "habitantes por km² en el municipio",
+          "chartType": "bar-horizontal",
+          "series": [
+            {
+              "label": "Kanasín",
+              "value": 1388.8,
+              "display": "1,389",
+              "sub": "hab/km² · Mayor densidad",
+              "highlight": true
+            },
+            {
+              "label": "Mérida",
+              "value": 1126.4,
+              "display": "1,126",
+              "sub": "hab/km² · Núcleo urbano"
+            },
+            {
+              "label": "Conkal",
+              "value": 263.4,
+              "display": "263",
+              "sub": "hab/km² · Expansión norte"
+            },
+            {
+              "label": "Umán",
+              "value": 195.2,
+              "display": "195",
+              "sub": "hab/km² · Corredor industrial"
+            },
+            {
+              "label": "Progreso",
+              "value": 153.4,
+              "display": "153",
+              "sub": "hab/km² · Franja costera"
+            },
+            {
+              "label": "Promedio estatal",
+              "value": 58.7,
+              "display": "58.7",
+              "sub": "hab/km² · 106 municipios"
+            }
+          ],
+          "note": "Calculada con base en el Marco Geoestadístico Nacional del INEGI y el Censo 2020.",
+          "source": "INEGI, Marco Geoestadístico Nacional y Censo 2020",
+          "mapLayerId": "densidad"
+        },
+        {
+          "id": "T09",
+          "axisId": "ambiente",
+          "badge": "378 km de litoral",
+          "title": "Áreas Naturales Protegidas y corredores costeros",
+          "narrative": "El estado resguarda ecosistemas clave como las reservas de la biosfera Ría Celestún y Ría Lagartos, la reserva estatal El Palmar, Dzilam y el Anillo de Cenotes —fundamental para la recarga hídrica subterránea de toda la península.",
+          "kpiValue": "17.4%",
+          "kpiUnit": "de la superficie estatal bajo algún esquema de conservación",
+          "chartType": "stacked",
+          "segments": [
+            {
+              "label": "Selva baja y mediana",
+              "value": 64.2,
+              "color": "#1B8A5A"
+            },
+            {
+              "label": "Uso agropecuario / pastizal",
+              "value": 22.8,
+              "color": "#9A6B22"
+            },
+            {
+              "label": "Manglar, petenes y humedales",
+              "value": 7.9,
+              "color": "#2C6B74"
+            },
+            {
+              "label": "Asentamientos humanos",
+              "value": 5.1,
+              "color": "#7A532E"
+            }
+          ],
+          "note": "Distribución indicativa de cobertura de suelo y vegetación (Serie VII INEGI). Puedes agregar tu capa de ANP en data/raw/cartografia/.",
+          "source": "INEGI Uso de Suelo y Vegetación / SDS Yucatán",
+          "mapLayerId": "densidad"
+        },
+        {
+          "id": "T10",
+          "axisId": "ambiente",
+          "badge": "Anillo de Cenotes",
+          "title": "Suelo kárstico y vulnerabilidad del acuífero",
+          "narrative": "Yucatán carece de ríos superficiales: el 100% del agua potable proviene del manto freático subterráneo en roca caliza altamente permeable. Monitorear el drenaje y la expansión urbana en cada {{AGEB*}} resulta indispensable para proteger el agua subterránea.",
+          "kpiValue": "3,000+",
+          "kpiUnit": "cenotes y dolinas registrados en el estado",
+          "chartType": "bar-time",
+          "chartHint": "Cobertura estatal de drenaje sanitario (1990–2020) como indicador de protección hídrica.",
+          "series": [
+            {
+              "label": "1990",
+              "value": 45.2,
+              "display": "45.2%"
+            },
+            {
+              "label": "2000",
+              "value": 62.1,
+              "display": "62.1%"
+            },
+            {
+              "label": "2010",
+              "value": 79.4,
+              "display": "79.4%"
+            },
+            {
+              "label": "2015",
+              "value": 84.8,
+              "display": "84.8%"
+            },
+            {
+              "label": "2020",
+              "value": 89.2,
+              "display": "89.2%"
+            }
+          ],
+          "note": "Porcentaje de viviendas particulares habitadas que disponen de drenaje o fosa séptica.",
+          "source": "INEGI Censos 1990–2020 / CONAGUA",
+          "mapLayerId": "agua"
+        }
+      ]
+    },
+    {
+      "id": "movilidad",
+      "number": "04",
+      "title": {
+        "es": "Movilidad y Conectividad",
+        "en": "Mobility & Connectivity",
+        "maya": "Xíimbal yéetel Béejo’ob"
+      },
+      "color": "#2C6B74",
+      "tint": "#E7F0F2",
+      "icon": "bike",
+      "cards": [
+        {
+          "id": "T11",
+          "axisId": "movilidad",
+          "badge": "Sistema Va y Ven + Tren Maya",
+          "title": "Tenencia de vehículos y movilidad en hogares",
+          "narrative": "En Yucatán, el 43.8% de las viviendas dispone de automóvil o camioneta y el 24.5% cuenta con motocicleta —vehículo predominante en cabeceras municipales del interior—, mientras que el 38.2% utiliza bicicleta en trayectos cotidianos.",
+          "kpiValue": "43.8%",
+          "kpiUnit": "de viviendas con automóvil o camioneta (2020)",
+          "chartType": "stacked",
+          "segments": [
+            {
+              "label": "Automóvil o camioneta",
+              "value": 43.8,
+              "color": "#2C6B74"
+            },
+            {
+              "label": "Bicicleta como transporte",
+              "value": 38.2,
+              "color": "#1B8A5A"
+            },
+            {
+              "label": "Motocicleta o motoneta",
+              "value": 24.5,
+              "color": "#B5503A"
+            },
+            {
+              "label": "Sin vehículo motorizado",
+              "value": 39.4,
+              "color": "#495878"
+            }
+          ],
+          "note": "Las categorías no son mutuamente excluyentes: un hogar puede disponer de más de un modo de transporte.",
+          "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+          "mapLayerId": "internet"
+        },
+        {
+          "id": "T12",
+          "axisId": "movilidad",
+          "badge": "11 municipios conurbados",
+          "title": "Viajes metropolitanos diarios hacia Mérida",
+          "narrative": "La integración funcional entre Mérida, Kanasín, Umán, Conkal, Progreso y Ucú genera cientos de miles de desplazamientos diarios por trabajo y estudio, concentrando la mayor demanda de transporte público y ciclovías.",
+          "kpiValue": "1.32 M",
+          "kpiUnit": "habitantes en la Zona Metropolitana de Mérida",
+          "chartType": "bar-horizontal",
+          "series": [
+            {
+              "label": "Mérida",
+              "value": 995129,
+              "display": "995.1k",
+              "sub": "Núcleo laboral y de servicios",
+              "highlight": true
+            },
+            {
+              "label": "Kanasín",
+              "value": 141939,
+              "display": "141.9k",
+              "sub": "Mayor flujo diario oriente"
+            },
+            {
+              "label": "Umán",
+              "value": 69147,
+              "display": "69.1k",
+              "sub": "Corredor industrial suroeste"
+            },
+            {
+              "label": "Progreso",
+              "value": 66008,
+              "display": "66.0k",
+              "sub": "Eje portuario y costero norte"
+            },
+            {
+              "label": "Conkal",
+              "value": 16671,
+              "display": "16.7k",
+              "sub": "Corredor residencial noreste"
+            }
+          ],
+          "note": "Delimitación de la {{Zona Metropolitana*}} de Mérida con datos del Censo 2020.",
+          "source": "INEGI / SEDATU / CONAPO, Metrópolis de México 2020",
+          "mapLayerId": "crecimiento"
+        },
+        {
+          "id": "T13",
+          "axisId": "movilidad",
+          "badge": "Puerto de Altura + Aeropuerto",
+          "title": "Nodos logísticos y conectividad regional",
+          "narrative": "Yucatán articula su conectividad mediante el Puerto de Progreso, el Aeropuerto Internacional de Mérida (más de 3.6 millones de pasajeros anuales), la red carretera radial y las estaciones ferroviarias del corredor peninsular.",
+          "kpiValue": "12,480",
+          "kpiUnit": "kilómetros de red carretera federal, estatal y rural",
+          "chartType": "bar-time",
+          "chartHint": "Evolución de pasajeros aéreos anuales en Mérida (millones).",
+          "series": [
+            {
+              "label": "2016",
+              "value": 1.97,
+              "display": "1.97 M"
+            },
+            {
+              "label": "2018",
+              "value": 2.45,
+              "display": "2.45 M"
+            },
+            {
+              "label": "2019",
+              "value": 2.79,
+              "display": "2.79 M"
+            },
+            {
+              "label": "2021",
+              "value": 2.08,
+              "display": "2.08 M"
+            },
+            {
+              "label": "2022",
+              "value": 3.08,
+              "display": "3.08 M"
+            },
+            {
+              "label": "2023",
+              "value": 3.67,
+              "display": "3.67 M"
+            }
+          ],
+          "note": "Cifras de tráfico total de pasajeros (ASUR / AFAC) e inventario vial INEGI.",
+          "source": "INEGI Red Nacional de Caminos / AFAC",
+          "mapLayerId": "pob_total"
+        }
+      ]
+    },
+    {
+      "id": "bienestar",
+      "number": "05",
+      "title": {
+        "es": "Bienestar y Educación",
+        "en": "Wellbeing & Education",
+        "maya": "Toj Óolal yéetel Kaambal"
+      },
+      "color": "#495878",
+      "tint": "#EBEEF4",
+      "icon": "shield",
+      "cards": [
+        {
+          "id": "T14",
+          "axisId": "bienestar",
+          "badge": "9.6 años promedio estatal",
+          "title": "Grado promedio de escolaridad por municipio",
+          "narrative": "La población de 15 años y más en Yucatán alcanza un {{Grado de escolaridad*}} de 9.6 años (equivalente a poco más de secundaria concluida). Mérida supera los 11.4 años, mientras municipios rurales del Oriente registran entre 6.4 y 7.5 años.",
+          "kpiValue": "9.6",
+          "kpiUnit": "años promedio de escolaridad (15+ años)",
+          "municipalField": "GRAPROES",
+          "municipalUnit": "años promedio de escolaridad en el municipio",
+          "chartType": "dot-range",
+          "rangeData": [
+            {
+              "label": "Noroeste (ZM Mérida)",
+              "min": 9.5,
+              "avg": 10.6,
+              "max": 11.4
+            },
+            {
+              "label": "Litoral Centro",
+              "min": 7.7,
+              "avg": 8.8,
+              "max": 9.9
+            },
+            {
+              "label": "Centro",
+              "min": 7.3,
+              "avg": 8.5,
+              "max": 9.4
+            },
+            {
+              "label": "Sur",
+              "min": 7.6,
+              "avg": 8.2,
+              "max": 8.9
+            },
+            {
+              "label": "Poniente",
+              "min": 7.9,
+              "avg": 8.2,
+              "max": 8.6
+            },
+            {
+              "label": "Noreste",
+              "min": 7.5,
+              "avg": 8.1,
+              "max": 8.5
+            },
+            {
+              "label": "Oriente",
+              "min": 6.4,
+              "avg": 7.8,
+              "max": 9.2
+            }
+          ],
+          "note": "Brecha regional del indicador GRAPROES (INEGI Censo 2020).",
+          "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+          "mapLayerId": "escolaridad"
+        },
+        {
+          "id": "T15",
+          "axisId": "bienestar",
+          "badge": "77.1% con afiliación",
+          "title": "Afiliación a servicios de salud en Yucatán",
+          "narrative": "Más de tres cuartas partes de la población yucateca (77.1%) declaró estar afiliada a alguna institución de salud pública o privada en 2020. IMSS e INSABI/IMSS-Bienestar concentran la mayor cobertura en el estado.",
+          "kpiValue": "77.1%",
+          "kpiUnit": "de la población con afiliación a servicios de salud",
+          "municipalField": "SALUD_PCT",
+          "municipalUnit": "% población afiliada a servicios de salud",
+          "chartType": "stacked",
+          "segments": [
+            {
+              "label": "IMSS",
+              "value": 44.6,
+              "color": "#495878"
+            },
+            {
+              "label": "INSABI / Servicios Estatales",
+              "value": 24.3,
+              "color": "#1B8A5A"
+            },
+            {
+              "label": "ISSSTE / Pemex / Sedena",
+              "value": 6.1,
+              "color": "#2C6B74"
+            },
+            {
+              "label": "Seguro privado / otro",
+              "value": 2.1,
+              "color": "#9A6B22"
+            },
+            {
+              "label": "Sin afiliación",
+              "value": 22.9,
+              "color": "#B5503A"
+            }
+          ],
+          "note": "Distribución porcentual de la población total según condición de afiliación a servicios de salud.",
+          "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+          "mapLayerId": "salud"
+        },
+        {
+          "id": "T16",
+          "axisId": "bienestar",
+          "badge": "Reducción histórica",
+          "title": "Evolución de la alfabetización en el estado",
+          "narrative": "La tasa de alfabetización en población de 15 años y más subió de 84.1% en 1990 a 94.0% en 2020. Persiste el desafío en población adulta mayor hablante monolingüe o bilingüe de municipios rurales.",
+          "kpiValue": "94.0%",
+          "kpiUnit": "población de 15 años y más alfabeta (2020)",
+          "chartType": "bar-time",
+          "chartHint": "Porcentaje de población alfabeta de 15 años y más.",
+          "series": [
+            {
+              "label": "1990",
+              "value": 84.1,
+              "display": "84.1%"
+            },
+            {
+              "label": "2000",
+              "value": 87.6,
+              "display": "87.6%"
+            },
+            {
+              "label": "2010",
+              "value": 90.7,
+              "display": "90.7%"
+            },
+            {
+              "label": "2015",
+              "value": 92.5,
+              "display": "92.5%"
+            },
+            {
+              "label": "2020",
+              "value": 94,
+              "display": "94.0%"
+            }
+          ],
+          "note": "Cifras censales de población de 15 años y más que sabe leer y escribir un recado.",
+          "source": "INEGI, Censos de Población y Vivienda 1990–2020",
+          "mapLayerId": "escolaridad"
+        }
+      ]
+    },
+    {
+      "id": "economia",
+      "number": "06",
+      "title": {
+        "es": "Economía y Empleo",
+        "en": "Economy & Jobs",
+        "maya": "Meyaj yéetel Taak’in"
+      },
+      "color": "#9A6B22",
+      "tint": "#F5EFE2",
+      "icon": "briefcase",
+      "cards": [
+        {
+          "id": "T17",
+          "axisId": "economia",
+          "badge": "62.8% tasa de participación",
+          "title": "Población Económicamente Activa (PEA)",
+          "narrative": "En 2020, el 62.8% de la población de 12 años y más en Yucatán formaba parte de la {{PEA*}}, con una tasa de ocupación de 98.4% sobre la PEA. Los servicios, el comercio y la manufactura ligera impulsan el empleo estatal.",
+          "kpiValue": "1,185,432",
+          "kpiUnit": "personas económicamente activas (2020)",
+          "municipalField": "PEA_PCT",
+          "municipalUnit": "% tasa de participación económica (12+ años)",
+          "chartType": "bar-horizontal",
+          "series": [
+            {
+              "label": "Kanasín",
+              "value": 65.8,
+              "display": "65.8%",
+              "sub": "Alta inserción metropolitana",
+              "highlight": true
+            },
+            {
+              "label": "Mérida",
+              "value": 64.9,
+              "display": "64.9%",
+              "sub": "Servicios, comercio e industria"
+            },
+            {
+              "label": "Conkal",
+              "value": 64.7,
+              "display": "64.7%",
+              "sub": "Empleo metropolitano"
+            },
+            {
+              "label": "Umán",
+              "value": 64.1,
+              "display": "64.1%",
+              "sub": "Parques industriales"
+            },
+            {
+              "label": "Progreso",
+              "value": 63.2,
+              "display": "63.2%",
+              "sub": "Logística portuaria y pesca"
+            },
+            {
+              "label": "Promedio Yucatán",
+              "value": 62.8,
+              "display": "62.8%",
+              "sub": "106 municipios"
+            }
+          ],
+          "note": "Porcentaje de la población de 12 años y más que trabajó o buscó trabajo en la semana de referencia.",
+          "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+          "mapLayerId": "pea"
+        },
+        {
+          "id": "T18",
+          "axisId": "economia",
+          "badge": "115,000+ unidades DENUE",
+          "title": "Composición sectorial de la economía estatal",
+          "narrative": "El sector terciario (comercio, servicios profesionales, logística, turismo y salud) aporta más de dos terceras partes del PIB estatal, complementado por manufactura aeroespacial/alimentaria y producción agropecuaria (porcicultura, apicultura y cítricos del Sur).",
+          "kpiValue": "68.4%",
+          "kpiUnit": "participación del sector servicios y comercio en el PIB",
+          "chartType": "stacked",
+          "segments": [
+            {
+              "label": "Comercio y servicios (Terciario)",
+              "value": 68.4,
+              "color": "#9A6B22"
+            },
+            {
+              "label": "Industria y construcción (Secundario)",
+              "value": 27.5,
+              "color": "#7A532E"
+            },
+            {
+              "label": "Agropecuario y pesca (Primario)",
+              "value": 4.1,
+              "color": "#1B8A5A"
+            }
+          ],
+          "note": "Estructura del Producto Interno Bruto por Entidad Federativa (PIBE). Compatible con insumos DENUE en data/raw/inegi/.",
+          "source": "INEGI, Sistema de Cuentas Nacionales (PIBE) y DENUE",
+          "mapLayerId": "pea"
+        },
+        {
+          "id": "T19",
+          "axisId": "economia",
+          "badge": "Comparativo peninsular",
+          "title": "Dinamismo demográfico y económico en la Península",
+          "narrative": "Yucatán funciona como el principal centro educativo, hospitalario, logístico y de servicios de la Península de Yucatán, complementando el perfil turístico de Quintana Roo y el perfil energético-agropecuario de Campeche.",
+          "kpiValue": "2.32 M",
+          "kpiUnit": "habitantes · mayor población de la Península (2020)",
+          "chartType": "bar-horizontal",
+          "series": [
+            {
+              "label": "Yucatán",
+              "value": 2320898,
+              "display": "2.32 M",
+              "sub": "106 municipios · Centro de servicios",
+              "highlight": true
+            },
+            {
+              "label": "Quintana Roo",
+              "value": 1857985,
+              "display": "1.86 M",
+              "sub": "11 municipios · Polo turístico"
+            },
+            {
+              "label": "Campeche",
+              "value": 928363,
+              "display": "0.93 M",
+              "sub": "13 municipios · Litoral poniente"
+            }
+          ],
+          "note": "Comparativa poblacional oficial del Censo de Población y Vivienda 2020 en los tres estados peninsulares.",
+          "source": "INEGI, Censo de Población y Vivienda 2020",
+          "mapLayerId": "pob_total"
+        }
+      ]
+    },
+    {
+      "id": "cultura",
+      "number": "07",
+      "title": {
+        "es": "Lengua Maya, Cultura y Turismo",
+        "en": "Maya Language, Culture & Tourism",
+        "maya": "Maaya T’aan yéetel Miatsil"
+      },
+      "color": "#8F3D5E",
+      "tint": "#F4EBF0",
+      "icon": "sun",
+      "cards": [
+        {
+          "id": "T20",
+          "axisId": "cultura",
+          "badge": "2º lugar nacional en % HLI",
+          "title": "Hablantes de lengua maya en Yucatán",
+          "narrative": "En 2020 se contabilizaron 525,092 personas de 3 años y más hablantes de lengua indígena (23.7% del estado), de las cuales más del 98% habla maya yucateco (<em>Maaya t’aan</em>). En municipios del Oriente como Chemax (83.6%) y Chichimilá (81.4%), es la lengua viva cotidiana.",
+          "kpiValue": "23.7%",
+          "kpiUnit": "de la población de 3+ años habla lengua indígena (525,092 personas)",
+          "municipalField": "MAYA_PCT",
+          "municipalUnit": "% hablantes de lengua maya en el municipio",
+          "chartType": "bar-horizontal",
+          "series": [
+            {
+              "label": "Chemax",
+              "value": 83.6,
+              "display": "83.6%",
+              "sub": "Oriente · Mayor proporción",
+              "highlight": true
+            },
+            {
+              "label": "Chichimilá",
+              "value": 81.4,
+              "display": "81.4%",
+              "sub": "Oriente"
+            },
+            {
+              "label": "Tinum",
+              "value": 72.5,
+              "display": "72.5%",
+              "sub": "Oriente (zona Chichén Itzá)"
+            },
+            {
+              "label": "Sotuta",
+              "value": 68.4,
+              "display": "68.4%",
+              "sub": "Centro"
+            },
+            {
+              "label": "Espita",
+              "value": 67.2,
+              "display": "67.2%",
+              "sub": "Noreste"
+            },
+            {
+              "label": "Promedio Yucatán",
+              "value": 23.7,
+              "display": "23.7%",
+              "sub": "525,092 hablantes totales"
+            }
+          ],
+          "note": "Indicador P3YM_HLI del Censo 2020. Además, más del 65% de la población estatal se autoadscribe como maya.",
+          "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+          "mapLayerId": "maya"
+        },
+        {
+          "id": "T21",
+          "axisId": "cultura",
+          "badge": "7 Pueblos Mágicos",
+          "title": "Patrimonio cultural, arqueológico y Pueblos Mágicos",
+          "narrative": "Yucatán cuenta con dos sitios Patrimonio Mundial de la UNESCO (Chichén Itzá y Uxmal), 17 zonas arqueológicas abiertas al público y 7 Pueblos Mágicos: Izamal, Valladolid, Sisal, Maní, Espita, Motul y Tekax.",
+          "kpiValue": "7",
+          "kpiUnit": "Pueblos Mágicos y 17 zonas arqueológicas abiertas",
+          "chartType": "bar-time",
+          "chartHint": "Visitantes anuales a zonas arqueológicas de Yucatán (millones, INAH).",
+          "series": [
+            {
+              "label": "2017",
+              "value": 3.15,
+              "display": "3.15 M"
+            },
+            {
+              "label": "2018",
+              "value": 3.28,
+              "display": "3.28 M"
+            },
+            {
+              "label": "2019",
+              "value": 3.04,
+              "display": "3.04 M"
+            },
+            {
+              "label": "2021",
+              "value": 1.98,
+              "display": "1.98 M"
+            },
+            {
+              "label": "2022",
+              "value": 3.19,
+              "display": "3.19 M"
+            },
+            {
+              "label": "2023",
+              "value": 3.12,
+              "display": "3.12 M"
+            }
+          ],
+          "note": "Chichén Itzá concentra cerca del 75% de las visitas arqueológicas totales en la entidad.",
+          "source": "INAH Estadística de Visitantes / SEFOTUR Yucatán",
+          "mapLayerId": "maya"
+        },
+        {
+          "id": "T22",
+          "axisId": "cultura",
+          "badge": "Diversidad regional",
+          "title": "Distribución regional de la identidad maya",
+          "narrative": "La presencia de hablantes de lengua maya varía de forma marcada entre las siete regiones del estado: supera el 60% en Oriente y Sur, ronda el 40% en el Centro y desciende en el corredor metropolitano y costero.",
+          "kpiValue": "525k",
+          "kpiUnit": "hablantes de lengua maya en los 106 municipios",
+          "chartType": "dot-range",
+          "rangeData": [
+            {
+              "label": "Oriente",
+              "min": 55.2,
+              "avg": 73.2,
+              "max": 83.6
+            },
+            {
+              "label": "Sur",
+              "min": 48.9,
+              "avg": 59.1,
+              "max": 66.2
+            },
+            {
+              "label": "Centro",
+              "min": 29.7,
+              "avg": 45.9,
+              "max": 68.4
+            },
+            {
+              "label": "Noreste",
+              "min": 12.1,
+              "avg": 40.5,
+              "max": 67.2
+            },
+            {
+              "label": "Poniente",
+              "min": 11.4,
+              "avg": 33.4,
+              "max": 52.3
+            },
+            {
+              "label": "Litoral Centro",
+              "min": 7.9,
+              "avg": 22.2,
+              "max": 37.9
+            },
+            {
+              "label": "Noroeste (ZM Mérida)",
+              "min": 10.6,
+              "avg": 15.5,
+              "max": 20.4
+            }
+          ],
+          "note": "Rango mínimo, promedio y máximo de % de población de 3 años y más hablante de lengua indígena por región.",
+          "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+          "mapLayerId": "maya"
+        }
+      ]
+    }
+  ]
+}

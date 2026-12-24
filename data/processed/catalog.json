@@ -1,0 +1,285 @@
+{
+  "updatedAt": "2026-12-24T15:00:48.038Z",
+  "license": "CC BY 4.0",
+  "totalCards": 22,
+  "totalLayers": 3,
+  "cards": [
+    {
+      "id": "T01",
+      "axisId": "demografia",
+      "axisNumber": "01",
+      "axisTitle": "Demografía y Sociedad",
+      "title": "Cuántos somos en el estado de Yucatán",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+      "format": "CSV",
+      "sizeBytes": 1081,
+      "downloadUrl": "/api/download/card/T01"
+    },
+    {
+      "id": "T02",
+      "axisId": "demografia",
+      "axisNumber": "01",
+      "axisTitle": "Demografía y Sociedad",
+      "title": "Dónde se concentra la población yucateca",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+      "format": "CSV",
+      "sizeBytes": 1189,
+      "downloadUrl": "/api/download/card/T02"
+    },
+    {
+      "id": "T03",
+      "axisId": "demografia",
+      "axisNumber": "01",
+      "axisTitle": "Demografía y Sociedad",
+      "title": "Estructura por edad y sexo de Yucatán",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+      "format": "CSV",
+      "sizeBytes": 926,
+      "downloadUrl": "/api/download/card/T03"
+    },
+    {
+      "id": "T04",
+      "axisId": "demografia",
+      "axisNumber": "01",
+      "axisTitle": "Demografía y Sociedad",
+      "title": "Los municipios que más rápido crecieron",
+      "source": "INEGI, Censos de Población y Vivienda 2010 y 2020",
+      "format": "CSV",
+      "sizeBytes": 1174,
+      "downloadUrl": "/api/download/card/T04"
+    },
+    {
+      "id": "T05",
+      "axisId": "habitat",
+      "axisNumber": "02",
+      "axisTitle": "Vivienda y Hábitat",
+      "title": "Cuántas viviendas particulares habitadas hay",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+      "format": "CSV",
+      "sizeBytes": 953,
+      "downloadUrl": "/api/download/card/T05"
+    },
+    {
+      "id": "T06",
+      "axisId": "habitat",
+      "axisNumber": "02",
+      "axisTitle": "Vivienda y Hábitat",
+      "title": "Acceso a servicios básicos en la vivienda",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+      "format": "CSV",
+      "sizeBytes": 894,
+      "downloadUrl": "/api/download/card/T06"
+    },
+    {
+      "id": "T07",
+      "axisId": "habitat",
+      "axisNumber": "02",
+      "axisTitle": "Vivienda y Hábitat",
+      "title": "Brecha de conectividad a internet en hogares",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+      "format": "CSV",
+      "sizeBytes": 1029,
+      "downloadUrl": "/api/download/card/T07"
+    },
+    {
+      "id": "T08",
+      "axisId": "ambiente",
+      "axisNumber": "03",
+      "axisTitle": "Territorio y Ambiente",
+      "title": "Extensión territorial y densidad poblacional",
+      "source": "INEGI, Marco Geoestadístico Nacional y Censo 2020",
+      "format": "CSV",
+      "sizeBytes": 1189,
+      "downloadUrl": "/api/download/card/T08"
+    },
+    {
+      "id": "T09",
+      "axisId": "ambiente",
+      "axisNumber": "03",
+      "axisTitle": "Territorio y Ambiente",
+      "title": "Áreas Naturales Protegidas y corredores costeros",
+      "source": "INEGI Uso de Suelo y Vegetación / SDS Yucatán",
+      "format": "CSV",
+      "sizeBytes": 911,
+      "downloadUrl": "/api/download/card/T09"
+    },
+    {
+      "id": "T10",
+      "axisId": "ambiente",
+      "axisNumber": "03",
+      "axisTitle": "Territorio y Ambiente",
+      "title": "Suelo kárstico y vulnerabilidad del acuífero",
+      "source": "INEGI Censos 1990–2020 / CONAGUA",
+      "format": "CSV",
+      "sizeBytes": 881,
+      "downloadUrl": "/api/download/card/T10"
+    },
+    {
+      "id": "T11",
+      "axisId": "movilidad",
+      "axisNumber": "04",
+      "axisTitle": "Movilidad y Conectividad",
+      "title": "Tenencia de vehículos y movilidad en hogares",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+      "format": "CSV",
+      "sizeBytes": 910,
+      "downloadUrl": "/api/download/card/T11"
+    },
+    {
+      "id": "T12",
+      "axisId": "movilidad",
+      "axisNumber": "04",
+      "axisTitle": "Movilidad y Conectividad",
+      "title": "Viajes metropolitanos diarios hacia Mérida",
+      "source": "INEGI / SEDATU / CONAPO, Metrópolis de México 2020",
+      "format": "CSV",
+      "sizeBytes": 1107,
+      "downloadUrl": "/api/download/card/T12"
+    },
+    {
+      "id": "T13",
+      "axisId": "movilidad",
+      "axisNumber": "04",
+      "axisTitle": "Movilidad y Conectividad",
+      "title": "Nodos logísticos y conectividad regional",
+      "source": "INEGI Red Nacional de Caminos / AFAC",
+      "format": "CSV",
+      "sizeBytes": 935,
+      "downloadUrl": "/api/download/card/T13"
+    },
+    {
+      "id": "T14",
+      "axisId": "bienestar",
+      "axisNumber": "05",
+      "axisTitle": "Bienestar y Educación",
+      "title": "Grado promedio de escolaridad por municipio",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+      "format": "CSV",
+      "sizeBytes": 1010,
+      "downloadUrl": "/api/download/card/T14"
+    },
+    {
+      "id": "T15",
+      "axisId": "bienestar",
+      "axisNumber": "05",
+      "axisTitle": "Bienestar y Educación",
+      "title": "Afiliación a servicios de salud en Yucatán",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+      "format": "CSV",
+      "sizeBytes": 950,
+      "downloadUrl": "/api/download/card/T15"
+    },
+    {
+      "id": "T16",
+      "axisId": "bienestar",
+      "axisNumber": "05",
+      "axisTitle": "Bienestar y Educación",
+      "title": "Evolución de la alfabetización en el estado",
+      "source": "INEGI, Censos de Población y Vivienda 1990–2020",
+      "format": "CSV",
+      "sizeBytes": 879,
+      "downloadUrl": "/api/download/card/T16"
+    },
+    {
+      "id": "T17",
+      "axisId": "economia",
+      "axisNumber": "06",
+      "axisTitle": "Economía y Empleo",
+      "title": "Población Económicamente Activa (PEA)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+      "format": "CSV",
+      "sizeBytes": 1169,
+      "downloadUrl": "/api/download/card/T17"
+    },
+    {
+      "id": "T18",
+      "axisId": "economia",
+      "axisNumber": "06",
+      "axisTitle": "Economía y Empleo",
+      "title": "Composición sectorial de la economía estatal",
+      "source": "INEGI, Sistema de Cuentas Nacionales (PIBE) y DENUE",
+      "format": "CSV",
+      "sizeBytes": 873,
+      "downloadUrl": "/api/download/card/T18"
+    },
+    {
+      "id": "T19",
+      "axisId": "economia",
+      "axisNumber": "06",
+      "axisTitle": "Economía y Empleo",
+      "title": "Dinamismo demográfico y económico en la Península",
+      "source": "INEGI, Censo de Población y Vivienda 2020",
+      "format": "CSV",
+      "sizeBytes": 958,
+      "downloadUrl": "/api/download/card/T19"
+    },
+    {
+      "id": "T20",
+      "axisId": "cultura",
+      "axisNumber": "07",
+      "axisTitle": "Lengua Maya, Cultura y Turismo",
+      "title": "Hablantes de lengua maya en Yucatán",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+      "format": "CSV",
+      "sizeBytes": 1129,
+      "downloadUrl": "/api/download/card/T20"
+    },
+    {
+      "id": "T21",
+      "axisId": "cultura",
+      "axisNumber": "07",
+      "axisTitle": "Lengua Maya, Cultura y Turismo",
+      "title": "Patrimonio cultural, arqueológico y Pueblos Mágicos",
+      "source": "INAH Estadística de Visitantes / SEFOTUR Yucatán",
+      "format": "CSV",
+      "sizeBytes": 935,
+      "downloadUrl": "/api/download/card/T21"
+    },
+    {
+      "id": "T22",
+      "axisId": "cultura",
+      "axisNumber": "07",
+      "axisTitle": "Lengua Maya, Cultura y Turismo",
+      "title": "Distribución regional de la identidad maya",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (muestra inicial)",
+      "format": "CSV",
+      "sizeBytes": 1028,
+      "downloadUrl": "/api/download/card/T22"
+    }
+  ],
+  "layers": [
+    {
+      "id": "municipios",
+      "name": "Municipios de Yucatán (con atributos INEGI)",
+      "category": "Marco Geoestadístico",
+      "geometryType": "Polígonos",
+      "features": 28,
+      "format": "GeoJSON",
+      "sizeBytes": 16576,
+      "downloadUrl": "/api/download/layer/municipios",
+      "file": "municipios.geojson"
+    },
+    {
+      "id": "localidades_principales",
+      "name": "Localidades urbanas principales de Yucatán",
+      "category": "Asentamientos humanos",
+      "geometryType": "Puntos",
+      "features": 19,
+      "format": "GeoJSON",
+      "sizeBytes": 3958,
+      "downloadUrl": "/api/download/layer/localidades_principales",
+      "file": "layers/localidades_principales.geojson"
+    },
+    {
+      "id": "contorno_yucatan",
+      "name": "Límite estatal de Yucatán",
+      "category": "Marco Geoestadístico",
+      "geometryType": "Polígono",
+      "features": 1,
+      "format": "GeoJSON",
+      "sizeBytes": 690,
+      "downloadUrl": "/api/download/layer/contorno_yucatan",
+      "file": "layers/contorno_yucatan.geojson"
+    }
+  ]
+}

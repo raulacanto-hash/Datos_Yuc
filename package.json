@@ -1,0 +1,19 @@
+{
+  "name": "datos-yucatan",
+  "version": "1.0.0",
+  "description": "Portal de indicadores territoriales, datos abiertos del INEGI y visor cartográfico del Estado de Yucatán",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "procesar-datos": "node scripts/procesar_datos.mjs",
+    "generar-muestra": "node scripts/generar_muestra_yucatan.mjs"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "express": "^4.21.2",
+    "leaflet": "^1.9.4",
+    "proj4": "^2.15.0",
+    "shapefile": "^0.6.6"
+  }
+}
