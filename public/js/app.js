@@ -342,6 +342,7 @@ async function bootstrap() {
   state.downloadsModal = new DownloadsModal(state.catalog);
   state.territoryMap = new TerritoryMap({
     catalog: state.catalog,
+    indicators: state.indicators,
     onSelectMunicipalityForTemas: (cvegeo) => {
       state.selectedMunicipality = cvegeo;
       const sel = document.getElementById('municipality-select');
@@ -358,19 +359,26 @@ async function bootstrap() {
   renderAxesNav();
   renderActiveAxis();
 
-  // Scope selector
+  // Scope selector (works across both Las Claves and El Territorio!)
   const select = document.getElementById('municipality-select');
   const resetBtn = document.getElementById('scope-reset-btn');
   select.addEventListener('change', () => {
     state.selectedMunicipality = select.value;
     resetBtn.hidden = select.value === 'estatal';
     renderActiveAxis();
+    if (state.route === 'mapa' && state.territoryMap?.initialized) {
+      if (select.value === 'estatal') state.territoryMap.renderStateSummary();
+      else state.territoryMap.focusMunicipalityByCvegeo(select.value);
+    }
   });
   resetBtn.addEventListener('click', () => {
     state.selectedMunicipality = 'estatal';
     select.value = 'estatal';
     resetBtn.hidden = true;
     renderActiveAxis();
+    if (state.route === 'mapa' && state.territoryMap?.initialized) {
+      state.territoryMap.renderStateSummary();
+    }
   });
 
   // Navigation links
@@ -386,10 +394,13 @@ async function bootstrap() {
     navigateTo('temas');
   });
 
-  document.getElementById('open-picker-btn').addEventListener('click', () => {
+  document.getElementById('open-picker-btn')?.addEventListener('click', () => {
     state.downloadsModal.open('cards');
   });
-  document.getElementById('footer-open-dl').addEventListener('click', () => {
+  document.getElementById('header-open-dl')?.addEventListener('click', () => {
+    state.downloadsModal.open('cards');
+  });
+  document.getElementById('footer-open-dl')?.addEventListener('click', () => {
     state.downloadsModal.open('cards');
   });
 

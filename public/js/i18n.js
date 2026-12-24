@@ -3,6 +3,7 @@ export const TRANSLATIONS = {
     skipToContent: 'Saltar al contenido principal',
     navClaves: 'Las Claves',
     navTerritorio: 'El Territorio',
+    openDataShort: 'Datos Abiertos',
     stateBadge: 'YUCATÁN · 106 MUN.',
     a11yBtn: 'Accesibilidad',
     a11yColorTitle: 'COLOR Y CONTRASTE',

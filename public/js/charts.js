@@ -3,12 +3,12 @@ import { t } from './i18n.js';
 function getPaletteForMode(accent) {
   const mode = document.documentElement.getAttribute('data-color-mode') || 'normal';
   if (mode === 'colorblind') {
-    return { primary: '#0072B2', secondary: '#E66101', muted: '#9DBAD1', dark: '#0C262B' };
+    return { primary: '#0072B2', secondary: '#E66101', muted: '#9DBAD1', dark: '#1A2421' };
   }
   if (mode === 'grayscale') {
     return { primary: '#2C2C2C', secondary: '#666666', muted: '#B8B8B8', dark: '#1A1916' };
   }
-  return { primary: accent, secondary: '#D4831A', muted: `${accent}38`, dark: '#0C262B' };
+  return { primary: '#11573B', secondary: '#11573B', muted: '#CFE2D9', dark: '#394D46' };
 }
 
 export function renderCardChart(container, card, axisColor, lang) {
