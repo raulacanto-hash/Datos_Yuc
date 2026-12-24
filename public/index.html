@@ -205,10 +205,10 @@
           </button>
 
           <div class="basemap-segmented" role="group" aria-label="Mapa base">
-            <button type="button" class="basemap-btn is-active" data-basemap="vector" data-i18n="baseVector">Mapa</button>
-            <button type="button" class="basemap-btn" data-basemap="light" data-i18n="baseLight">Claro</button>
+            <button type="button" class="basemap-btn is-active" data-basemap="osm" data-i18n="baseVector">OpenStreetMap</button>
+            <button type="button" class="basemap-btn" data-basemap="light" data-i18n="baseLight">Gris claro</button>
             <button type="button" class="basemap-btn" data-basemap="satellite" data-i18n="baseSat">Satélite</button>
-            <button type="button" class="basemap-btn" data-basemap="dark" data-i18n="baseDark">Oscuro</button>
+            <button type="button" class="basemap-btn" data-basemap="none" data-i18n="baseDark">Sin mapa</button>
           </div>
 
           <button type="button" class="map-pill-ctrl" id="toggle-table-btn">
@@ -274,8 +274,8 @@
                 <div class="dot-grid-2col" id="thematic-layer-list"></div>
                 <div class="dock-opacity-row">
                   <label for="layer-opacity" class="dock-micro-note">Opacidad</label>
-                  <input type="range" id="layer-opacity" min="25" max="100" value="80" class="opacity-slider" />
-                  <span class="mono-small" id="opacity-value">80%</span>
+                  <input type="range" id="layer-opacity" min="25" max="100" value="72" class="opacity-slider" />
+                  <span class="mono-small" id="opacity-value">72%</span>
                 </div>
               </div>
             </section>

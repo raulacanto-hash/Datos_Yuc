@@ -132,14 +132,13 @@ def point_in_geom(pt, geom):
 
 
 def export_regiones():
-    print("→ Exportando Regiones_YUc.gpkg (7 regiones oficiales -> WGS84)...")
+    print("→ Exportando Regiones_YUc.gpkg (7 regiones oficiales -> WGS84 exacto)...")
     out_path = LAYERS_DIR / "regiones_yucatan.geojson"
     if out_path.exists():
         out_path.unlink()
     run_ogr([
         "-f", "GeoJSON",
         "-t_srs", "EPSG:4326",
-        "-simplify", "0.001",
         "-makevalid",
         str(out_path),
         str(REGIONES_GPKG),
@@ -154,19 +153,18 @@ def export_regiones():
         p["POBTOT"] = int(p.get("POB") or 0)
         p["AREA_KM2"] = round(float(p.get("Km2_Area") or 0), 1)
     out_path.write_text(json.dumps(gj, ensure_ascii=False), encoding="utf-8")
-    print(f"  ✓ {len(gj['features'])} regiones ({out_path.stat().st_size // 1024} KB)")
+    print(f"  ✓ {len(gj['features'])} regiones exactas ({out_path.stat().st_size // 1024} KB)")
     return gj
 
 
 def export_zmm():
-    print("→ Exportando 31ZMM.shp (Zona Metropolitana de Mérida -> WGS84)...")
+    print("→ Exportando 31ZMM.shp (Zona Metropolitana de Mérida -> WGS84 exacto)...")
     out_path = LAYERS_DIR / "zmm_2026.geojson"
     if out_path.exists():
         out_path.unlink()
     run_ogr([
         "-f", "GeoJSON",
         "-t_srs", "EPSG:4326",
-        "-simplify", "0.0008",
         "-makevalid",
         str(out_path),
         str(ZMM_SHP),
@@ -179,7 +177,7 @@ def export_zmm():
         p["CVEGEO"] = cve
         zmm_cves.add(cve)
     out_path.write_text(json.dumps(gj, ensure_ascii=False), encoding="utf-8")
-    print(f"  ✓ {len(gj['features'])} municipios en ZMM ({out_path.stat().st_size // 1024} KB)")
+    print(f"  ✓ {len(gj['features'])} municipios en ZMM exactos ({out_path.stat().st_size // 1024} KB)")
     return gj, zmm_cves
 
 
@@ -272,14 +270,13 @@ def load_ageb_rezago():
 
 
 def build_municipios(iter_muns, loc_counts, ageb_by_mun, regiones_gj, zmm_cves):
-    print("→ Convirtiendo 31mun.shp (106 municipios oficiales INEGI -> WGS84)...")
+    print("→ Convirtiendo 31mun.shp (106 municipios oficiales INEGI -> WGS84 exacto)...")
     out_path = PROCESSED / "municipios.geojson"
     if out_path.exists():
         out_path.unlink()
     run_ogr([
         "-f", "GeoJSON",
         "-t_srs", "EPSG:4326",
-        "-simplify", "0.0008",
         "-makevalid",
         str(out_path),
         str(MUN_SHP),

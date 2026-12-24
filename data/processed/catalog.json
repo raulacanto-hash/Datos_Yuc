@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T16:24:25.310445+00:00",
+  "updatedAt": "2026-12-24T16:38:48.751810+00:00",
   "license": "CC BY 4.0",
   "totalCards": 22,
   "totalLayers": 4,
@@ -255,7 +255,7 @@
       "geometryType": "Polígonos",
       "features": 106,
       "format": "GeoJSON",
-      "sizeBytes": 1355753,
+      "sizeBytes": 1558727,
       "downloadUrl": "/api/download/layer/municipios",
       "file": "municipios.geojson"
     },
@@ -266,7 +266,7 @@
       "geometryType": "Polígonos",
       "features": 7,
       "format": "GeoJSON",
-      "sizeBytes": 312876,
+      "sizeBytes": 337845,
       "downloadUrl": "/api/download/layer/regiones_yucatan",
       "file": "layers/regiones_yucatan.geojson"
     },
@@ -277,7 +277,7 @@
       "geometryType": "Polígonos",
       "features": 13,
       "format": "GeoJSON",
-      "sizeBytes": 151854,
+      "sizeBytes": 218842,
       "downloadUrl": "/api/download/layer/zmm_2026",
       "file": "layers/zmm_2026.geojson"
     },

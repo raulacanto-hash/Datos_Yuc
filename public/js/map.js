@@ -26,19 +26,19 @@ const COLORBLIND_SCALE = ['#EFF3FF', '#BDD7E7', '#6BAED6', '#E66101', '#993404']
 const GRAYSCALE_SCALE = ['#ECECEC', '#C4C4C4', '#969696', '#636363', '#2B2B2B'];
 
 const BASEMAPS = {
-  vector: null,
-  light: {
-    url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
+  osm: {
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
   },
-  dark: {
-    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
+  light: {
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
   },
   satellite: {
     url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     attribution: 'Tiles &copy; Esri',
   },
+  none: null,
 };
 
 export class TerritoryMap {
@@ -54,8 +54,8 @@ export class TerritoryMap {
     this.munLayer = null;
     this.overlayLayers = new Map();
     this.activeThematicId = 'pob_total';
-    this.activeBasemap = 'vector';
-    this.opacity = 0.8;
+    this.activeBasemap = 'osm';
+    this.opacity = 0.72;
     this.selectedCvegeo = null;
     this.selectedProps = null;
     this.compareList = [];
@@ -80,9 +80,11 @@ export class TerritoryMap {
       center: [20.72, -88.75],
       zoom: 8,
       minZoom: 6,
-      maxZoom: 16,
+      maxZoom: 18,
       zoomControl: true,
     });
+
+    this.setBasemap(this.activeBasemap);
 
     this.renderThematicControls();
     this.renderOverlayControls();
