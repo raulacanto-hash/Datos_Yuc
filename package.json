@@ -7,6 +7,7 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "procesar-datos": "node scripts/procesar_datos.mjs",
+    "procesar-gpkg": "python3 scripts/procesar_gpkg_yucatan.py",
     "generar-muestra": "node scripts/generar_muestra_yucatan.mjs"
   },
   "dependencies": {
