@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T19:23:06.513890+00:00",
+  "updatedAt": "2026-12-28T19:54:51.173944+00:00",
   "license": "CC BY 4.0",
   "totalCards": 27,
   "totalLayers": 4,
@@ -10,7 +10,7 @@
       "axisNumber": "01",
       "axisTitle": "Demografía y Sociedad",
       "title": "Cuántos somos en el estado de Yucatán",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 1342,
       "downloadUrl": "/api/download/card/T01"
@@ -21,7 +21,7 @@
       "axisNumber": "01",
       "axisTitle": "Demografía y Sociedad",
       "title": "Estructura por edad y sexo de la población",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 831,
       "downloadUrl": "/api/download/card/T02"
@@ -32,9 +32,9 @@
       "axisNumber": "01",
       "axisTitle": "Demografía y Sociedad",
       "title": "Atracción migratoria y población nacida fuera de Yucatán",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
-      "sizeBytes": 1306,
+      "sizeBytes": 1324,
       "downloadUrl": "/api/download/card/T03"
     },
     {
@@ -43,7 +43,7 @@
       "axisNumber": "01",
       "axisTitle": "Demografía y Sociedad",
       "title": "Hogares censales y jefatura femenina",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 1300,
       "downloadUrl": "/api/download/card/T04"
@@ -54,7 +54,7 @@
       "axisNumber": "02",
       "axisTitle": "Vivienda y Hábitat",
       "title": "Parque de viviendas particulares habitadas",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 1321,
       "downloadUrl": "/api/download/card/T05"
@@ -65,9 +65,9 @@
       "axisNumber": "02",
       "axisTitle": "Vivienda y Hábitat",
       "title": "Servicios básicos en las viviendas de Yucatán",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
-      "sizeBytes": 960,
+      "sizeBytes": 927,
       "downloadUrl": "/api/download/card/T06"
     },
     {
@@ -76,7 +76,7 @@
       "axisNumber": "02",
       "axisTitle": "Vivienda y Hábitat",
       "title": "Conectividad a internet en hogares por región",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 1068,
       "downloadUrl": "/api/download/card/T07"
@@ -87,7 +87,7 @@
       "axisNumber": "03",
       "axisTitle": "Territorio y Regiones",
       "title": "Las 7 regiones de planeación de Yucatán",
-      "source": "Regiones_YUc.gpkg · Regionalización Estatal de Yucatán",
+      "source": "Gobierno del Estado de Yucatán · Regionalización Estatal (7 regiones)",
       "format": "CSV",
       "sizeBytes": 1449,
       "downloadUrl": "/api/download/card/T08"
@@ -98,7 +98,7 @@
       "axisNumber": "03",
       "axisTitle": "Territorio y Regiones",
       "title": "Densidad poblacional en los 106 municipios",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 1352,
       "downloadUrl": "/api/download/card/T09"
@@ -108,10 +108,10 @@
       "axisId": "territorio",
       "axisNumber": "03",
       "axisTitle": "Territorio y Regiones",
-      "title": "Zona Metropolitana de Mérida (ZMM 2026)",
-      "source": "ZMM26.gpkg · Delimitación Zona Metropolitana de Mérida e INEGI 2020",
+      "title": "Zona Metropolitana de Mérida",
+      "source": "Delimitación de la Zona Metropolitana de Mérida e INEGI, Censo de Población y Vivienda 2020",
       "format": "CSV",
-      "sizeBytes": 1332,
+      "sizeBytes": 1374,
       "downloadUrl": "/api/download/card/T10"
     },
     {
@@ -120,7 +120,7 @@
       "axisNumber": "04",
       "axisTitle": "Movilidad y Accesibilidad",
       "title": "Medios de transporte disponibles en las viviendas",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 873,
       "downloadUrl": "/api/download/card/T11"
@@ -131,7 +131,7 @@
       "axisNumber": "04",
       "axisTitle": "Movilidad y Accesibilidad",
       "title": "Municipios con mayor tenencia de automóvil",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 1329,
       "downloadUrl": "/api/download/card/T12"
@@ -142,7 +142,7 @@
       "axisNumber": "04",
       "axisTitle": "Movilidad y Accesibilidad",
       "title": "Población con discapacidad y demanda de accesibilidad",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 1306,
       "downloadUrl": "/api/download/card/T13"
@@ -174,8 +174,8 @@
       "axisId": "bienestar",
       "axisNumber": "05",
       "axisTitle": "Bienestar y Rezago Social",
-      "title": "Grado de Rezago Social en AGEB urbanas (CONEVAL)",
-      "source": "CONEVAL / INEGI (AGEB Urbanas 2020 · Censo2020.gpkg)",
+      "title": "Grado de Rezago Social en AGEB urbanas",
+      "source": "CONEVAL e INEGI, Índice de Rezago Social Urbano por AGEB (2020)",
       "format": "CSV",
       "sizeBytes": 974,
       "downloadUrl": "/api/download/card/T14"
@@ -186,7 +186,7 @@
       "axisNumber": "05",
       "axisTitle": "Bienestar y Rezago Social",
       "title": "Grado promedio de escolaridad por región",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 1051,
       "downloadUrl": "/api/download/card/T15"
@@ -197,7 +197,7 @@
       "axisNumber": "05",
       "axisTitle": "Bienestar y Rezago Social",
       "title": "Afiliación a servicios de salud en Yucatán",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 813,
       "downloadUrl": "/api/download/card/T16"
@@ -208,9 +208,9 @@
       "axisNumber": "06",
       "axisTitle": "Economía y Empleo",
       "title": "Población Económicamente Activa (PEA)",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
-      "sizeBytes": 1286,
+      "sizeBytes": 1364,
       "downloadUrl": "/api/download/card/T17"
     },
     {
@@ -219,7 +219,7 @@
       "axisNumber": "06",
       "axisTitle": "Economía y Empleo",
       "title": "Participación laboral por sexo en el estado",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 794,
       "downloadUrl": "/api/download/card/T18"
@@ -230,7 +230,7 @@
       "axisNumber": "06",
       "axisTitle": "Economía y Empleo",
       "title": "Participación laboral femenina por región",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 1071,
       "downloadUrl": "/api/download/card/T19"
@@ -241,7 +241,7 @@
       "axisNumber": "07",
       "axisTitle": "Lengua Maya e Identidad",
       "title": "Hablantes de lengua maya en los 106 municipios",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 1326,
       "downloadUrl": "/api/download/card/T20"
@@ -252,7 +252,7 @@
       "axisNumber": "07",
       "axisTitle": "Lengua Maya e Identidad",
       "title": "Mujeres y hombres hablantes de lengua indígena",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 794,
       "downloadUrl": "/api/download/card/T21"
@@ -263,7 +263,7 @@
       "axisNumber": "07",
       "axisTitle": "Lengua Maya e Identidad",
       "title": "Presencia regional de la lengua maya en Yucatán",
-      "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
+      "source": "INEGI, Censo de Población y Vivienda 2020 (106 municipios)",
       "format": "CSV",
       "sizeBytes": 1067,
       "downloadUrl": "/api/download/card/T22"
@@ -305,18 +305,18 @@
   "layers": [
     {
       "id": "municipios",
-      "name": "106 Municipios de Yucatán (INEGI + SESNSP + ATUS)",
-      "category": "Marco Geoestadístico / Censo 2020",
+      "name": "106 Municipios de Yucatán (Censo 2020, Seguridad y Vialidad)",
+      "category": "División Municipal",
       "geometryType": "Polígonos",
       "features": 106,
       "format": "GeoJSON",
-      "sizeBytes": 1576069,
+      "sizeBytes": 1575772,
       "downloadUrl": "/api/download/layer/municipios",
       "file": "municipios.geojson"
     },
     {
       "id": "regiones_yucatan",
-      "name": "7 Regiones Oficiales de Yucatán (Regiones_YUc)",
+      "name": "7 Regiones Oficiales de Yucatán",
       "category": "Regionalización Estatal",
       "geometryType": "Polígonos",
       "features": 7,
@@ -327,7 +327,7 @@
     },
     {
       "id": "zmm_2026",
-      "name": "Zona Metropolitana de Mérida (ZMM 2026)",
+      "name": "Zona Metropolitana de Mérida (13 municipios)",
       "category": "Delimitación Metropolitana",
       "geometryType": "Polígonos",
       "features": 13,
@@ -338,8 +338,8 @@
     },
     {
       "id": "agebs_rezago_social",
-      "name": "AGEB Urbanas 2020 — Grado de Rezago Social (CONEVAL)",
-      "category": "Rezago Social / AGEB",
+      "name": "AGEB Urbanas — Grado de Rezago Social (CONEVAL)",
+      "category": "Rezago Social Urbano",
       "geometryType": "Polígonos",
       "features": 1532,
       "format": "GeoJSON",

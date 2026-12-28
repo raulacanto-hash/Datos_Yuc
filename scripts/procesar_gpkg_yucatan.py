@@ -35,6 +35,7 @@ LAYERS_DIR.mkdir(parents=True, exist_ok=True)
 MUN_SHP = RAW_CARTO / "31mun.shp"
 REGIONES_GPKG = RAW_CARTO / "Regiones_YUc.gpkg"
 ZMM_SHP = RAW_CARTO / "31ZMM.shp"
+ZMM_GPKG = RAW_CARTO / "ZMM26.gpkg"
 CENSO_GPKG = RAW_CARTO / "Censo2020.gpkg"
 ITER_CSV = RAW_INEGI / "ITER_31CSV20.csv"
 
@@ -158,18 +159,23 @@ def export_regiones():
 
 
 def export_zmm():
-    print("→ Exportando 31ZMM.shp (Zona Metropolitana de Mérida -> WGS84 exacto)...")
     out_path = LAYERS_DIR / "zmm_2026.geojson"
-    if out_path.exists():
-        out_path.unlink()
-    run_ogr([
-        "-f", "GeoJSON",
-        "-t_srs", "EPSG:4326",
-        "-makevalid",
-        str(out_path),
-        str(ZMM_SHP),
-    ])
-    gj = clean_geojson(out_path, decimals=5)
+    if ZMM_SHP.exists():
+        print("→ Exportando 31ZMM.shp (Zona Metropolitana de Mérida -> WGS84 exacto)...")
+        if out_path.exists():
+            out_path.unlink()
+        run_ogr(["-f", "GeoJSON", "-t_srs", "EPSG:4326", "-makevalid", str(out_path), str(ZMM_SHP)])
+        gj = clean_geojson(out_path, decimals=5)
+    elif out_path.exists():
+        print("→ Conservando capa existente de la Zona Metropolitana de Mérida (13 municipios)...")
+        gj = json.loads(out_path.read_text(encoding="utf-8"))
+    elif ZMM_GPKG.exists():
+        print("→ Exportando ZMM26.gpkg (Zona Metropolitana de Mérida -> WGS84 exacto)...")
+        run_ogr(["-f", "GeoJSON", "-t_srs", "EPSG:4326", "-makevalid", str(out_path), str(ZMM_GPKG)])
+        gj = clean_geojson(out_path, decimals=5)
+    else:
+        return {"type": "FeatureCollection", "features": []}, set()
+
     zmm_cves = set()
     for f in gj["features"]:
         p = f["properties"]
@@ -317,6 +323,7 @@ def build_municipios(iter_muns, loc_counts, ageb_by_mun, regiones_gj, zmm_cves):
         pob_f = int(to_num(r.get("POBFEM")))
         pob_m = int(to_num(r.get("POBMAS")))
         p3 = to_num(r.get("P_3YMAS")) or pob
+        p5 = to_num(r.get("P_5YMAS")) or pob
         p12 = to_num(r.get("P_12YMAS")) or pob
         viv = int(to_num(r.get("TVIVPARHAB")))
         hog = int(to_num(r.get("TOTHOG")))
@@ -326,7 +333,7 @@ def build_municipios(iter_muns, loc_counts, ageb_by_mun, regiones_gj, zmm_cves):
         ocup = int(to_num(r.get("POCUPADA")))
         hli = int(to_num(r.get("P3YM_HLI")))
         pnacoe = int(to_num(r.get("PNACOE")))
-        pres15 = int(to_num(r.get("PRES2015")))
+        presoe15 = int(to_num(r.get("PRESOE15")))
         disc = int(to_num(r.get("PCON_DISC")))
         jef_f = int(to_num(r.get("HOGJEF_F")))
         ss = int(to_num(r.get("PDER_SS")))
@@ -352,8 +359,8 @@ def build_municipios(iter_muns, loc_counts, ageb_by_mun, regiones_gj, zmm_cves):
             "MAYA_PCT": pct(hli, p3),
             "PNACOE": pnacoe,
             "PNACOE_PCT": pct(pnacoe, pob),
-            "PRES2015": pres15,
-            "PRES2015_PCT": pct(pres15, pob),
+            "PRESOE15": presoe15,
+            "PRESOE15_PCT": pct(presoe15, p5),
             "PCON_DISC": disc,
             "DISC_PCT": pct(disc, pob),
             "GRAPROES": round(to_num(r.get("GRAPROES")), 1),
@@ -432,6 +439,7 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
     tot_fem = int(to_num(sr["POBFEM"]))
     tot_mas = int(to_num(sr["POBMAS"]))
     tot_p3 = to_num(sr["P_3YMAS"])
+    tot_p5 = to_num(sr["P_5YMAS"])
     tot_p12 = to_num(sr["P_12YMAS"])
     tot_viv = int(to_num(sr["TVIVPARHAB"]))
     tot_hog = int(to_num(sr["TOTHOG"]))
@@ -440,7 +448,7 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
     tot_hli_f = int(to_num(sr["P3YM_HLI_F"]))
     tot_hli_m = int(to_num(sr["P3YM_HLI_M"]))
     tot_pnacoe = int(to_num(sr["PNACOE"]))
-    tot_pres15 = int(to_num(sr["PRES2015"]))
+    tot_presoe15 = int(to_num(sr["PRESOE15"]))
     tot_disc = int(to_num(sr["PCON_DISC"]))
     tot_pea = int(to_num(sr["PEA"]))
     tot_pea_f = int(to_num(sr["PEA_F"]))
@@ -462,7 +470,7 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
     esc_m_est = round(to_num(sr["GRAPROES_M"]), 1)
     prom_ocup = round(to_num(sr["PROM_OCUP"]), 2)
 
-    # Pirámide real por grandes grupos desde ITER 2020
+    # Pirámide real por grandes grupos desde el Censo 2020
     p0_14_m = to_num(sr["P_0A2_M"]) + to_num(sr["P_3A5_M"]) + to_num(sr["P_6A11_M"]) + to_num(sr["P_12A14_M"])
     p0_14_f = to_num(sr["P_0A2_F"]) + to_num(sr["P_3A5_F"]) + to_num(sr["P_6A11_F"]) + to_num(sr["P_12A14_F"])
     p15_24_m = to_num(sr["P_15A17_M"]) + to_num(sr["P_18A24_M"])
@@ -516,10 +524,10 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
     rez_muy_bajo = int(rezago_global.get("Muy bajo", 0))
     rez_valid = max(1, rez_muy_alto + rez_alto + rez_medio + rez_bajo + rez_muy_bajo)
 
-    src_iter = "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)"
-    src_reg = "Regiones_YUc.gpkg · Regionalización Estatal de Yucatán"
-    src_zmm = "ZMM26.gpkg · Delimitación Zona Metropolitana de Mérida e INEGI 2020"
-    src_coneval = "CONEVAL / INEGI (AGEB Urbanas 2020 · Censo2020.gpkg)"
+    src_censo = "INEGI, Censo de Población y Vivienda 2020 (106 municipios)"
+    src_reg = "Gobierno del Estado de Yucatán · Regionalización Estatal (7 regiones)"
+    src_zmm = "Delimitación de la Zona Metropolitana de Mérida e INEGI, Censo de Población y Vivienda 2020"
+    src_coneval = "CONEVAL e INEGI, Índice de Rezago Social Urbano por AGEB (2020)"
 
     axes = [
         {
@@ -537,9 +545,9 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "title": "Cuántos somos en el estado de Yucatán",
                     "narrative": f"El Censo de Población y Vivienda 2020 registró {fmt_int(tot_pob)} habitantes en los 106 municipios de Yucatán: {fmt_int(tot_fem)} mujeres ({pct(tot_fem, tot_pob)}%) y {fmt_int(tot_mas)} hombres ({pct(tot_mas, tot_pob)}%). Seis municipios concentran el {pct(sum(m['POBTOT'] for m in top_pob), tot_pob)}% de la población estatal.",
                     "kpiValue": fmt_int(tot_pob),
-                    "kpiUnit": "habitantes en Yucatán (INEGI Censo 2020)",
+                    "kpiUnit": "habitantes en Yucatán (Censo 2020)",
                     "municipalField": "POBTOT",
-                    "municipalUnit": "habitantes totales en el municipio (2020)",
+                    "municipalUnit": "habitantes totales en el municipio (Censo 2020)",
                     "chartType": "bar-horizontal",
                     "series": [
                         {
@@ -551,8 +559,8 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                         }
                         for idx, m in enumerate(top_pob)
                     ],
-                    "note": "Incluye población urbana y rural completa de las 2,350+ localidades del ITER 2020.",
-                    "source": src_iter,
+                    "note": f"Incluye la población urbana y rural completa de las {fmt_int(tot_locs)} localidades censadas en el estado.",
+                    "source": src_censo,
                     "mapLayerId": "pob_total",
                 },
                 {
@@ -570,8 +578,8 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                         {"group": "15–24", "men": pct(p15_24_m, tot_pob), "women": pct(p15_24_f, tot_pob)},
                         {"group": "0–14", "men": pct(p0_14_m, tot_pob), "women": pct(p0_14_f, tot_pob)},
                     ],
-                    "note": "Porcentaje sobre la población total estatal (2,320,898 habitantes).",
-                    "source": src_iter,
+                    "note": "Porcentaje respecto a la población total estatal (2,320,898 habitantes).",
+                    "source": src_censo,
                     "mapLayerId": "pob_total",
                 },
                 {
@@ -579,24 +587,24 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "axisId": "demografia",
                     "badge": f"{pct(tot_pnacoe, tot_pob)}% nació en otra entidad",
                     "title": "Atracción migratoria y población nacida fuera de Yucatán",
-                    "narrative": f"En Yucatán viven {fmt_int(tot_pnacoe)} personas nacidas en otra entidad federativa ({pct(tot_pnacoe, tot_pob)}%) y {fmt_int(tot_pres15)} personas que residían en otro estado en 2015. La mayor proporción se concentra en la {{{{Zona Metropolitana*}}}} de Mérida y la franja costera.",
+                    "narrative": f"En Yucatán viven {fmt_int(tot_pnacoe)} personas nacidas en otra entidad federativa ({pct(tot_pnacoe, tot_pob)}%) y {fmt_int(tot_presoe15)} personas de 5 años y más que residían en otro estado en 2015 ({pct(tot_presoe15, tot_p5)}%). La mayor proporción se concentra en la {{{{Zona Metropolitana*}}}} de Mérida y la franja costera.",
                     "kpiValue": fmt_int(tot_pnacoe),
-                    "kpiUnit": f"habitantes nacidos en otra entidad (PNACOE · {pct(tot_pnacoe, tot_pob)}%)",
+                    "kpiUnit": f"habitantes nacidos en otra entidad federativa ({pct(tot_pnacoe, tot_pob)}%)",
                     "municipalField": "PNACOE_PCT",
-                    "municipalUnit": "% población nacida en otra entidad",
+                    "municipalUnit": "% de la población nacida en otra entidad",
                     "chartType": "bar-horizontal",
                     "series": [
                         {
                             "label": m["NOMGEO"],
                             "value": m["PNACOE_PCT"],
                             "display": f"{m['PNACOE_PCT']}%",
-                            "sub": f"{fmt_int(m['PNACOE'])} pers. · {m['REGION']}",
+                            "sub": f"{fmt_int(m['PNACOE'])} personas · {m['REGION']}",
                             "highlight": idx < 2,
                         }
                         for idx, m in enumerate(top_mig)
                     ],
-                    "note": "Municipios con más de 5,000 habitantes ordenados por proporción de población nacida en otra entidad.",
-                    "source": src_iter,
+                    "note": "Municipios con más de 5,000 habitantes ordenados por proporción de residentes nacidos en otra entidad del país.",
+                    "source": src_censo,
                     "mapLayerId": "migracion",
                 },
                 {
@@ -608,7 +616,7 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "kpiValue": f"{pct(tot_jef_f, tot_hog)}%",
                     "kpiUnit": f"de {fmt_int(tot_hog)} hogares tienen jefatura femenina",
                     "municipalField": "JEF_FEM_PCT",
-                    "municipalUnit": "% hogares con jefatura femenina",
+                    "municipalUnit": "% de hogares con jefatura femenina",
                     "chartType": "bar-horizontal",
                     "series": [
                         {
@@ -620,8 +628,8 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                         }
                         for idx, m in enumerate(top_jef)
                     ],
-                    "note": "Calculado sobre hogares censales (HOGJEF_F / TOTHOG) en municipios con 1,500 o más hogares.",
-                    "source": src_iter,
+                    "note": "Porcentaje de hogares encabezados por una mujer respecto al total de hogares censales, en municipios con 1,500 o más hogares.",
+                    "source": src_censo,
                     "mapLayerId": "jefatura_fem",
                 },
             ],
@@ -641,9 +649,9 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "title": "Parque de viviendas particulares habitadas",
                     "narrative": f"Yucatán contabiliza {fmt_int(tot_viv)} viviendas particulares habitadas en sus 106 municipios, con un promedio estatal de {prom_ocup} ocupantes por vivienda. Mérida concentra el {pct(top_pob[0]['TVIVPARHAB'], tot_viv)}% del total estatal.",
                     "kpiValue": fmt_int(tot_viv),
-                    "kpiUnit": "viviendas particulares habitadas (TVIVPARHAB)",
+                    "kpiUnit": "viviendas particulares habitadas en Yucatán",
                     "municipalField": "TVIVPARHAB",
-                    "municipalUnit": "viviendas particulares habitadas",
+                    "municipalUnit": "viviendas particulares habitadas en el municipio",
                     "chartType": "bar-horizontal",
                     "series": [
                         {
@@ -655,8 +663,8 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                         }
                         for idx, m in enumerate(sorted(mun_list, key=lambda x: x["TVIVPARHAB"], reverse=True)[:6])
                     ],
-                    "note": "Total oficial de viviendas particulares habitadas con moradores presentes (ITER 2020).",
-                    "source": src_iter,
+                    "note": "Total de viviendas particulares habitadas con moradores presentes al momento del levantamiento censal.",
+                    "source": src_censo,
                     "mapLayerId": "viviendas",
                 },
                 {
@@ -666,18 +674,18 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "title": "Servicios básicos en las viviendas de Yucatán",
                     "narrative": f"El {pct(tot_elec, tot_viv)}% de las viviendas cuenta con electricidad y el {pct(tot_agua, tot_viv)}% con agua entubada, mientras que el drenaje alcanza {pct(tot_dren, tot_viv)}%. Las viviendas con piso de tierra representan el {pct(tot_pisoti, tot_viv)}% ({fmt_int(tot_pisoti)}).",
                     "kpiValue": f"{pct(tot_agua, tot_viv)}%",
-                    "kpiUnit": "de viviendas con agua entubada (VPH_AGUADV)",
+                    "kpiUnit": "de viviendas con agua entubada",
                     "municipalField": "AGUA_PCT",
-                    "municipalUnit": "% viviendas con agua entubada",
+                    "municipalUnit": "% de viviendas con agua entubada",
                     "chartType": "stacked",
                     "segments": [
-                        {"label": "Energía eléctrica (VPH_C_ELEC)", "value": pct(tot_elec, tot_viv), "color": "#0E8A72"},
-                        {"label": "Agua entubada (VPH_AGUADV)", "value": pct(tot_agua, tot_viv), "color": "#2176AE"},
-                        {"label": "Drenaje sanitario (VPH_DRENAJ)", "value": pct(tot_dren, tot_viv), "color": "#C96A2B"},
-                        {"label": "Todos los servicios (VPH_C_SERV)", "value": pct(tot_serv, tot_viv), "color": "#34546B"},
+                        {"label": "Energía eléctrica", "value": pct(tot_elec, tot_viv), "color": "#0E8A72"},
+                        {"label": "Agua entubada", "value": pct(tot_agua, tot_viv), "color": "#2176AE"},
+                        {"label": "Drenaje sanitario", "value": pct(tot_dren, tot_viv), "color": "#C96A2B"},
+                        {"label": "Agua, electricidad y drenaje completos", "value": pct(tot_serv, tot_viv), "color": "#34546B"},
                     ],
-                    "note": "Porcentajes calculados sobre el total de viviendas particulares habitadas (TVIVPARHAB).",
-                    "source": src_iter,
+                    "note": f"Porcentajes calculados sobre el total estatal de {fmt_int(tot_viv)} viviendas particulares habitadas.",
+                    "source": src_censo,
                     "mapLayerId": "agua",
                 },
                 {
@@ -687,13 +695,13 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "title": "Conectividad a internet en hogares por región",
                     "narrative": f"A nivel estatal, el {pct(tot_inter, tot_viv)}% de las viviendas dispone de internet ({fmt_int(tot_inter)} viviendas). La brecha territorial entre los municipios metropolitanos del Noroeste y las regiones rurales del Oriente y Sur supera los 45 puntos porcentuales.",
                     "kpiValue": f"{pct(tot_inter, tot_viv)}%",
-                    "kpiUnit": "de viviendas con acceso a internet (VPH_INTER)",
+                    "kpiUnit": "de viviendas con acceso a internet en el hogar",
                     "municipalField": "INTERNET_PCT",
-                    "municipalUnit": "% viviendas con internet en el municipio",
+                    "municipalUnit": "% de viviendas con internet en el municipio",
                     "chartType": "dot-range",
                     "rangeData": regional_range("INTERNET_PCT"),
-                    "note": "Rango municipal (mínimo, promedio regional y máximo) del porcentaje de viviendas con internet.",
-                    "source": src_iter,
+                    "note": "Rango municipal (mínimo, promedio regional y máximo) del porcentaje de viviendas con conexión a internet.",
+                    "source": src_censo,
                     "mapLayerId": "internet",
                 },
             ],
@@ -709,13 +717,13 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                 {
                     "id": "T08",
                     "axisId": "territorio",
-                    "badge": f"7 regiones · {fmt_int(reg_area_total)} km²",
+                    "badge": f"7 regiones · {fmt_int(tot_area)} km²",
                     "title": "Las 7 regiones de planeación de Yucatán",
-                    "narrative": f"Yucatán se integra por 7 regiones oficiales que abarcan {fmt_int(reg_area_total)} km² y 106 municipios. La región Noroeste concentra la mayor población, mientras Oriente, Sur y Noreste resguardan la mayor superficie territorial y rural.",
+                    "narrative": f"Yucatán se organiza en 7 regiones estatales que agrupan a los 106 municipios en una superficie de {fmt_int(tot_area)} km². La región Noroeste concentra la mayor población, mientras Oriente, Sur y Noreste abarcan la mayor extensión territorial y rural.",
                     "kpiValue": "7",
-                    "kpiUnit": f"regiones estatales · {fmt_int(tot_area)} km² de superficie oficial",
+                    "kpiUnit": f"regiones estatales · {fmt_int(tot_area)} km² de superficie total",
                     "municipalField": "AREA_KM2",
-                    "municipalUnit": "km² de superficie municipal (Marco Geoestadístico)",
+                    "municipalUnit": "km² de superficie municipal",
                     "chartType": "bar-horizontal",
                     "series": [
                         {
@@ -727,7 +735,7 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                         }
                         for idx, r in enumerate(reg_list)
                     ],
-                    "note": "Superficie y población regional conforme a la capa oficial Regiones_YUc.gpkg.",
+                    "note": "Distribución territorial y poblacional conforme a la regionalización oficial del Estado de Yucatán.",
                     "source": src_reg,
                     "mapLayerId": "densidad",
                 },
@@ -752,32 +760,32 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                         }
                         for idx, m in enumerate(top_dens)
                     ],
-                    "note": "Densidad calculada con la superficie oficial del Marco Geoestadístico (31mun.shp) y población ITER 2020.",
-                    "source": src_iter,
+                    "note": "Densidad calculada a partir de la superficie oficial del Marco Geoestadístico Nacional y la población del Censo 2020.",
+                    "source": src_censo,
                     "mapLayerId": "densidad",
                 },
                 {
                     "id": "T10",
                     "axisId": "territorio",
-                    "badge": f"{len(zmm_muns)} municipios en ZMM 2026",
-                    "title": "Zona Metropolitana de Mérida (ZMM 2026)",
-                    "narrative": f"La delimitación de la {{{{Zona Metropolitana*}}}} de Mérida ({len(zmm_muns)} municipios en ZMM26.gpkg) reúne {fmt_int(zmm_pob)} habitantes, equivalente al {pct(zmm_pob, tot_pob)}% de la población total de Yucatán.",
+                    "badge": f"{len(zmm_muns)} municipios metropolitanos",
+                    "title": "Zona Metropolitana de Mérida",
+                    "narrative": f"La delimitación vigente de la {{{{Zona Metropolitana*}}}} de Mérida integra {len(zmm_muns)} municipios que en conjunto reúnen {fmt_int(zmm_pob)} habitantes, equivalente al {pct(zmm_pob, tot_pob)}% de la población total de Yucatán.",
                     "kpiValue": f"{pct(zmm_pob, tot_pob)}%",
-                    "kpiUnit": f"vive en la ZMM ({fmt_int(zmm_pob)} hab. en {len(zmm_muns)} municipios)",
-                    "municipalField": "LOCALIDADES",
-                    "municipalUnit": "localidades registradas en el municipio (ITER 2020)",
+                    "kpiUnit": f"vive en la Zona Metropolitana ({fmt_int(zmm_pob)} hab. en {len(zmm_muns)} municipios)",
+                    "municipalField": "POBTOT",
+                    "municipalUnit": "habitantes en el municipio seleccionado (Censo 2020)",
                     "chartType": "bar-horizontal",
                     "series": [
                         {
                             "label": m["NOMGEO"],
                             "value": m["POBTOT"],
                             "display": f"{m['POBTOT']/1000:.1f}k" if m["POBTOT"] >= 10000 else fmt_int(m["POBTOT"]),
-                            "sub": f"{pct(m['POBTOT'], zmm_pob)}% de la ZMM · {m['LOCALIDADES']} loc.",
+                            "sub": f"{pct(m['POBTOT'], zmm_pob)}% de la ZMM · {m['LOCALIDADES']} localidades",
                             "highlight": idx == 0,
                         }
                         for idx, m in enumerate(zmm_muns[:6])
                     ],
-                    "note": "Puedes activar la capa de la Zona Metropolitana de Mérida (ZMM 2026) directamente en El Territorio.",
+                    "note": "Puedes activar el contorno de los 13 municipios de la Zona Metropolitana de Mérida directamente en el módulo El Territorio.",
                     "source": src_zmm,
                     "mapLayerId": "pob_total",
                 },
@@ -800,15 +808,15 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "kpiValue": f"{pct(tot_auto, tot_viv)}%",
                     "kpiUnit": f"de viviendas cuenta con automóvil ({fmt_int(tot_auto)})",
                     "municipalField": "AUTO_PCT",
-                    "municipalUnit": "% viviendas con automóvil o camioneta",
+                    "municipalUnit": "% de viviendas con automóvil o camioneta",
                     "chartType": "stacked",
                     "segments": [
                         {"label": f"Automóvil o camioneta ({fmt_int(tot_auto)})", "value": pct(tot_auto, tot_viv), "color": "#2176AE"},
                         {"label": f"Bicicleta ({fmt_int(tot_bici)})", "value": pct(tot_bici, tot_viv), "color": "#0E8A72"},
                         {"label": f"Motocicleta o motoneta ({fmt_int(tot_moto)})", "value": pct(tot_moto, tot_viv), "color": "#D4831A"},
                     ],
-                    "note": "Un mismo hogar puede contar con más de un modo de transporte (variables VPH_AUTOM, VPH_BICI y VPH_MOTO).",
-                    "source": src_iter,
+                    "note": "Un mismo hogar puede contar con más de un medio de transporte (automóvil, bicicleta y/o motocicleta).",
+                    "source": src_censo,
                     "mapLayerId": "auto",
                 },
                 {
@@ -818,9 +826,9 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "title": "Municipios con mayor tenencia de automóvil",
                     "narrative": f"La motorización en automóvil se concentra fuertemente en la zona metropolitana de Mérida ({top_auto[0]['NOMGEO']} encabeza con {top_auto[0]['AUTO_PCT']}%), mientras que en cabeceras del interior predominan la motocicleta y la bicicleta.",
                     "kpiValue": f"{top_auto[0]['AUTO_PCT']}%",
-                    "kpiUnit": f"máximo municipal de viviendas con auto ({top_auto[0]['NOMGEO']})",
-                    "municipalField": "MOTO_PCT",
-                    "municipalUnit": "% viviendas con motocicleta en el municipio",
+                    "kpiUnit": f"máximo municipal de viviendas con automóvil ({top_auto[0]['NOMGEO']})",
+                    "municipalField": "AUTO_PCT",
+                    "municipalUnit": "% de viviendas con automóvil o camioneta en el municipio",
                     "chartType": "bar-horizontal",
                     "series": [
                         {
@@ -832,8 +840,8 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                         }
                         for idx, m in enumerate(top_auto)
                     ],
-                    "note": "Municipios con al menos 1,500 viviendas particulares habitadas.",
-                    "source": src_iter,
+                    "note": "Municipios con al menos 1,500 viviendas particulares habitadas, ordenados por tenencia de automóvil o camioneta.",
+                    "source": src_censo,
                     "mapLayerId": "auto",
                 },
                 {
@@ -843,9 +851,9 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "title": "Población con discapacidad y demanda de accesibilidad",
                     "narrative": f"En Yucatán residen {fmt_int(tot_disc)} personas con alguna discapacidad ({pct(tot_disc, tot_pob)}% de la población total). Su distribución territorial orienta la planeación de banquetas accesibles, transporte adaptado y servicios de rehabilitación.",
                     "kpiValue": fmt_int(tot_disc),
-                    "kpiUnit": f"personas con discapacidad (PCON_DISC · {pct(tot_disc, tot_pob)}%)",
+                    "kpiUnit": f"personas con alguna discapacidad ({pct(tot_disc, tot_pob)}% de la población)",
                     "municipalField": "DISC_PCT",
-                    "municipalUnit": "% población con discapacidad",
+                    "municipalUnit": "% de población con alguna discapacidad",
                     "chartType": "bar-horizontal",
                     "series": [
                         {
@@ -857,8 +865,8 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                         }
                         for idx, m in enumerate(top_disc)
                     ],
-                    "note": "Municipios con más de 5,000 habitantes ordenados por porcentaje de población con discapacidad.",
-                    "source": src_iter,
+                    "note": "Municipios con más de 5,000 habitantes ordenados por proporción de población con alguna limitación o discapacidad.",
+                    "source": src_censo,
                     "mapLayerId": "discapacidad",
                 },
             ],
@@ -875,8 +883,8 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "id": "T14",
                     "axisId": "bienestar",
                     "badge": f"{fmt_int(tot_agebs)} AGEB evaluadas",
-                    "title": "Grado de Rezago Social en AGEB urbanas (CONEVAL)",
-                    "narrative": f"De las {fmt_int(tot_agebs)} {{{{AGEB*}}}} urbanas clasificadas por {{{{CONEVAL*}}}} en Yucatán, {fmt_int(rez_muy_alto)} presentan grado Muy alto ({pct(rez_muy_alto, rez_valid)}%) y {fmt_int(rez_alto)} grado Alto ({pct(rez_alto, rez_valid)}%). Activa la capa AGEB en El Territorio para explorarlas colonia por colonia.",
+                    "title": "Grado de Rezago Social en AGEB urbanas",
+                    "narrative": f"De las {fmt_int(tot_agebs)} {{{{AGEB*}}}} urbanas clasificadas por {{{{CONEVAL*}}}} en Yucatán, {fmt_int(rez_muy_alto)} presentan grado Muy alto ({pct(rez_muy_alto, rez_valid)}%) y {fmt_int(rez_alto)} grado Alto ({pct(rez_alto, rez_valid)}%). Activa la capa de AGEB en El Territorio para explorarlas colonia por colonia.",
                     "kpiValue": f"{pct(rez_alto + rez_muy_alto, rez_valid)}%",
                     "kpiUnit": f"de las AGEB urbanas en rezago Alto o Muy alto ({fmt_int(rez_alto + rez_muy_alto)})",
                     "municipalField": "REZAGO_ALTO_PCT",
@@ -889,7 +897,7 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                         {"label": f"Bajo ({rez_bajo} AGEB)", "value": pct(rez_bajo, rez_valid), "color": "#3A9D8F"},
                         {"label": f"Muy bajo ({rez_muy_bajo} AGEB)", "value": pct(rez_muy_bajo, rez_valid), "color": "#0E8A72"},
                     ],
-                    "note": "Clasificación oficial del Índice de Rezago Social Urbano (CONEVAL) sobre 1,532 AGEB urbanas.",
+                    "note": f"Clasificación oficial del Índice de Rezago Social Urbano (CONEVAL) aplicada a las {fmt_int(tot_agebs)} AGEB urbanas de Yucatán.",
                     "source": src_coneval,
                     "mapLayerId": "rezago_alto",
                 },
@@ -900,32 +908,32 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "title": "Grado promedio de escolaridad por región",
                     "narrative": f"La población de 15 años y más en Yucatán tiene un {{{{Grado de escolaridad*}}}} de {esc_est} años ({esc_f_est} en mujeres y {esc_m_est} en hombres). Existe una diferencia de más de 4 años entre la capital y municipios rurales del Oriente y Sur.",
                     "kpiValue": f"{esc_est}",
-                    "kpiUnit": "años promedio de escolaridad (GRAPROES, 15+ años)",
+                    "kpiUnit": "años promedio de escolaridad (población de 15 años y más)",
                     "municipalField": "GRAPROES",
                     "municipalUnit": "años promedio de escolaridad",
                     "chartType": "dot-range",
                     "rangeData": regional_range("GRAPROES"),
-                    "note": "Rango municipal (mínimo, promedio y máximo) del indicador GRAPROES por región.",
-                    "source": src_iter,
+                    "note": "Rango municipal (mínimo, promedio regional y máximo) del grado promedio de escolaridad por región.",
+                    "source": src_censo,
                     "mapLayerId": "escolaridad",
                 },
                 {
                     "id": "T16",
                     "axisId": "bienestar",
-                    "badge": f"{pct(tot_sinder, tot_pob)}% sin derechohabiencia",
+                    "badge": f"{pct(tot_sinder, tot_pob)}% sin afiliación",
                     "title": "Afiliación a servicios de salud en Yucatán",
                     "narrative": f"El {pct(tot_ss, tot_pob)}% de la población estatal ({fmt_int(tot_ss)} personas) reportó afiliación a alguna institución de salud pública o privada, mientras {fmt_int(tot_sinder)} personas ({pct(tot_sinder, tot_pob)}%) no cuentan con afiliación.",
                     "kpiValue": f"{pct(tot_ss, tot_pob)}%",
                     "kpiUnit": f"con afiliación a servicios de salud ({fmt_int(tot_ss)} personas)",
                     "municipalField": "SALUD_PCT",
-                    "municipalUnit": "% población afiliada a servicios de salud",
+                    "municipalUnit": "% de población afiliada a servicios de salud",
                     "chartType": "stacked",
                     "segments": [
                         {"label": f"Con afiliación a servicios de salud ({fmt_int(tot_ss)})", "value": pct(tot_ss, tot_pob), "color": "#3B5B8A"},
                         {"label": f"Sin afiliación ({fmt_int(tot_sinder)})", "value": pct(tot_sinder, tot_pob), "color": "#C96A2B"},
                     ],
-                    "note": "Indicadores PDER_SS y PSINDER sobre la población total estatal (ITER 2020).",
-                    "source": src_iter,
+                    "note": "Proporción de la población estatal afiliada a instituciones de salud públicas o privadas frente a la población sin derechohabiencia.",
+                    "source": src_censo,
                     "mapLayerId": "salud",
                 },
             ],
@@ -947,20 +955,20 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "kpiValue": fmt_int(tot_pea),
                     "kpiUnit": f"personas económicamente activas ({pct(tot_ocup, tot_pea)}% ocupadas)",
                     "municipalField": "PEA_PCT",
-                    "municipalUnit": "% tasa de participación económica (12+ años)",
+                    "municipalUnit": "% de tasa de participación económica (12+ años)",
                     "chartType": "bar-horizontal",
                     "series": [
                         {
                             "label": m["NOMGEO"],
                             "value": m["PEA_PCT"],
                             "display": f"{m['PEA_PCT']}%",
-                            "sub": f"{fmt_int(m['PEA'])} PEA · {m['REGION']}",
+                            "sub": f"{fmt_int(m['PEA'])} personas activas · {m['REGION']}",
                             "highlight": idx == 0,
                         }
                         for idx, m in enumerate(top_pea)
                     ],
-                    "note": "Municipios con más de 10,000 habitantes ordenados por tasa de participación económica (PEA / P_12YMAS).",
-                    "source": src_iter,
+                    "note": "Municipios con más de 10,000 habitantes ordenados por proporción de población de 12 años y más que trabaja o busca empleo.",
+                    "source": src_censo,
                     "mapLayerId": "pea",
                 },
                 {
@@ -972,14 +980,14 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "kpiValue": f"{pct(tot_pea_f, tot_pea)}%",
                     "kpiUnit": f"mujeres dentro de la PEA estatal ({fmt_int(tot_pea_f)} mujeres)",
                     "municipalField": "PEA_F_PCT",
-                    "municipalUnit": "% mujeres dentro de la PEA municipal",
+                    "municipalUnit": "% de mujeres dentro de la PEA municipal",
                     "chartType": "stacked",
                     "segments": [
                         {"label": f"Hombres en la PEA ({fmt_int(tot_pea_m)})", "value": pct(tot_pea_m, tot_pea), "color": "#0F292E"},
                         {"label": f"Mujeres en la PEA ({fmt_int(tot_pea_f)})", "value": pct(tot_pea_f, tot_pea), "color": "#D4831A"},
                     ],
-                    "note": "Distribución porcentual estatal de PEA_F y PEA_M (ITER 2020).",
-                    "source": src_iter,
+                    "note": "Distribución porcentual estatal de mujeres y hombres dentro de la Población Económicamente Activa.",
+                    "source": src_censo,
                     "mapLayerId": "pea",
                 },
                 {
@@ -989,13 +997,13 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "title": "Participación laboral femenina por región",
                     "narrative": "La participación de las mujeres en la PEA es más alta en el Noroeste y Litoral Centro, donde se concentra el comercio y los servicios, y desciende en municipios agrícolas del Oriente y Sur.",
                     "kpiValue": fmt_int(tot_ocup),
-                    "kpiUnit": "personas ocupadas en los 106 municipios (POCUPADA)",
+                    "kpiUnit": "personas ocupadas en los 106 municipios",
                     "municipalField": "POCUPADA",
                     "municipalUnit": "personas ocupadas en el municipio",
                     "chartType": "dot-range",
                     "rangeData": regional_range("PEA_F_PCT"),
-                    "note": "Rango municipal (mínimo, promedio y máximo) del porcentaje de mujeres en la PEA por región.",
-                    "source": src_iter,
+                    "note": "Rango municipal (mínimo, promedio regional y máximo) del porcentaje de mujeres dentro de la fuerza laboral por región.",
+                    "source": src_censo,
                     "mapLayerId": "pea",
                 },
             ],
@@ -1011,13 +1019,13 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                 {
                     "id": "T20",
                     "axisId": "cultura",
-                    "badge": "2º lugar nacional en % HLI",
+                    "badge": "2º lugar nacional en lengua indígena",
                     "title": "Hablantes de lengua maya en los 106 municipios",
                     "narrative": f"En Yucatán se contabilizan {fmt_int(tot_hli)} personas de 3 años y más hablantes de lengua indígena ({pct(tot_hli, tot_p3)}% del estado), predominantemente maya yucateco (<em>Maaya t’aan</em>). En municipios del Oriente como Tahdziú, Chemax y Chankom supera el 80%.",
                     "kpiValue": f"{pct(tot_hli, tot_p3)}%",
-                    "kpiUnit": f"habla lengua indígena ({fmt_int(tot_hli)} personas de 3+ años)",
+                    "kpiUnit": f"habla lengua indígena ({fmt_int(tot_hli)} personas de 3 años y más)",
                     "municipalField": "MAYA_PCT",
-                    "municipalUnit": "% hablantes de lengua maya en el municipio",
+                    "municipalUnit": "% de hablantes de lengua maya en el municipio",
                     "chartType": "bar-horizontal",
                     "series": [
                         {
@@ -1029,8 +1037,8 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                         }
                         for idx, m in enumerate(top_maya)
                     ],
-                    "note": "Municipios con al menos 2,000 habitantes ordenados por proporción de hablantes de lengua indígena (P3YM_HLI / P_3YMAS).",
-                    "source": src_iter,
+                    "note": "Municipios con al menos 2,000 habitantes ordenados por proporción de población de 3 años y más hablante de lengua indígena.",
+                    "source": src_censo,
                     "mapLayerId": "maya",
                 },
                 {
@@ -1042,14 +1050,14 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "kpiValue": fmt_int(tot_hli_f),
                     "kpiUnit": f"mujeres hablantes ({pct(tot_hli_f, tot_hli)}%) · {fmt_int(tot_hli_m)} hombres",
                     "municipalField": "P3YM_HLI",
-                    "municipalUnit": "hablantes de lengua indígena (P3YM_HLI)",
+                    "municipalUnit": "personas de 3 años y más hablantes de lengua indígena",
                     "chartType": "stacked",
                     "segments": [
                         {"label": f"Hombres hablantes ({fmt_int(tot_hli_m)})", "value": pct(tot_hli_m, tot_hli), "color": "#0F292E"},
                         {"label": f"Mujeres hablantes ({fmt_int(tot_hli_f)})", "value": pct(tot_hli_f, tot_hli), "color": "#9B365C"},
                     ],
-                    "note": "Desglose estatal oficial de P3YM_HLI_F y P3YM_HLI_M (ITER 2020).",
-                    "source": src_iter,
+                    "note": "Desglose estatal de mujeres y hombres de 3 años y más que hablan alguna lengua indígena.",
+                    "source": src_censo,
                     "mapLayerId": "maya",
                 },
                 {
@@ -1061,11 +1069,11 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
                     "kpiValue": "106",
                     "kpiUnit": "municipios con presencia viva de lengua maya",
                     "municipalField": "MAYA_PCT",
-                    "municipalUnit": "% hablantes de lengua indígena",
+                    "municipalUnit": "% de hablantes de lengua indígena",
                     "chartType": "dot-range",
                     "rangeData": regional_range("MAYA_PCT"),
-                    "note": "Rango municipal (mínimo, promedio y máximo) del porcentaje de hablantes por región.",
-                    "source": src_iter,
+                    "note": "Rango municipal (mínimo, promedio regional y máximo) del porcentaje de hablantes por región.",
+                    "source": src_censo,
                     "mapLayerId": "maya",
                 },
             ],
@@ -1073,7 +1081,7 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
     ]
 
     glossary = {
-        "Zona Metropolitana": "Conjunto de municipios integrados funcional y urbanamente alrededor de Mérida conforme a la delimitación ZMM 2026.",
+        "Zona Metropolitana": "Conjunto de 13 municipios integrados funcional y urbanamente alrededor de Mérida conforme a la delimitación vigente de la Zona Metropolitana de Mérida.",
         "AGEB": "Área Geoestadística Básica: unidad territorial del Marco Geoestadístico del INEGI que agrupa manzanas urbanas para el análisis censal y de rezago social.",
         "CONEVAL": "Consejo Nacional de Evaluación de la Política de Desarrollo Social, responsable del Índice de Rezago Social urbano por AGEB.",
         "Grado de escolaridad": "Número promedio de años aprobados en el Sistema Educativo Nacional por la población de 15 años y más (6 = primaria, 9 = secundaria, 12 = preparatoria).",
@@ -1091,7 +1099,6 @@ def build_indicators(state_row, mun_list, regiones_gj, zmm_cves, rezago_global):
             "totalLocalidades": tot_locs,
             "totalAgebs": tot_agebs,
             "sourceMode": "oficial",
-            "sourceFiles": ["31mun.shp", "ITER_31CSV20.csv", "Regiones_YUc.gpkg", "ZMM26.gpkg", "Censo2020.gpkg"],
             "updatedAt": datetime.now(timezone.utc).isoformat(),
         },
         "municipalities": sorted(mun_list, key=lambda x: x["CVEGEO"]),
@@ -1123,8 +1130,8 @@ def build_catalog(indicators, mun_gj, reg_gj, zmm_gj, ageb_gj):
     layers = [
         {
             "id": "municipios",
-            "name": "106 Municipios de Yucatán (INEGI 31mun + ITER 2020)",
-            "category": "Marco Geoestadístico / Censo 2020",
+            "name": "106 Municipios de Yucatán (Censo 2020 y Marco Geoestadístico)",
+            "category": "División Municipal",
             "geometryType": "Polígonos",
             "features": len(mun_gj["features"]),
             "format": "GeoJSON",
@@ -1134,7 +1141,7 @@ def build_catalog(indicators, mun_gj, reg_gj, zmm_gj, ageb_gj):
         },
         {
             "id": "regiones_yucatan",
-            "name": "7 Regiones Oficiales de Yucatán (Regiones_YUc)",
+            "name": "7 Regiones Oficiales de Yucatán",
             "category": "Regionalización Estatal",
             "geometryType": "Polígonos",
             "features": len(reg_gj["features"]),
@@ -1145,7 +1152,7 @@ def build_catalog(indicators, mun_gj, reg_gj, zmm_gj, ageb_gj):
         },
         {
             "id": "zmm_2026",
-            "name": "Zona Metropolitana de Mérida (ZMM 2026)",
+            "name": "Zona Metropolitana de Mérida (13 municipios)",
             "category": "Delimitación Metropolitana",
             "geometryType": "Polígonos",
             "features": len(zmm_gj["features"]),
@@ -1156,8 +1163,8 @@ def build_catalog(indicators, mun_gj, reg_gj, zmm_gj, ageb_gj):
         },
         {
             "id": "agebs_rezago_social",
-            "name": "AGEB Urbanas 2020 — Grado de Rezago Social (CONEVAL)",
-            "category": "Rezago Social / AGEB",
+            "name": "AGEB Urbanas — Grado de Rezago Social (CONEVAL)",
+            "category": "Rezago Social Urbano",
             "geometryType": "Polígonos",
             "features": len(ageb_gj["features"]),
             "format": "GeoJSON",

@@ -225,7 +225,7 @@ def rebuild_catalog(indicators, mun_geojson):
     layers = existing_catalog.get("layers", [])
     for layer in layers:
         if layer.get("id") == "municipios":
-            layer["name"] = "106 Municipios de Yucatán (INEGI + SESNSP + ATUS)"
+            layer["name"] = "106 Municipios de Yucatán (Censo 2020, Seguridad y Vialidad)"
             layer["features"] = len(mun_geojson["features"])
             layer["sizeBytes"] = MUN_GEOJSON.stat().st_size
 
