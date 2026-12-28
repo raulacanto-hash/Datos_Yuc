@@ -9,7 +9,7 @@
     "totalLocalidades": 2434,
     "totalAgebs": 1532,
     "sourceMode": "oficial",
-    "updatedAt": "2026-12-28T19:54:51.017469+00:00",
+    "updatedAt": "2026-12-28T21:52:58.130785+00:00",
     "incidenciaEstatal2023": 183.5,
     "incidenciaEstatal2024": 176.0,
     "incidenciaEstatal2025": 212.8,
@@ -7757,7 +7757,7 @@
           "kpiUnit": "delitos por cada 100 mil habitantes en Yucatán (2025)",
           "municipalField": "INC_DEL_2025",
           "municipalUnit": "tasa de incidencia delictiva por 100 mil hab. (2025)",
-          "chartType": "bar-time",
+          "chartType": "line-time",
           "series": [
             {
               "label": "2023",
@@ -7848,10 +7848,10 @@
           "title": "Brecha regional de la incidencia delictiva (2025)",
           "narrative": "El promedio municipal de incidencia delictiva en 2025 es más elevado en las regiones Poniente (148.3), Litoral Centro (146.4) y Noroeste (132.8), mientras que Oriente (70.8) y Centro (86.4) registran los promedios municipales más bajos del estado.",
           "kpiValue": "212.8",
-          "kpiUnit": "tasa estatal 2025 · compara el rango mínimo, promedio y máximo regional",
+          "kpiUnit": "delitos por 100 mil hab. en Yucatán (tasa estatal 2025)",
           "municipalField": "INC_DEL_2023",
           "municipalUnit": "tasa de incidencia delictiva por 100 mil hab. (2023)",
-          "chartType": "dot-range",
+          "chartType": "regional-avg",
           "rangeData": [
             {
               "label": "Poniente",

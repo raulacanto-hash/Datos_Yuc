@@ -409,7 +409,7 @@ def main():
                 "kpiUnit": "delitos por cada 100 mil habitantes en Yucatán (2025)",
                 "municipalField": "INC_DEL_2025",
                 "municipalUnit": "tasa de incidencia delictiva por 100 mil hab. (2025)",
-                "chartType": "bar-time",
+                "chartType": "line-time",
                 "series": [
                     {
                         "label": "2023",
@@ -476,10 +476,10 @@ def main():
                     "registran los promedios municipales más bajos del estado."
                 ),
                 "kpiValue": f"{inc_25:.1f}",
-                "kpiUnit": "tasa estatal 2025 · compara el rango mínimo, promedio y máximo regional",
+                "kpiUnit": "delitos por 100 mil hab. en Yucatán (tasa estatal 2025)",
                 "municipalField": "INC_DEL_2023",
                 "municipalUnit": "tasa de incidencia delictiva por 100 mil hab. (2023)",
-                "chartType": "dot-range",
+                "chartType": "regional-avg",
                 "rangeData": regional_range(mun_list, "INC_DEL_2025"),
                 "note": "Rango municipal (mínimo, promedio simple regional y máximo) de la tasa de incidencia delictiva 2025 por región.",
                 "source": src_sesnsp,

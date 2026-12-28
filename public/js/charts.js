@@ -3,90 +3,223 @@ import { t } from './i18n.js';
 function getPaletteForMode(accent) {
   const mode = document.documentElement.getAttribute('data-color-mode') || 'normal';
   if (mode === 'colorblind') {
-    return { primary: '#0072B2', secondary: '#E66101', muted: '#9DBAD1', dark: '#1A2421' };
+    return { primary: '#0072B2', secondary: '#E66101', muted: '#9DBAD1', dark: '#2E4C63', soft: '#E6F2FA' };
   }
   if (mode === 'grayscale') {
-    return { primary: '#2C2C2C', secondary: '#666666', muted: '#B8B8B8', dark: '#1A1916' };
+    return { primary: '#2C2C2C', secondary: '#555555', muted: '#B8B8B8', dark: '#555555', soft: '#ECECEC' };
   }
-  return { primary: '#11573B', secondary: '#11573B', muted: '#CFE2D9', dark: '#394D46' };
+  return { primary: '#11573B', secondary: '#11573B', muted: '#CFE2D9', dark: '#507266', soft: '#E6F2EC' };
+}
+
+function detectUnitSuffix(card) {
+  const txt = `${card.kpiValue || ''} ${card.kpiUnit || ''} ${card.municipalUnit || ''} ${card.note || ''}`.toLowerCase();
+  if (txt.includes('%') || txt.includes('porcentaje')) return '%';
+  if (txt.includes('años') || txt.includes('escolaridad')) return ' años';
+  return '';
 }
 
 export function renderCardChart(container, card, axisColor, lang) {
   const pal = getPaletteForMode(axisColor);
   container.innerHTML = '';
 
-  if (card.chartType === 'bar-time' && card.series?.length) {
-    renderBarTimeChart(container, card, pal);
+  if ((card.chartType === 'line-time' || card.chartType === 'bar-time') && card.series?.length) {
+    renderTrendLineChart(container, card, pal);
   } else if (card.chartType === 'bar-horizontal' && card.series?.length) {
     renderHorizontalBars(container, card, pal);
   } else if (card.chartType === 'pyramid' && card.pyramid?.length) {
     renderPyramidChart(container, card, pal, lang);
   } else if (card.chartType === 'stacked' && card.segments?.length) {
     renderStackedChart(container, card, pal);
-  } else if (card.chartType === 'dot-range' && card.rangeData?.length) {
-    renderDotRangeChart(container, card, pal);
+  } else if ((card.chartType === 'dot-range' || card.chartType === 'regional-avg') && card.rangeData?.length) {
+    renderRegionalComparisonChart(container, card, pal);
   }
 }
 
-function renderBarTimeChart(container, card, pal) {
+/**
+ * Gráfica de línea de tendencia / evolución temporal (reemplaza barras temporales)
+ */
+function renderTrendLineChart(container, card, pal) {
   const data = card.series;
-  const maxVal = Math.max(...data.map((d) => d.value), 1);
+  const vals = data.map((d) => Number(d.value) || 0);
+  const rawMax = Math.max(...vals, 1);
+  const rawMin = Math.min(...vals, 0);
+  // Escala limpia que deja ver la pendiente real sin distorsionar
+  const minAxis = rawMin > 0 && rawMin / rawMax > 0.45 ? Math.floor((rawMin * 0.75) / 10) * 10 : 0;
+  const maxAxis = Math.ceil((rawMax * 1.12) / 10) * 10 || rawMax * 1.15;
+  const span = Math.max(maxAxis - minAxis, 1);
+
   let activeIdx = data.length - 1;
 
   const svgNS = 'http://www.w3.org/2000/svg';
   const width = 460;
-  const height = 118;
-  const padBottom = 22;
-  const plotH = height - padBottom - 8;
-  const gap = 8;
-  const barW = Math.max(18, (width - gap * (data.length - 1)) / data.length);
+  const height = 158;
+  const padL = 44;
+  const padR = 30;
+  const padT = 26;
+  const padB = 28;
+  const plotW = width - padL - padR;
+  const plotH = height - padT - padB;
 
   const svg = document.createElementNS(svgNS, 'svg');
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-  svg.setAttribute('class', 'chart-bar-time-svg');
+  svg.setAttribute('class', 'chart-trend-svg');
   svg.setAttribute('role', 'img');
   svg.setAttribute('aria-label', card.title);
 
-  const rects = [];
-  const labels = [];
+  // Degradado suave bajo la línea de tendencia
+  const gradId = `trend-grad-${card.id || Math.random().toString(36).slice(2, 7)}`;
+  const defs = document.createElementNS(svgNS, 'defs');
+  const grad = document.createElementNS(svgNS, 'linearGradient');
+  grad.setAttribute('id', gradId);
+  grad.setAttribute('x1', '0');
+  grad.setAttribute('y1', '0');
+  grad.setAttribute('x2', '0');
+  grad.setAttribute('y2', '1');
 
-  data.forEach((d, idx) => {
-    const x = idx * (barW + gap);
-    const bh = Math.max(4, (d.value / maxVal) * plotH);
-    const y = plotH - bh + 8;
+  const stop1 = document.createElementNS(svgNS, 'stop');
+  stop1.setAttribute('offset', '0%');
+  stop1.setAttribute('stop-color', pal.primary);
+  stop1.setAttribute('stop-opacity', '0.20');
 
-    const rect = document.createElementNS(svgNS, 'rect');
-    rect.setAttribute('x', String(x));
-    rect.setAttribute('y', String(y));
-    rect.setAttribute('width', String(barW));
-    rect.setAttribute('height', String(bh));
-    rect.setAttribute('rx', '3');
-    rect.setAttribute('class', 'chart-bar-rect');
-    rect.setAttribute('tabindex', '0');
-    rect.setAttribute('aria-label', `${d.label}: ${d.display}`);
+  const stop2 = document.createElementNS(svgNS, 'stop');
+  stop2.setAttribute('offset', '100%');
+  stop2.setAttribute('stop-color', pal.primary);
+  stop2.setAttribute('stop-opacity', '0.0');
 
-    const label = document.createElementNS(svgNS, 'text');
-    label.setAttribute('x', String(x + barW / 2));
-    label.setAttribute('y', String(height - 5));
-    label.setAttribute('text-anchor', 'middle');
-    label.setAttribute('font-family', 'JetBrains Mono, monospace');
-    label.setAttribute('font-size', '10.5');
-    label.textContent = d.label;
+  grad.append(stop1, stop2);
+  defs.appendChild(grad);
+  svg.appendChild(defs);
+
+  // 3 líneas horizontales de referencia (mín, medio, máx)
+  const ticks = [minAxis, minAxis + span / 2, maxAxis];
+  ticks.forEach((tv) => {
+    const y = padT + plotH - ((tv - minAxis) / span) * plotH;
+    const gridLine = document.createElementNS(svgNS, 'line');
+    gridLine.setAttribute('x1', String(padL));
+    gridLine.setAttribute('x2', String(width - padR));
+    gridLine.setAttribute('y1', y.toFixed(1));
+    gridLine.setAttribute('y2', y.toFixed(1));
+    gridLine.setAttribute('stroke', '#DCE4E0');
+    gridLine.setAttribute('stroke-dasharray', tv === minAxis ? '' : '3 3');
+    gridLine.setAttribute('stroke-width', '1');
+    svg.appendChild(gridLine);
+
+    const tickLabel = document.createElementNS(svgNS, 'text');
+    tickLabel.setAttribute('x', String(padL - 7));
+    tickLabel.setAttribute('y', (y + 3.5).toFixed(1));
+    tickLabel.setAttribute('text-anchor', 'end');
+    tickLabel.setAttribute('font-family', 'JetBrains Mono, monospace');
+    tickLabel.setAttribute('font-size', '9.5');
+    tickLabel.setAttribute('fill', '#7B8A85');
+    tickLabel.textContent = Number.isInteger(tv) ? String(tv) : tv.toFixed(0);
+    svg.appendChild(tickLabel);
+  });
+
+  // Coordenadas de los nodos
+  const points = data.map((d, idx) => {
+    const ratioX = data.length === 1 ? 0.5 : idx / (data.length - 1);
+    const x = padL + ratioX * plotW;
+    const y = padT + plotH - (((Number(d.value) || 0) - minAxis) / span) * plotH;
+    return { x, y, d };
+  });
+
+  // Área bajo la curva
+  const baselineY = padT + plotH;
+  const areaD = [
+    `M ${points[0].x.toFixed(1)} ${baselineY}`,
+    ...points.map((p) => `L ${p.x.toFixed(1)} ${p.y.toFixed(1)}`),
+    `L ${points[points.length - 1].x.toFixed(1)} ${baselineY}`,
+    'Z',
+  ].join(' ');
+  const areaPath = document.createElementNS(svgNS, 'path');
+  areaPath.setAttribute('d', areaD);
+  areaPath.setAttribute('fill', `url(#${gradId})`);
+  svg.appendChild(areaPath);
+
+  // Línea de tendencia principal
+  const lineD = points
+    .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+    .join(' ');
+  const linePath = document.createElementNS(svgNS, 'path');
+  linePath.setAttribute('d', lineD);
+  linePath.setAttribute('fill', 'none');
+  linePath.setAttribute('stroke', pal.primary);
+  linePath.setAttribute('stroke-width', '2.8');
+  linePath.setAttribute('stroke-linecap', 'round');
+  linePath.setAttribute('stroke-linejoin', 'round');
+  svg.appendChild(linePath);
+
+  // Nodos, etiquetas directas y etiquetas del eje X
+  const halos = [];
+  const dots = [];
+  const valLabels = [];
+  const xLabels = [];
+
+  points.forEach((p, idx) => {
+    const halo = document.createElementNS(svgNS, 'circle');
+    halo.setAttribute('cx', p.x.toFixed(1));
+    halo.setAttribute('cy', p.y.toFixed(1));
+    halo.setAttribute('r', '11');
+    halo.setAttribute('fill', pal.primary);
+    halo.setAttribute('fill-opacity', '0');
+    svg.appendChild(halo);
+
+    const dot = document.createElementNS(svgNS, 'circle');
+    dot.setAttribute('cx', p.x.toFixed(1));
+    dot.setAttribute('cy', p.y.toFixed(1));
+    dot.setAttribute('r', '5');
+    dot.setAttribute('stroke', '#ffffff');
+    dot.setAttribute('stroke-width', '2.2');
+    dot.setAttribute('class', 'chart-trend-dot');
+    dot.setAttribute('tabindex', '0');
+    dot.setAttribute('aria-label', `${p.d.label}: ${p.d.display}`);
+    svg.appendChild(dot);
+
+    // Valor directo sobre cada punto (siempre legible de un vistazo)
+    const shortVal = String(p.d.display || p.d.value).split(' ')[0];
+    const vText = document.createElementNS(svgNS, 'text');
+    vText.setAttribute('x', p.x.toFixed(1));
+    vText.setAttribute('y', (p.y - 11).toFixed(1));
+    vText.setAttribute('text-anchor', 'middle');
+    vText.setAttribute('font-family', 'JetBrains Mono, monospace');
+    vText.setAttribute('font-size', '10.5');
+    vText.textContent = shortVal;
+    svg.appendChild(vText);
+
+    // Etiqueta del año / periodo en eje X
+    const xText = document.createElementNS(svgNS, 'text');
+    xText.setAttribute('x', p.x.toFixed(1));
+    xText.setAttribute('y', String(height - 7));
+    xText.setAttribute('text-anchor', 'middle');
+    xText.setAttribute('font-family', 'JetBrains Mono, monospace');
+    xText.setAttribute('font-size', '11');
+    xText.textContent = p.d.label;
+    svg.appendChild(xText);
+
+    // Zona interactiva amplia invisible para hover/click cómodo
+    const hit = document.createElementNS(svgNS, 'circle');
+    hit.setAttribute('cx', p.x.toFixed(1));
+    hit.setAttribute('cy', p.y.toFixed(1));
+    hit.setAttribute('r', '18');
+    hit.setAttribute('fill', 'transparent');
+    hit.style.cursor = 'pointer';
 
     const select = () => {
       activeIdx = idx;
       updateActive();
     };
-    rect.addEventListener('mouseenter', select);
-    rect.addEventListener('click', select);
-    rect.addEventListener('focus', select);
+    hit.addEventListener('mouseenter', select);
+    hit.addEventListener('click', select);
+    dot.addEventListener('focus', select);
+    svg.appendChild(hit);
 
-    svg.appendChild(rect);
-    svg.appendChild(label);
-    rects.push(rect);
-    labels.push(label);
+    halos.push(halo);
+    dots.push(dot);
+    valLabels.push(vText);
+    xLabels.push(xText);
   });
 
+  // Pie interactivo con lectura del periodo y variación vs. periodo anterior
   const footer = document.createElement('div');
   footer.className = 'chart-stepper-row';
 
@@ -99,13 +232,13 @@ function renderBarTimeChart(container, card, pal) {
   const prevBtn = document.createElement('button');
   prevBtn.type = 'button';
   prevBtn.className = 'stepper-btn';
-  prevBtn.setAttribute('aria-label', 'Dato anterior');
+  prevBtn.setAttribute('aria-label', 'Periodo anterior');
   prevBtn.textContent = '‹';
 
   const nextBtn = document.createElement('button');
   nextBtn.type = 'button';
   nextBtn.className = 'stepper-btn';
-  nextBtn.setAttribute('aria-label', 'Dato siguiente');
+  nextBtn.setAttribute('aria-label', 'Periodo siguiente');
   nextBtn.textContent = '›';
 
   prevBtn.addEventListener('click', () => {
@@ -122,15 +255,35 @@ function renderBarTimeChart(container, card, pal) {
   container.append(svg, footer);
 
   function updateActive() {
-    rects.forEach((r, i) => {
-      r.setAttribute('fill', i === activeIdx ? pal.primary : pal.muted);
+    dots.forEach((dot, i) => {
+      const isCur = i === activeIdx;
+      dot.setAttribute('fill', isCur ? pal.primary : '#ffffff');
+      dot.setAttribute('stroke', isCur ? '#ffffff' : pal.primary);
+      dot.setAttribute('r', isCur ? '6.5' : '4.8');
+      halos[i].setAttribute('fill-opacity', isCur ? '0.16' : '0');
     });
-    labels.forEach((l, i) => {
-      l.setAttribute('fill', i === activeIdx ? '#1A1916' : '#706B61');
-      l.setAttribute('font-weight', i === activeIdx ? '700' : '400');
+    valLabels.forEach((lbl, i) => {
+      lbl.setAttribute('fill', i === activeIdx ? '#1A2421' : '#657570');
+      lbl.setAttribute('font-weight', i === activeIdx ? '700' : '500');
     });
+    xLabels.forEach((lbl, i) => {
+      lbl.setAttribute('fill', i === activeIdx ? '#11573B' : '#7B8A85');
+      lbl.setAttribute('font-weight', i === activeIdx ? '700' : '500');
+    });
+
     const cur = data[activeIdx];
-    readout.innerHTML = `<strong>${cur.label}:</strong> ${cur.display}`;
+    let deltaHtml = '';
+    if (activeIdx > 0) {
+      const prev = data[activeIdx - 1];
+      const prevVal = Number(prev.value);
+      const curVal = Number(cur.value);
+      if (prevVal > 0) {
+        const pctDiff = ((curVal - prevVal) / prevVal) * 100;
+        const sign = pctDiff > 0 ? '+' : '';
+        deltaHtml = ` <span class="trend-delta-pill">${sign}${pctDiff.toFixed(1)}% vs ${prev.label}</span>`;
+      }
+    }
+    readout.innerHTML = `<strong>${cur.label}:</strong> ${cur.display}${deltaHtml}`;
   }
 
   updateActive();
@@ -146,7 +299,7 @@ function renderHorizontalBars(container, card, pal) {
     const item = document.createElement('div');
     item.className = 'hbar-item';
 
-    const barColor = row.highlight ? pal.secondary : pal.dark;
+    const barColor = row.highlight ? pal.primary : pal.dark;
     item.innerHTML = `
       <span class="hbar-label">${row.label}</span>
       <div class="hbar-track-col">
@@ -183,7 +336,7 @@ function renderPyramidChart(container, card, pal, lang) {
       </div>
       <div class="pyr-group">${row.group}</div>
       <div class="pyr-right">
-        <div class="pyr-bar" style="width:${wW.toFixed(1)}%;background:${pal.secondary}"></div>
+        <div class="pyr-bar" style="width:${wW.toFixed(1)}%;background:${pal.dark}"></div>
         <span>${row.women.toFixed(1)}%</span>
       </div>
     `;
@@ -215,30 +368,46 @@ function renderStackedChart(container, card, pal) {
   container.appendChild(list);
 }
 
-function renderDotRangeChart(container, card, pal) {
-  const minAll = 0;
-  const maxAll = Math.max(...card.rangeData.map((r) => r.max), 10);
-  const scale = (v) => ((v - minAll) / (maxAll - minAll)) * 100;
+/**
+ * Gráfica regional clara: barras ordenadas por promedio regional + rango mínimo y máximo explícito
+ * (reemplaza la anterior gráfica de punto-rango que resultaba confusa)
+ */
+function renderRegionalComparisonChart(container, card, pal) {
+  const rows = [...card.rangeData].sort((a, b) => Number(b.avg) - Number(a.avg));
+  const maxAvg = Math.max(...rows.map((r) => Number(r.avg) || 0), 1);
+  const unit = detectUnitSuffix(card);
+
+  const head = document.createElement('div');
+  head.className = 'regional-chart-head';
+  head.innerHTML = `
+    <span class="regional-legend-item"><span class="regional-swatch" style="background:${pal.primary}"></span>Promedio municipal por región</span>
+    <span class="regional-legend-note">Debajo: mín. y máx. municipal</span>
+  `;
+  container.appendChild(head);
 
   const list = document.createElement('div');
-  list.className = 'range-list';
+  list.className = 'hbar-list';
 
-  card.rangeData.forEach((r) => {
-    const left = scale(r.min);
-    const width = Math.max(2, scale(r.max) - left);
-    const avgLeft = scale(r.avg);
-    const row = document.createElement('div');
-    row.className = 'range-row';
-    row.innerHTML = `
-      <span class="range-label">${r.label}</span>
-      <div class="range-track" title="Mín: ${r.min} · Prom: ${r.avg} · Máx: ${r.max}">
-        <div class="range-axis-line"></div>
-        <div class="range-span" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%;background:${pal.primary}"></div>
-        <div class="range-dot" style="left:${avgLeft.toFixed(1)}%;background:${pal.secondary}"></div>
+  rows.forEach((r, idx) => {
+    const pctW = Math.max(4, (Number(r.avg) / maxAvg) * 100);
+    const item = document.createElement('div');
+    item.className = 'hbar-item';
+    const barColor = idx === 0 ? pal.primary : pal.dark;
+    const avgTxt = `${r.avg}${unit}`;
+    const rangeTxt = `Mín. ${r.min}${unit} · Máx. ${r.max}${unit}`;
+
+    item.innerHTML = `
+      <span class="hbar-label">${r.label}</span>
+      <div class="hbar-track-col">
+        <div class="hbar-track">
+          <div class="hbar-fill" style="width:${pctW.toFixed(1)}%;background:${barColor}"></div>
+        </div>
+        <span class="hbar-sub">${rangeTxt}</span>
       </div>
-      <span class="range-nums">${r.min}–${r.max}</span>
+      <span class="hbar-val">${avgTxt}</span>
     `;
-    list.appendChild(row);
+    list.appendChild(item);
   });
+
   container.appendChild(list);
 }
