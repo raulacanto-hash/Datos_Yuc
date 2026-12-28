@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-28T22:04:31.542735+00:00",
+  "updatedAt": "2026-12-28T22:22:31.313313+00:00",
   "license": "CC BY 4.0",
   "totalCards": 29,
-  "totalLayers": 3,
+  "totalLayers": 4,
   "cards": [
     {
       "id": "T01",
@@ -327,7 +327,7 @@
   "layers": [
     {
       "id": "municipios",
-      "name": "106 Municipios de Yucatán (Censo 2020, Rezago Social 2025, Seguridad y Vialidad)",
+      "name": "División municipal de Yucatán (106 municipios)",
       "category": "División Municipal",
       "geometryType": "Polígonos",
       "features": 106,
@@ -357,6 +357,17 @@
       "sizeBytes": 218842,
       "downloadUrl": "/api/download/layer/zmm_2026",
       "file": "layers/zmm_2026.geojson"
+    },
+    {
+      "id": "localidades_yucatan",
+      "name": "Localidades de Yucatán (Urbanas y Rurales)",
+      "category": "Localidades",
+      "geometryType": "Polígonos",
+      "features": 656,
+      "format": "GeoJSON",
+      "sizeBytes": 1327676,
+      "downloadUrl": "/api/download/layer/localidades_yucatan",
+      "file": "layers/localidades_yucatan.geojson"
     }
   ]
 }

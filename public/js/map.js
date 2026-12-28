@@ -62,6 +62,7 @@ export class TerritoryMap {
     this.munGeo = null;
     this.munLayer = null;
     this.overlayLayers = new Map();
+    this.showMunicipios = true;
     this.activeThematicId = 'pob_total';
     this.activeBasemap = 'osm';
     this.opacity = 0.72;
@@ -75,8 +76,11 @@ export class TerritoryMap {
 
   async init(initialLayerId) {
     const resolvedId = LAYER_ALIASES[initialLayerId] || initialLayerId;
-    if (resolvedId && THEMATIC_LAYERS.some((l) => l.id === resolvedId)) {
+    if (resolvedId === 'none') {
+      this.activeThematicId = null;
+    } else if (resolvedId && THEMATIC_LAYERS.some((l) => l.id === resolvedId)) {
       this.activeThematicId = resolvedId;
+      this.showMunicipios = true;
     }
 
     if (this.initialized) {
@@ -132,7 +136,8 @@ export class TerritoryMap {
   }
 
   getActiveThematic() {
-    return THEMATIC_LAYERS.find((l) => l.id === this.activeThematicId) || THEMATIC_LAYERS[0];
+    if (!this.activeThematicId || this.activeThematicId === 'none') return null;
+    return THEMATIC_LAYERS.find((l) => l.id === this.activeThematicId) || null;
   }
 
   getScaleColors(thematic) {
@@ -158,15 +163,42 @@ export class TerritoryMap {
     return colors[4];
   }
 
+  bringOverlaysToFront() {
+    const order = ['zmm_2026', 'regiones_yucatan', 'localidades_yucatan'];
+    order.forEach((id) => {
+      const overlay = this.overlayLayers.get(id);
+      if (overlay && this.map?.hasLayer(overlay) && overlay.bringToFront) {
+        overlay.bringToFront();
+      }
+    });
+  }
+
   drawMunicipalLayer() {
     if (!this.munGeo || !this.map) return;
-    if (this.munLayer) this.map.removeLayer(this.munLayer);
+    if (this.munLayer) {
+      this.map.removeLayer(this.munLayer);
+      this.munLayer = null;
+    }
+
+    if (!this.showMunicipios) {
+      this.bringOverlaysToFront();
+      return;
+    }
 
     const thematic = this.getActiveThematic();
 
     this.munLayer = L.geoJSON(this.munGeo, {
       style: (feature) => {
         const isSelected = feature.properties?.CVEGEO === this.selectedCvegeo;
+        if (!thematic) {
+          return {
+            fillColor: '#11573B',
+            fillOpacity: isSelected ? 0.14 : 0.02,
+            weight: isSelected ? 2.6 : 1.05,
+            opacity: 1,
+            color: isSelected ? '#11573B' : '#2C4A3E',
+          };
+        }
         const val = feature.properties?.[thematic.field];
         return {
           fillColor: this.getColorForValue(val, thematic),
@@ -178,18 +210,21 @@ export class TerritoryMap {
       },
       onEachFeature: (feature, layer) => {
         const p = feature.properties || {};
-        const val = thematic.format(p[thematic.field], p);
+        const detail = thematic
+          ? thematic.format(p[thematic.field], p)
+          : `Región ${p.REGION || 'Yucatán'} · ${Number(p.POBTOT || 0).toLocaleString('es-MX')} hab.`;
         layer.bindTooltip(
-          `<strong>${p.NOMGEO || p.CVEGEO}</strong> · ${val}<br/><span style="opacity:.78;font-size:11px">Haz clic para ver detalles</span>`,
+          `<strong>${p.NOMGEO || p.CVEGEO}</strong> · ${detail}<br/><span style="opacity:.78;font-size:11px">Haz clic para ver detalles</span>`,
           { sticky: true, direction: 'top', className: 'yuc-dark-tooltip' }
         );
         layer.on({
           mouseover: (e) => {
             e.target.setStyle({ weight: 2.2, color: '#11573B' });
             if (e.target.bringToFront) e.target.bringToFront();
+            this.bringOverlaysToFront();
           },
           mouseout: (e) => {
-            this.munLayer.resetStyle(e.target);
+            this.munLayer?.resetStyle(e.target);
           },
           click: () => {
             this.inspectMunicipality(p, layer.getBounds());
@@ -198,11 +233,7 @@ export class TerritoryMap {
       },
     }).addTo(this.map);
 
-    for (const overlay of this.overlayLayers.values()) {
-      if (this.map.hasLayer(overlay) && overlay.bringToFront) {
-        overlay.bringToFront();
-      }
-    }
+    this.bringOverlaysToFront();
 
     if (!this.selectedCvegeo && this.munLayer.getBounds().isValid()) {
       this.map.fitBounds(this.munLayer.getBounds(), { paddingTopLeft: [30, 50], paddingBottomRight: [370, 30] });
@@ -217,22 +248,33 @@ export class TerritoryMap {
 
   setThematicLayer(layerId) {
     const resolvedId = LAYER_ALIASES[layerId] || layerId;
+    if (resolvedId === 'none' || !resolvedId) {
+      this.activeThematicId = null;
+      this.refreshThematicSelection();
+      return;
+    }
     if (!THEMATIC_LAYERS.some((l) => l.id === resolvedId)) return;
     this.activeThematicId = resolvedId;
+    this.showMunicipios = true;
+    const munCb = document.querySelector('input[data-overlay-id="municipios"]');
+    if (munCb) munCb.checked = true;
     this.refreshThematicSelection();
   }
 
   refreshThematicSelection() {
+    const currentVal = this.activeThematicId || 'none';
     document.querySelectorAll('input[name="thematicLayer"]').forEach((input) => {
-      const active = input.value === this.activeThematicId;
+      const active = input.value === currentVal;
       input.checked = active;
       const opt = input.closest('.dot-option');
-      if (opt) {
-        opt.classList.toggle('is-active', active);
-        const box = opt.querySelector('.dot-check-box');
-        if (box) box.textContent = active ? '✓' : '';
-      }
+      if (opt) opt.classList.toggle('is-active', active);
     });
+
+    const opacityRow = document.getElementById('dock-opacity-row');
+    if (opacityRow) {
+      opacityRow.classList.toggle('is-disabled', !this.getActiveThematic() || !this.showMunicipios);
+    }
+
     if (this.munGeo) {
       this.drawMunicipalLayer();
       this.renderLegend();
@@ -243,18 +285,39 @@ export class TerritoryMap {
     const list = document.getElementById('thematic-layer-list');
     list.innerHTML = '';
 
+    // Opción explícita para usar el visor sin indicador temático (solo mapa base y capas)
+    const noneActive = !this.activeThematicId;
+    const noneLabel = document.createElement('label');
+    noneLabel.className = `dot-option dot-option-none${noneActive ? ' is-active' : ''}`;
+    noneLabel.innerHTML = `
+      <input type="radio" name="thematicLayer" value="none" ${noneActive ? 'checked' : ''} />
+      <span class="dot-radio" aria-hidden="true"></span>
+      <span class="dot-swatch dot-swatch-none" aria-hidden="true"></span>
+      <span>Sin indicador (solo capas)</span>
+    `;
+    noneLabel.querySelector('input').addEventListener('change', () => {
+      this.activeThematicId = null;
+      this.refreshThematicSelection();
+    });
+    list.appendChild(noneLabel);
+
     THEMATIC_LAYERS.forEach((layer) => {
       const isActive = layer.id === this.activeThematicId;
       const label = document.createElement('label');
       label.className = `dot-option${isActive ? ' is-active' : ''}`;
       label.innerHTML = `
         <input type="radio" name="thematicLayer" value="${layer.id}" ${isActive ? 'checked' : ''} />
-        <span class="dot-check-box">${isActive ? '✓' : ''}</span>
-        <span class="dot-swatch" style="background:${layer.dot}"></span>
+        <span class="dot-radio" aria-hidden="true"></span>
+        <span class="dot-swatch" style="background:${layer.dot}" aria-hidden="true"></span>
         <span>${layer.shortLabel}</span>
       `;
       label.querySelector('input').addEventListener('change', () => {
         this.activeThematicId = layer.id;
+        if (!this.showMunicipios) {
+          this.showMunicipios = true;
+          const munCb = document.querySelector('input[data-overlay-id="municipios"]');
+          if (munCb) munCb.checked = true;
+        }
         this.refreshThematicSelection();
       });
       list.appendChild(label);
@@ -264,17 +327,42 @@ export class TerritoryMap {
   renderOverlayControls() {
     const list = document.getElementById('overlay-layer-list');
     list.innerHTML = '';
-    const extraLayers = (this.catalog?.layers || []).filter((l) => l.id !== 'municipios');
 
-    extraLayers.forEach((layer) => {
+    const catalogLayers = this.catalog?.layers || [];
+    const displayOrder = ['municipios', 'regiones_yucatan', 'zmm_2026', 'localidades_yucatan'];
+    const ordered = [
+      ...displayOrder.map((id) => catalogLayers.find((l) => l.id === id)).filter(Boolean),
+      ...catalogLayers.filter((l) => !displayOrder.includes(l.id)),
+    ];
+
+    const shortLayerNames = {
+      municipios: 'División municipal',
+      regiones_yucatan: '7 Regiones Oficiales de Yucatán',
+      zmm_2026: 'Zona Metropolitana de Mérida',
+      localidades_yucatan: 'Localidades (Urbanas y Rurales)',
+    };
+
+    ordered.forEach((layer) => {
+      const isMun = layer.id === 'municipios';
       const label = document.createElement('label');
       label.className = 'overlay-item';
+      const displayName = shortLayerNames[layer.id] || layer.name;
       label.innerHTML = `
-        <input type="checkbox" data-overlay-id="${layer.id}" />
-        <span>${layer.name} <small class="mono-small">(${layer.features.toLocaleString('es-MX')})</small></span>
+        <input type="checkbox" data-overlay-id="${layer.id}" ${isMun && this.showMunicipios ? 'checked' : ''} />
+        <span>${displayName} <small class="mono-small">(${layer.features.toLocaleString('es-MX')})</small></span>
       `;
       label.querySelector('input').addEventListener('change', (e) => {
-        this.toggleOverlay(layer.id, e.target.checked);
+        if (isMun) {
+          this.showMunicipios = e.target.checked;
+          const opacityRow = document.getElementById('dock-opacity-row');
+          if (opacityRow) {
+            opacityRow.classList.toggle('is-disabled', !this.getActiveThematic() || !this.showMunicipios);
+          }
+          this.drawMunicipalLayer();
+          this.renderLegend();
+        } else {
+          this.toggleOverlay(layer.id, e.target.checked);
+        }
       });
       list.appendChild(label);
     });
@@ -292,7 +380,7 @@ export class TerritoryMap {
     if (this.overlayLayers.has(layerId)) {
       const existing = this.overlayLayers.get(layerId);
       existing.addTo(this.map);
-      if (existing.bringToFront) existing.bringToFront();
+      this.bringOverlaysToFront();
       this.renderLegend();
       return;
     }
@@ -322,6 +410,30 @@ export class TerritoryMap {
           fill: false,
         }),
       }).addTo(this.map);
+    } else if (layerId === 'localidades_yucatan') {
+      layer = L.geoJSON(geo, {
+        style: (feature) => {
+          const isUrb = feature.properties?.AMBITO === 'Urbana';
+          return {
+            fillColor: isUrb ? '#2563EB' : '#0F766E',
+            color: isUrb ? '#1E3A8A' : '#115E59',
+            weight: isUrb ? 1.1 : 0.85,
+            fillOpacity: isUrb ? 0.58 : 0.52,
+          };
+        },
+        onEachFeature: (feature, lyr) => {
+          const p = feature.properties || {};
+          lyr.bindTooltip(
+            `<strong>${p.NOMGEO || p.CVEGEO}</strong> · ${p.AMBITO || 'Localidad'}<br/>` +
+              `${p.MUNICIPIO || ''} · Pob: ${Number(p.POBTOT || 0).toLocaleString('es-MX')} · Viv: ${Number(p.TVIVPARHAB || 0).toLocaleString('es-MX')}`,
+            { sticky: true, direction: 'top', className: 'yuc-dark-tooltip' }
+          );
+          lyr.on({
+            mouseover: (e) => e.target.setStyle({ weight: 2, fillOpacity: 0.78 }),
+            mouseout: (e) => layer.resetStyle(e.target),
+          });
+        },
+      }).addTo(this.map);
     } else {
       layer = L.geoJSON(geo, {
         style: () => ({ color: '#11573B', weight: 1.8, fillOpacity: 0.12 }),
@@ -329,6 +441,7 @@ export class TerritoryMap {
     }
 
     this.overlayLayers.set(layerId, layer);
+    this.bringOverlaysToFront();
     this.renderLegend();
   }
 
@@ -354,36 +467,62 @@ export class TerritoryMap {
 
   renderLegend() {
     const legend = document.getElementById('map-legend');
-    const thematic = this.getActiveThematic();
+    const thematic = this.showMunicipios ? this.getActiveThematic() : null;
+    const locActive =
+      this.overlayLayers.has('localidades_yucatan') &&
+      this.map?.hasLayer(this.overlayLayers.get('localidades_yucatan'));
+
+    if (!thematic && !locActive) {
+      legend.hidden = true;
+      return;
+    }
+
+    legend.hidden = false;
+    const locBlock = `
+      <div class="${thematic ? 'legend-sub-block' : ''}">
+        <p class="legend-title">Localidades de Yucatán</p>
+        <div class="legend-scale">
+          <div class="legend-item"><span class="legend-box" style="background:#2563EB"></span><span>Urbana (133)</span></div>
+          <div class="legend-item"><span class="legend-box" style="background:#0F766E"></span><span>Rural (523)</span></div>
+        </div>
+      </div>
+    `;
+
+    if (!thematic && locActive) {
+      legend.innerHTML = locBlock;
+      return;
+    }
+
     const colors = this.getScaleColors(thematic);
+    let mainHtml = '';
 
     if (thematic.type === 'categorical') {
       const cats = thematic.categories || [];
-      legend.innerHTML = `
+      mainHtml = `
         <p class="legend-title">${thematic.label}</p>
         <div class="legend-scale">
           ${cats.map((c, i) => `<div class="legend-item"><span class="legend-box" style="background:${colors[i]}"></span><span>${c}</span></div>`).join('')}
         </div>
       `;
-      return;
+    } else {
+      const b = thematic.breaks;
+      const fmt = (n) => (Number.isInteger(n) ? n.toLocaleString('es-MX') : n);
+      const ranges = [
+        b[0] === 0 ? `0 ${thematic.unit}` : `≤ ${fmt(b[0])} ${thematic.unit}`,
+        `${b[0] === 0 ? 1 : fmt(b[0])} – ${fmt(b[1])} ${thematic.unit}`,
+        `${fmt(b[1])} – ${fmt(b[2])} ${thematic.unit}`,
+        `${fmt(b[2])} – ${fmt(b[3])} ${thematic.unit}`,
+        `> ${fmt(b[3])} ${thematic.unit}`,
+      ];
+      mainHtml = `
+        <p class="legend-title">${thematic.label}</p>
+        <div class="legend-scale">
+          ${colors.map((c, i) => `<div class="legend-item"><span class="legend-box" style="background:${c}"></span><span>${ranges[i]}</span></div>`).join('')}
+        </div>
+      `;
     }
 
-    const b = thematic.breaks;
-    const fmt = (n) => (Number.isInteger(n) ? n.toLocaleString('es-MX') : n);
-    const ranges = [
-      b[0] === 0 ? `0 ${thematic.unit}` : `≤ ${fmt(b[0])} ${thematic.unit}`,
-      `${b[0] === 0 ? 1 : fmt(b[0])} – ${fmt(b[1])} ${thematic.unit}`,
-      `${fmt(b[1])} – ${fmt(b[2])} ${thematic.unit}`,
-      `${fmt(b[2])} – ${fmt(b[3])} ${thematic.unit}`,
-      `> ${fmt(b[3])} ${thematic.unit}`,
-    ];
-
-    legend.innerHTML = `
-      <p class="legend-title">${thematic.label}</p>
-      <div class="legend-scale">
-        ${colors.map((c, i) => `<div class="legend-item"><span class="legend-box" style="background:${c}"></span><span>${ranges[i]}</span></div>`).join('')}
-      </div>
-    `;
+    legend.innerHTML = locActive ? `${mainHtml}${locBlock}` : mainHtml;
   }
 
   renderStateSummary() {
@@ -588,6 +727,13 @@ export class TerritoryMap {
   }
 
   focusMunicipalityByCvegeo(cvegeo) {
+    if (!this.showMunicipios) {
+      this.showMunicipios = true;
+      const munCb = document.querySelector('input[data-overlay-id="municipios"]');
+      if (munCb) munCb.checked = true;
+      this.drawMunicipalLayer();
+      this.renderLegend();
+    }
     if (!this.munLayer) return;
     this.munLayer.eachLayer((lyr) => {
       if (lyr.feature?.properties?.CVEGEO === cvegeo) {
@@ -653,7 +799,9 @@ export class TerritoryMap {
     opacitySlider.addEventListener('input', () => {
       this.opacity = Number(opacitySlider.value) / 100;
       opacityValue.textContent = `${opacitySlider.value}%`;
-      if (this.munLayer) this.munLayer.setStyle({ fillOpacity: this.opacity });
+      if (this.munLayer && this.getActiveThematic()) {
+        this.munLayer.setStyle({ fillOpacity: this.opacity });
+      }
     });
 
     // Inspector actions

@@ -14,7 +14,9 @@ Enriquece de forma idempotente:
 No requiere dependencias externas (usa solo biblioteca estándar de Python).
 """
 
+import csv
 import json
+import subprocess
 import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
@@ -25,14 +27,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RAW_IND = ROOT / "data" / "raw" / "indicadores"
 RAW_INEGI = ROOT / "data" / "raw" / "inegi"
+RAW_CARTO = ROOT / "data" / "raw" / "cartografia"
 PROCESSED = ROOT / "data" / "processed"
 LAYERS_DIR = PROCESSED / "layers"
 
 INC_XLSX = RAW_IND / "INC_Delictiva_Mun.xlsx"
 ATUS_XLSX = RAW_IND / "ATUS_Mun.xlsx"
 RS_XLSX = RAW_INEGI / "rs_25_yuc.xlsx"
+ITER_CSV = RAW_INEGI / "ITER_31CSV20.csv"
+LOC_SHP = RAW_CARTO / "31l.shp"
 
 MUN_GEOJSON = PROCESSED / "municipios.geojson"
+LOC_GEOJSON = LAYERS_DIR / "localidades_yucatan.geojson"
 INDICATORS_JSON = PROCESSED / "indicators.json"
 CATALOG_JSON = PROCESSED / "catalog.json"
 
@@ -238,7 +244,70 @@ def regional_range(mun_list, field):
     return out
 
 
-def rebuild_catalog(indicators, mun_geojson):
+def export_localidades(mun_names_by_cve):
+    """Exporta polígonos oficiales de localidades (31l.shp -> WGS84) enriquecidos con población y viviendas 2020."""
+    LAYERS_DIR.mkdir(parents=True, exist_ok=True)
+    if LOC_SHP.exists():
+        if LOC_GEOJSON.exists():
+            LOC_GEOJSON.unlink()
+        subprocess.run(
+            [
+                "ogr2ogr",
+                "-f", "GeoJSON",
+                "-t_srs", "EPSG:4326",
+                "-lco", "COORDINATE_PRECISION=5",
+                "-makevalid",
+                str(LOC_GEOJSON),
+                str(LOC_SHP),
+            ],
+            check=True,
+        )
+        gj = json.loads(LOC_GEOJSON.read_text(encoding="utf-8"))
+        gj.pop("crs", None)
+
+        iter_locs = {}
+        if ITER_CSV.exists():
+            with open(ITER_CSV, "r", encoding="utf-8-sig", newline="") as f:
+                for row in csv.DictReader(f):
+                    if str(row.get("ENTIDAD", "")).strip() != "31":
+                        continue
+                    mun = str(row.get("MUN", "")).strip().zfill(3)
+                    loc = str(row.get("LOC", "")).strip().zfill(4)
+                    if mun == "000" or loc in ("0000", "9998", "9999"):
+                        continue
+                    key = f"31{mun}{loc}"
+                    iter_locs[key] = {
+                        "POBTOT": to_int(row.get("POBTOT"), 0),
+                        "TVIVPARHAB": to_int(row.get("TVIVPARHAB"), 0),
+                        "MUNICIPIO": str(row.get("NOM_MUN") or "").strip(),
+                    }
+
+        for feat in gj.get("features", []):
+            p = feat.get("properties") or {}
+            cve_loc_full = str(p.get("CVEGEO") or "").strip().zfill(9)
+            cve_mun = str(p.get("CVE_ENT") or "31").zfill(2) + str(p.get("CVE_MUN") or "").zfill(3)
+            st = iter_locs.get(cve_loc_full, {})
+            ambito_raw = str(p.get("AMBITO") or "").strip().lower()
+            ambito = "Urbana" if ambito_raw.startswith("urb") else "Rural"
+            feat["properties"] = {
+                "CVEGEO": cve_loc_full,
+                "CVE_MUN": cve_mun,
+                "NOMGEO": str(p.get("NOMGEO") or "").strip(),
+                "MUNICIPIO": st.get("MUNICIPIO") or mun_names_by_cve.get(cve_mun, ""),
+                "AMBITO": ambito,
+                "POBTOT": st.get("POBTOT", 0),
+                "TVIVPARHAB": st.get("TVIVPARHAB", 0),
+                "AREA_KM2": round(to_float(p.get("Area_km2"), 0.0), 2),
+            }
+
+        LOC_GEOJSON.write_text(json.dumps(gj, ensure_ascii=False), encoding="utf-8")
+        return gj
+    elif LOC_GEOJSON.exists():
+        return json.loads(LOC_GEOJSON.read_text(encoding="utf-8"))
+    return None
+
+
+def rebuild_catalog(indicators, mun_geojson, loc_geojson=None):
     cards = []
     for axis in indicators["axes"]:
         for card in axis["cards"]:
@@ -268,12 +337,29 @@ def rebuild_catalog(indicators, mun_geojson):
         ageb_layer_file.unlink()
 
     existing_catalog = json.loads(CATALOG_JSON.read_text(encoding="utf-8"))
-    layers = [l for l in existing_catalog.get("layers", []) if l.get("id") != "agebs_rezago_social"]
+    layers = [
+        l
+        for l in existing_catalog.get("layers", [])
+        if l.get("id") not in ("agebs_rezago_social", "localidades_yucatan")
+    ]
     for layer in layers:
         if layer.get("id") == "municipios":
-            layer["name"] = "106 Municipios de Yucatán (Censo 2020, Rezago Social 2025, Seguridad y Vialidad)"
+            layer["name"] = "División municipal de Yucatán (106 municipios)"
             layer["features"] = len(mun_geojson["features"])
             layer["sizeBytes"] = MUN_GEOJSON.stat().st_size
+
+    if loc_geojson and LOC_GEOJSON.exists():
+        layers.append({
+            "id": "localidades_yucatan",
+            "name": "Localidades de Yucatán (Urbanas y Rurales)",
+            "category": "Localidades",
+            "geometryType": "Polígonos",
+            "features": len(loc_geojson["features"]),
+            "format": "GeoJSON",
+            "sizeBytes": LOC_GEOJSON.stat().st_size,
+            "downloadUrl": "/api/download/layer/localidades_yucatan",
+            "file": "layers/localidades_yucatan.geojson",
+        })
 
     catalog = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
@@ -772,10 +858,13 @@ def main():
     meta["updatedAt"] = now_iso
 
     INDICATORS_JSON.write_text(json.dumps(indicators, ensure_ascii=False, indent=2), encoding="utf-8")
-    catalog = rebuild_catalog(indicators, mun_geojson)
+    mun_names_by_cve = {m["CVEGEO"]: m["NOMGEO"] for m in mun_list}
+    loc_geojson = export_localidades(mun_names_by_cve)
+    catalog = rebuild_catalog(indicators, mun_geojson, loc_geojson)
 
-    print("=== Integración completada (Rezago Social 2015–2025 + SESNSP + ATUS) ===")
+    print("=== Integración completada (Rezago Social 2015–2025 + SESNSP + ATUS + Localidades) ===")
     print(f"  Municipios actualizados: {len(mun_list)}")
+    print(f"  Localidades exportadas:  {len(loc_geojson['features']) if loc_geojson else 0}")
     print(f"  Ejes totales:            {len(indicators['axes'])}")
     print(f"  Tarjetas totales:        {catalog['totalCards']}")
     print(f"  Capas cartográficas:     {catalog['totalLayers']}")

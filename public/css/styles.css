@@ -1473,7 +1473,7 @@ button {
   gap: 8px;
 }
 
-/* 2-Column Color-Dot Indicator Grid (matching "Products" in reference!) */
+/* 2-Column Color-Dot Indicator Grid (Optional Single-Select Radio Buttons) */
 .dot-grid-2col {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1489,6 +1489,16 @@ button {
   cursor: pointer;
   padding: 3px 2px;
   border-radius: 6px;
+  position: relative;
+}
+
+.dot-option-none {
+  grid-column: 1 / -1;
+  padding: 5px 6px 8px;
+  margin-bottom: 2px;
+  border-bottom: 1px dashed var(--border-subtle);
+  border-radius: 6px 6px 0 0;
+  color: var(--ink-muted);
 }
 
 .dot-option:hover {
@@ -1500,22 +1510,35 @@ button {
   font-weight: 700;
 }
 
-.dot-check-box {
-  width: 17px;
-  height: 17px;
-  border-radius: 5px;
+.dot-radio {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
   border: 1.5px solid var(--border-strong);
   display: grid;
   place-items: center;
   flex-shrink: 0;
   background: #ffffff;
-  color: #ffffff;
-  font-size: 0.68rem;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
 }
 
-.dot-option.is-active .dot-check-box {
+.dot-radio::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  transform: scale(0);
+  transition: transform var(--transition-fast);
+}
+
+.dot-option.is-active .dot-radio {
   background: var(--forest);
   border-color: var(--forest);
+}
+
+.dot-option.is-active .dot-radio::after {
+  transform: scale(1);
 }
 
 .dot-swatch {
@@ -1525,10 +1548,23 @@ button {
   flex-shrink: 0;
 }
 
+.dot-swatch-none {
+  background: transparent;
+  border: 1.5px dashed var(--ink-muted);
+}
+
 .dot-option input {
   position: absolute;
   opacity: 0;
   pointer-events: none;
+}
+
+.dock-card-hint {
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+  margin-left: 4px;
+  font-weight: 500;
 }
 
 .dock-opacity-row {
@@ -1538,6 +1574,12 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
+  transition: opacity var(--transition-fast);
+}
+
+.dock-opacity-row.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
 }
 
 .dock-micro-note {
@@ -1548,6 +1590,12 @@ button {
 .opacity-slider {
   flex: 1;
   accent-color: var(--forest);
+}
+
+.legend-sub-block {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border-subtle);
 }
 
 /* Vector Overlay Checkboxes */

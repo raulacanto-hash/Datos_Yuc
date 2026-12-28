@@ -266,13 +266,13 @@
               <div class="dock-card-head">
                 <div class="dock-card-title-wrap">
                   <svg class="dock-card-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                  <h2 class="dock-card-title">Indicadores</h2>
+                  <h2 class="dock-card-title">Indicadores <span class="dock-card-hint">opcional</span></h2>
                 </div>
                 <button type="button" class="dock-collapse-btn" aria-label="Contraer indicadores">−</button>
               </div>
               <div class="dock-card-body">
-                <div class="dot-grid-2col" id="thematic-layer-list"></div>
-                <div class="dock-opacity-row">
+                <div class="dot-grid-2col" id="thematic-layer-list" role="radiogroup" aria-label="Indicador temático municipal (opcional)"></div>
+                <div class="dock-opacity-row" id="dock-opacity-row">
                   <label for="layer-opacity" class="dock-micro-note">Opacidad</label>
                   <input type="range" id="layer-opacity" min="25" max="100" value="72" class="opacity-slider" />
                   <span class="mono-small" id="opacity-value">72%</span>
@@ -395,7 +395,7 @@
           <span data-i18n="tabCards">Tarjetas</span> <span class="tab-count" id="tab-cards-count">29</span>
         </button>
         <button type="button" class="modal-tab" data-tab="layers" role="tab" aria-selected="false" id="tab-layers">
-          <span data-i18n="tabLayers">Capas del mapa</span> <span class="tab-count" id="tab-layers-count">3</span>
+          <span data-i18n="tabLayers">Capas del mapa</span> <span class="tab-count" id="tab-layers-count">4</span>
         </button>
       </div>
 
