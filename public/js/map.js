@@ -98,6 +98,30 @@ export class TerritoryMap {
       zoomControl: true,
     });
 
+    // Panes dedicados para mantener orden de capas sin mover nodos SVG en mouseover
+    const panes = [
+      ['munPane', 410, ''],
+      ['zmmPane', 420, 'none'],
+      ['regionesPane', 430, 'none'],
+      ['localidadesPane', 440, ''],
+    ];
+    panes.forEach(([name, z, pe]) => {
+      const p = this.map.createPane(name);
+      p.style.zIndex = String(z);
+      if (pe) p.style.pointerEvents = pe;
+    });
+
+    // Un único tooltip reutilizable: evita por completo acumulación de tooltips pegados
+    this.hoverTooltip = L.tooltip({
+      direction: 'top',
+      offset: [0, -10],
+      opacity: 0.96,
+      className: 'yuc-dark-tooltip',
+    });
+
+    this.map.on('mouseout movestart zoomstart', () => this.hideHoverTooltip());
+    document.getElementById('leaflet-map')?.addEventListener('mouseleave', () => this.hideHoverTooltip());
+
     this.setBasemap(this.activeBasemap);
 
     this.renderThematicControls();
@@ -129,6 +153,20 @@ export class TerritoryMap {
     }
 
     setTimeout(() => this.map.invalidateSize(), 120);
+  }
+
+  showHoverTooltip(latlng, html) {
+    if (!this.map || !this.hoverTooltip || !latlng) return;
+    this.hoverTooltip.setLatLng(latlng).setContent(html);
+    if (!this.map.hasLayer(this.hoverTooltip)) {
+      this.hoverTooltip.addTo(this.map);
+    }
+  }
+
+  hideHoverTooltip() {
+    if (this.map && this.hoverTooltip && this.map.hasLayer(this.hoverTooltip)) {
+      this.map.removeLayer(this.hoverTooltip);
+    }
   }
 
   findMunProps(cvegeo) {
@@ -163,31 +201,20 @@ export class TerritoryMap {
     return colors[4];
   }
 
-  bringOverlaysToFront() {
-    const order = ['zmm_2026', 'regiones_yucatan', 'localidades_yucatan'];
-    order.forEach((id) => {
-      const overlay = this.overlayLayers.get(id);
-      if (overlay && this.map?.hasLayer(overlay) && overlay.bringToFront) {
-        overlay.bringToFront();
-      }
-    });
-  }
-
   drawMunicipalLayer() {
     if (!this.munGeo || !this.map) return;
+    this.hideHoverTooltip();
     if (this.munLayer) {
       this.map.removeLayer(this.munLayer);
       this.munLayer = null;
     }
 
-    if (!this.showMunicipios) {
-      this.bringOverlaysToFront();
-      return;
-    }
+    if (!this.showMunicipios) return;
 
     const thematic = this.getActiveThematic();
 
     this.munLayer = L.geoJSON(this.munGeo, {
+      pane: 'munPane',
       style: (feature) => {
         const isSelected = feature.properties?.CVEGEO === this.selectedCvegeo;
         if (!thematic) {
@@ -213,27 +240,27 @@ export class TerritoryMap {
         const detail = thematic
           ? thematic.format(p[thematic.field], p)
           : `Región ${p.REGION || 'Yucatán'} · ${Number(p.POBTOT || 0).toLocaleString('es-MX')} hab.`;
-        layer.bindTooltip(
-          `<strong>${p.NOMGEO || p.CVEGEO}</strong> · ${detail}<br/><span style="opacity:.78;font-size:11px">Haz clic para ver detalles</span>`,
-          { sticky: true, direction: 'top', className: 'yuc-dark-tooltip' }
-        );
+        const tooltipHtml = `<strong>${p.NOMGEO || p.CVEGEO}</strong> · ${detail}<br/><span style="opacity:.78;font-size:11px">Haz clic para ver detalles</span>`;
+
         layer.on({
           mouseover: (e) => {
             e.target.setStyle({ weight: 2.2, color: '#11573B' });
-            if (e.target.bringToFront) e.target.bringToFront();
-            this.bringOverlaysToFront();
+            this.showHoverTooltip(e.latlng, tooltipHtml);
+          },
+          mousemove: (e) => {
+            this.showHoverTooltip(e.latlng, tooltipHtml);
           },
           mouseout: (e) => {
             this.munLayer?.resetStyle(e.target);
+            this.hideHoverTooltip();
           },
           click: () => {
+            this.hideHoverTooltip();
             this.inspectMunicipality(p, layer.getBounds());
           },
         });
       },
     }).addTo(this.map);
-
-    this.bringOverlaysToFront();
 
     if (!this.selectedCvegeo && this.munLayer.getBounds().isValid()) {
       this.map.fitBounds(this.munLayer.getBounds(), { paddingTopLeft: [30, 50], paddingBottomRight: [370, 30] });
@@ -370,6 +397,7 @@ export class TerritoryMap {
 
   async toggleOverlay(layerId, visible) {
     if (!this.map) return;
+    this.hideHoverTooltip();
     if (!visible) {
       const existing = this.overlayLayers.get(layerId);
       if (existing) this.map.removeLayer(existing);
@@ -380,7 +408,6 @@ export class TerritoryMap {
     if (this.overlayLayers.has(layerId)) {
       const existing = this.overlayLayers.get(layerId);
       existing.addTo(this.map);
-      this.bringOverlaysToFront();
       this.renderLegend();
       return;
     }
@@ -392,6 +419,7 @@ export class TerritoryMap {
     let layer;
     if (layerId === 'zmm_2026') {
       layer = L.geoJSON(geo, {
+        pane: 'zmmPane',
         interactive: false,
         style: () => ({
           color: '#E07A2F',
@@ -402,6 +430,7 @@ export class TerritoryMap {
       }).addTo(this.map);
     } else if (layerId === 'regiones_yucatan') {
       layer = L.geoJSON(geo, {
+        pane: 'regionesPane',
         interactive: false,
         style: () => ({
           color: '#11573B',
@@ -412,6 +441,7 @@ export class TerritoryMap {
       }).addTo(this.map);
     } else if (layerId === 'localidades_yucatan') {
       layer = L.geoJSON(geo, {
+        pane: 'localidadesPane',
         style: (feature) => {
           const isUrb = feature.properties?.AMBITO === 'Urbana';
           return {
@@ -423,14 +453,21 @@ export class TerritoryMap {
         },
         onEachFeature: (feature, lyr) => {
           const p = feature.properties || {};
-          lyr.bindTooltip(
+          const locHtml =
             `<strong>${p.NOMGEO || p.CVEGEO}</strong> · ${p.AMBITO || 'Localidad'}<br/>` +
-              `${p.MUNICIPIO || ''} · Pob: ${Number(p.POBTOT || 0).toLocaleString('es-MX')} · Viv: ${Number(p.TVIVPARHAB || 0).toLocaleString('es-MX')}`,
-            { sticky: true, direction: 'top', className: 'yuc-dark-tooltip' }
-          );
+            `${p.MUNICIPIO || ''} · Pob: ${Number(p.POBTOT || 0).toLocaleString('es-MX')} · Viv: ${Number(p.TVIVPARHAB || 0).toLocaleString('es-MX')}`;
           lyr.on({
-            mouseover: (e) => e.target.setStyle({ weight: 2, fillOpacity: 0.78 }),
-            mouseout: (e) => layer.resetStyle(e.target),
+            mouseover: (e) => {
+              e.target.setStyle({ weight: 2, fillOpacity: 0.78 });
+              this.showHoverTooltip(e.latlng, locHtml);
+            },
+            mousemove: (e) => {
+              this.showHoverTooltip(e.latlng, locHtml);
+            },
+            mouseout: (e) => {
+              layer.resetStyle(e.target);
+              this.hideHoverTooltip();
+            },
           });
         },
       }).addTo(this.map);
@@ -441,7 +478,6 @@ export class TerritoryMap {
     }
 
     this.overlayLayers.set(layerId, layer);
-    this.bringOverlaysToFront();
     this.renderLegend();
   }
 

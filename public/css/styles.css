@@ -1172,6 +1172,7 @@ button {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
   font-family: var(--font-body);
   font-size: 0.8rem;
+  pointer-events: none;
 }
 
 .leaflet-tooltip-top.yuc-dark-tooltip::before {
