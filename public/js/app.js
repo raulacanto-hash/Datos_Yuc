@@ -34,9 +34,12 @@ const state = {
 };
 
 function formatMunicipalValue(field, val) {
-  if (val === null || val === undefined) return 'N/D';
+  if (val === null || val === undefined || val === '') return 'N/D';
+  if (typeof val === 'string' && Number.isNaN(Number(val))) return val;
   if (field === 'CREC_10_20' || field.endsWith('_VAR_PCT')) return `${val > 0 ? '+' : ''}${Number(val).toFixed(1)}%`;
   if (field.endsWith('_PCT')) return `${Number(val).toFixed(1)}%`;
+  if (field === 'IRS_LUG_EST' || field === 'IRS_LUG_NAC') return `#${Number(val)}`;
+  if (field.startsWith('IRS_')) return `${Number(val).toFixed(3)}`;
   if (field === 'GRAPROES' || field.startsWith('INC_DEL_')) return `${Number(val).toFixed(1)}`;
   return Number(val).toLocaleString('es-MX');
 }

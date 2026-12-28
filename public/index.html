@@ -250,7 +250,7 @@
                       <strong id="insp-name">Estado de Yucatán</strong>
                       <span class="insp-badge" id="insp-badge">106 mun.</span>
                     </div>
-                    <p class="insp-sub" id="insp-region">7 regiones · 2,434 localidades · 1,532 AGEB</p>
+                    <p class="insp-sub" id="insp-region">7 regiones · 106 municipios · 2,434 localidades</p>
                   </div>
                 </div>
                 <div class="insp-mini-grid" id="insp-metrics"></div>
@@ -336,6 +336,7 @@
                   <th data-sort="NOMGEO" data-i18n="colMunicipio">Municipio</th>
                   <th data-sort="REGION" data-i18n="colRegion">Región</th>
                   <th data-sort="POBTOT" class="num" data-i18n="colPob">Población 2020</th>
+                  <th data-sort="IRS_2025">Rezago 25</th>
                   <th data-sort="MAYA_PCT" class="num" data-i18n="colMaya">Lengua maya %</th>
                   <th data-sort="GRAPROES" class="num" data-i18n="colEsc">Escolaridad</th>
                   <th data-sort="INTERNET_PCT" class="num" data-i18n="colNet">Internet %</th>
@@ -356,14 +357,14 @@
     <div class="modal-card modal-wide">
       <div class="modal-header">
         <div>
-          <p class="eyebrow">COMPARATIVA MUNICIPAL · INEGI · SESNSP · ATUS</p>
+          <p class="eyebrow">COMPARATIVA MUNICIPAL · INEGI · CONEVAL · SESNSP</p>
           <h2 id="compare-modal-title">Comparar municipios de Yucatán</h2>
         </div>
         <button type="button" class="icon-close-btn" id="close-compare-modal" aria-label="Cerrar comparador">✕</button>
       </div>
       <div class="modal-body" id="compare-modal-body"></div>
       <div class="modal-footer">
-        <span class="mono-small">Fuente: INEGI (Censo 2020 y Accidentes de Tránsito 2024–2025) · CONEVAL (AGEB) · SESNSP (2023–2025)</span>
+        <span class="mono-small">Fuente: INEGI (Censo 2020 y Accidentes de Tránsito 2024–2025) · CONEVAL/INEGI (Rezago Social Municipal 2015–2025) · SESNSP (2023–2025)</span>
         <button type="button" class="btn-outline btn-sm" id="close-compare-footer-btn">Cerrar</button>
       </div>
     </div>
@@ -391,10 +392,10 @@
 
       <div class="modal-tabs" role="tablist">
         <button type="button" class="modal-tab is-active" data-tab="cards" role="tab" aria-selected="true" id="tab-cards">
-          <span data-i18n="tabCards">Tarjetas</span> <span class="tab-count" id="tab-cards-count">27</span>
+          <span data-i18n="tabCards">Tarjetas</span> <span class="tab-count" id="tab-cards-count">29</span>
         </button>
         <button type="button" class="modal-tab" data-tab="layers" role="tab" aria-selected="false" id="tab-layers">
-          <span data-i18n="tabLayers">Capas del mapa</span> <span class="tab-count" id="tab-layers-count">4</span>
+          <span data-i18n="tabLayers">Capas del mapa</span> <span class="tab-count" id="tab-layers-count">3</span>
         </button>
       </div>
 
@@ -426,7 +427,7 @@
       <div class="footer-brand">
         <div class="footer-logo-row">
           <span class="brand-pill footer-brand-pill">DATOS YUCATÁN</span>
-          <span class="version-pill">v 2.2</span>
+          <span class="version-pill">v 2.3</span>
         </div>
         <p class="footer-desc" data-i18n="footerDesc">
           Plataforma abierta de indicadores territoriales y cartografía estadística del Estado de Yucatán basada en insumos oficiales del INEGI, CONEVAL y SESNSP.
@@ -446,7 +447,7 @@
           <li>INEGI · Censo de Población y Vivienda 2020 y Marco Geoestadístico</li>
           <li>INEGI · Accidentes de Tránsito Terrestre (2024–2025)</li>
           <li>SESNSP · Incidencia Delictiva Municipal (2023–2025)</li>
-          <li>CONEVAL · Rezago Social Urbano por AGEB</li>
+          <li>CONEVAL e INEGI · Índice de Rezago Social Municipal (2015–2025)</li>
           <li data-i18n="footerLicense">Datos abiertos bajo licencia CC BY 4.0</li>
         </ul>
       </div>

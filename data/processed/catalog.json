@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-28T21:52:58.331242+00:00",
+  "updatedAt": "2026-12-28T22:04:31.542735+00:00",
   "license": "CC BY 4.0",
-  "totalCards": 27,
-  "totalLayers": 4,
+  "totalCards": 29,
+  "totalLayers": 3,
   "cards": [
     {
       "id": "T01",
@@ -174,11 +174,33 @@
       "axisId": "bienestar",
       "axisNumber": "05",
       "axisTitle": "Bienestar y Rezago Social",
-      "title": "Grado de Rezago Social en AGEB urbanas",
-      "source": "CONEVAL e INEGI, Índice de Rezago Social Urbano por AGEB (2020)",
+      "title": "Grado de Rezago Social municipal en Yucatán (2025)",
+      "source": "CONEVAL e INEGI, Índice de Rezago Social Municipal (2015–2025)",
       "format": "CSV",
-      "sizeBytes": 974,
+      "sizeBytes": 923,
       "downloadUrl": "/api/download/card/T14"
+    },
+    {
+      "id": "T28",
+      "axisId": "bienestar",
+      "axisNumber": "05",
+      "axisTitle": "Bienestar y Rezago Social",
+      "title": "Evolución del Índice de Rezago Social municipal (2015–2025)",
+      "source": "CONEVAL e INEGI, Índice de Rezago Social Municipal (2015–2025)",
+      "format": "CSV",
+      "sizeBytes": 942,
+      "downloadUrl": "/api/download/card/T28"
+    },
+    {
+      "id": "T29",
+      "axisId": "bienestar",
+      "axisNumber": "05",
+      "axisTitle": "Bienestar y Rezago Social",
+      "title": "Municipios con mayor rezago social en Yucatán (2025)",
+      "source": "CONEVAL e INEGI, Índice de Rezago Social Municipal (2015–2025)",
+      "format": "CSV",
+      "sizeBytes": 1514,
+      "downloadUrl": "/api/download/card/T29"
     },
     {
       "id": "T15",
@@ -305,12 +327,12 @@
   "layers": [
     {
       "id": "municipios",
-      "name": "106 Municipios de Yucatán (Censo 2020, Seguridad y Vialidad)",
+      "name": "106 Municipios de Yucatán (Censo 2020, Rezago Social 2025, Seguridad y Vialidad)",
       "category": "División Municipal",
       "geometryType": "Polígonos",
       "features": 106,
       "format": "GeoJSON",
-      "sizeBytes": 1575772,
+      "sizeBytes": 1597129,
       "downloadUrl": "/api/download/layer/municipios",
       "file": "municipios.geojson"
     },
@@ -335,17 +357,6 @@
       "sizeBytes": 218842,
       "downloadUrl": "/api/download/layer/zmm_2026",
       "file": "layers/zmm_2026.geojson"
-    },
-    {
-      "id": "agebs_rezago_social",
-      "name": "AGEB Urbanas — Grado de Rezago Social (CONEVAL)",
-      "category": "Rezago Social Urbano",
-      "geometryType": "Polígonos",
-      "features": 1532,
-      "format": "GeoJSON",
-      "sizeBytes": 2159374,
-      "downloadUrl": "/api/download/layer/agebs_rezago_social",
-      "file": "layers/agebs_rezago_social.geojson"
     }
   ]
 }

@@ -24,18 +24,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_IND = ROOT / "data" / "raw" / "indicadores"
+RAW_INEGI = ROOT / "data" / "raw" / "inegi"
 PROCESSED = ROOT / "data" / "processed"
 LAYERS_DIR = PROCESSED / "layers"
 
 INC_XLSX = RAW_IND / "INC_Delictiva_Mun.xlsx"
 ATUS_XLSX = RAW_IND / "ATUS_Mun.xlsx"
+RS_XLSX = RAW_INEGI / "rs_25_yuc.xlsx"
 
 MUN_GEOJSON = PROCESSED / "municipios.geojson"
 INDICATORS_JSON = PROCESSED / "indicators.json"
 CATALOG_JSON = PROCESSED / "catalog.json"
 
 ADDED_CARD_IDS = {"T23", "T24", "T25", "T26", "T27"}
+BIENESTAR_RS_CARD_IDS = {"T14", "T28", "T29"}
 ADDED_AXIS_ID = "seguridad"
+AGEB_FIELDS = ("AGEBS_TOT", "AGEBS_ALTO_MUYALTO", "REZAGO_ALTO_PCT")
 
 
 def norm_name(text: str) -> str:
@@ -182,6 +186,43 @@ def load_atus(valid_cves):
     return state_totals, by_cve
 
 
+def load_rezago_municipal(valid_cves):
+    """Carga rs_25_yuc.xlsx (Índice y Grado de Rezago Social Municipal 2015, 2020 y 2025)."""
+    rows = read_first_sheet_xlsx(RS_XLSX)
+    hdr = rows[0]
+    by_cve = {}
+    unmatched = []
+
+    for row in rows[1:]:
+        rec = {str(hdr[k]).strip(): row.get(k) for k in hdr if hdr.get(k)}
+        raw_cve = str(rec.get("Columna1") or "").strip()
+        if not raw_cve:
+            continue
+        cve = raw_cve.zfill(5)
+        if cve not in valid_cves:
+            unmatched.append((cve, rec.get("MUN")))
+            continue
+
+        by_cve[cve] = {
+            "IRS_2015": round(to_float(rec.get("IRS_15")), 3),
+            "GRS_2015": str(rec.get("GRS_15") or "").strip(),
+            "IRS_2020": round(to_float(rec.get("IRS_20")), 3),
+            "GRS_2020": str(rec.get("GRS_20") or "").strip(),
+            "IRS_2025": round(to_float(rec.get("IRS_2025")), 3),
+            "GRS_2025": str(rec.get("GRS_2025") or "").strip(),
+            "IRS_LUG_NAC": to_int(rec.get("Lugar nacional"), 0),
+            "IRS_LUG_EST": to_int(rec.get("Lugar estatal"), 0),
+            "IRS_CAMBIO_1525": round(to_float(rec.get("Cambio_1525")), 3),
+            "IRS_MOV_1525": str(rec.get("Movilidad") or "").strip(),
+            "IRS_CAMBIO_2025": round(to_float(rec.get("Cambio_2025")), 3),
+            "IRS_MOV_2025": str(rec.get("Cambio_20252") or "").strip(),
+        }
+
+    if unmatched:
+        raise ValueError(f"CVEGEOs sin coincidencia en rs_25_yuc.xlsx: {unmatched}")
+    return by_cve
+
+
 def regional_range(mun_list, field):
     by_reg = defaultdict(list)
     for m in mun_list:
@@ -221,11 +262,16 @@ def rebuild_catalog(indicators, mun_geojson):
                 "downloadUrl": f"/api/download/card/{card['id']}",
             })
 
+    # Eliminar capa de AGEB en disco si existiera para mantener análisis 100% municipal/regional
+    ageb_layer_file = LAYERS_DIR / "agebs_rezago_social.geojson"
+    if ageb_layer_file.exists():
+        ageb_layer_file.unlink()
+
     existing_catalog = json.loads(CATALOG_JSON.read_text(encoding="utf-8"))
-    layers = existing_catalog.get("layers", [])
+    layers = [l for l in existing_catalog.get("layers", []) if l.get("id") != "agebs_rezago_social"]
     for layer in layers:
         if layer.get("id") == "municipios":
-            layer["name"] = "106 Municipios de Yucatán (Censo 2020, Seguridad y Vialidad)"
+            layer["name"] = "106 Municipios de Yucatán (Censo 2020, Rezago Social 2025, Seguridad y Vialidad)"
             layer["features"] = len(mun_geojson["features"])
             layer["sizeBytes"] = MUN_GEOJSON.stat().st_size
 
@@ -246,6 +292,8 @@ def main():
         raise FileNotFoundError(
             f"Faltan insumos en {RAW_IND}: se requieren INC_Delictiva_Mun.xlsx y ATUS_Mun.xlsx"
         )
+    if not RS_XLSX.exists():
+        raise FileNotFoundError(f"Falta insumo municipal de rezago social: {RS_XLSX}")
 
     mun_geojson = json.loads(MUN_GEOJSON.read_text(encoding="utf-8"))
     indicators = json.loads(INDICATORS_JSON.read_text(encoding="utf-8"))
@@ -255,32 +303,41 @@ def main():
 
     inc_state, inc_by_cve = load_incidencia(cve_by_norm)
     atus_state, atus_by_cve = load_atus(valid_cves)
+    rs_by_cve = load_rezago_municipal(valid_cves)
 
     default_atus = {"ATUS_2024": 0, "ATUS_2025": 0, "ATUS_DIF": 0, "ATUS_VAR_PCT": None}
     default_inc = {"INC_DEL_2023": 0.0, "INC_DEL_2024": 0.0, "INC_DEL_2025": 0.0, "INC_DEL_VAR_PCT": None}
 
-    # 1. Enriquecer municipios.geojson
+    # 1. Enriquecer municipios.geojson (y retirar métricas AGEB)
     for feat in mun_geojson["features"]:
         props = feat["properties"]
         cve = props["CVEGEO"]
+        for k in AGEB_FIELDS:
+            props.pop(k, None)
         props.update(inc_by_cve.get(cve, default_inc))
         props.update(atus_by_cve.get(cve, default_atus))
+        if cve in rs_by_cve:
+            props.update(rs_by_cve[cve])
 
     now_iso = datetime.now(timezone.utc).isoformat()
     src_files = list(mun_geojson.get("metadata", {}).get("sourceFiles", []))
-    for fname in ("INC_Delictiva_Mun.xlsx", "ATUS_Mun.xlsx"):
+    for fname in ("INC_Delictiva_Mun.xlsx", "ATUS_Mun.xlsx", "rs_25_yuc.xlsx"):
         if fname not in src_files:
             src_files.append(fname)
     mun_geojson.setdefault("metadata", {})["sourceFiles"] = src_files
     mun_geojson["metadata"]["updatedAt"] = now_iso
     MUN_GEOJSON.write_text(json.dumps(mun_geojson, ensure_ascii=False), encoding="utf-8")
 
-    # 2. Enriquecer lista de municipios en indicators.json
+    # 2. Enriquecer lista de municipios en indicators.json (y retirar métricas AGEB)
     mun_list = indicators["municipalities"]
     for m in mun_list:
         cve = m["CVEGEO"]
+        for k in AGEB_FIELDS:
+            m.pop(k, None)
         m.update(inc_by_cve.get(cve, default_inc))
         m.update(atus_by_cve.get(cve, default_atus))
+        if cve in rs_by_cve:
+            m.update(rs_by_cve[cve])
 
     # Estadísticas derivadas para tarjetas ATUS (2024-2025)
     atus_24_tot = atus_state["2024"]
@@ -488,18 +545,199 @@ def main():
         ],
     }
 
-    # 3. Insertar tarjetas ATUS en Eje 04 (Movilidad) de forma idempotente
+    # Estadísticas derivadas para Rezago Social Municipal (2015–2025)
+    tot_mun = len(mun_list)
+    tot_pob = sum(int(m.get("POBTOT") or 0) for m in mun_list)
+    rs_counts_25 = {
+        g: sum(1 for m in mun_list if m.get("GRS_2025") == g)
+        for g in ("Muy alto", "Alto", "Medio", "Bajo", "Muy bajo")
+    }
+    rs_pop_25 = {
+        g: sum(int(m.get("POBTOT") or 0) for m in mun_list if m.get("GRS_2025") == g)
+        for g in ("Muy alto", "Alto", "Medio", "Bajo", "Muy bajo")
+    }
+    rs_alto_15 = sum(1 for m in mun_list if m.get("GRS_2015") == "Alto")
+    rs_alto_20 = sum(1 for m in mun_list if m.get("GRS_2020") == "Alto")
+    rs_alto_25 = rs_counts_25["Alto"]
+
+    irs_avg_15 = round(sum(float(m.get("IRS_2015") or 0.0) for m in mun_list) / max(1, tot_mun), 3)
+    irs_avg_20 = round(sum(float(m.get("IRS_2020") or 0.0) for m in mun_list) / max(1, tot_mun), 3)
+    irs_avg_25 = round(sum(float(m.get("IRS_2025") or 0.0) for m in mun_list) / max(1, tot_mun), 3)
+    irs_dif_15_20 = round(irs_avg_20 - irs_avg_15, 3)
+    irs_dif_20_25 = round(irs_avg_25 - irs_avg_20, 3)
+
+    mejoro_15_25 = sum(1 for m in mun_list if m.get("IRS_MOV_1525") == "Mejoró")
+    mejoro_20_25 = sum(1 for m in mun_list if m.get("IRS_MOV_2025") == "Mejoró")
+    mejoro_20_25_pct = round(mejoro_20_25 / max(1, tot_mun) * 100.0, 1)
+
+    top_rs = sorted(mun_list, key=lambda x: float(x.get("IRS_2025") or 0.0), reverse=True)[:6]
+    low_rs = sorted(mun_list, key=lambda x: float(x.get("IRS_2025") or 0.0))[:3]
+    top_mejora = sorted(mun_list, key=lambda x: float(x.get("IRS_CAMBIO_2025") or 0.0))[:3]
+
+    src_rs = "CONEVAL e INEGI, Índice de Rezago Social Municipal (2015–2025)"
+
+    bienestar_rs_cards = [
+        {
+            "id": "T14",
+            "axisId": "bienestar",
+            "badge": f"{tot_mun} municipios evaluados · 2025",
+            "title": "Grado de Rezago Social municipal en Yucatán (2025)",
+            "narrative": (
+                f"En 2025, ningún municipio de Yucatán presenta {{{{Grado de Rezago Social*}}}} Muy alto: "
+                f"{rs_alto_25} municipios registran grado Alto ({round(rs_alto_25 / tot_mun * 100, 1)}%, "
+                f"con {fmt_int(rs_pop_25['Alto'])} habitantes), {rs_counts_25['Medio']} grado Medio "
+                f"({round(rs_counts_25['Medio'] / tot_mun * 100, 1)}%), {rs_counts_25['Bajo']} grado Bajo "
+                f"({round(rs_counts_25['Bajo'] / tot_mun * 100, 1)}%) y {rs_counts_25['Muy bajo']} grado Muy bajo "
+                f"({round(rs_counts_25['Muy bajo'] / tot_mun * 100, 1)}%, donde reside el "
+                f"{round(rs_pop_25['Muy bajo'] / max(1, tot_pob) * 100, 1)}% de la población estatal)."
+            ),
+            "kpiValue": f"{rs_alto_25}",
+            "kpiUnit": f"municipios con Grado de Rezago Social Alto en 2025 ({round(rs_alto_25 / tot_mun * 100, 1)}% del total; 0 en Muy alto)",
+            "municipalField": "GRS_2025",
+            "municipalUnit": "Grado de Rezago Social municipal (2025)",
+            "chartType": "stacked",
+            "segments": [
+                {
+                    "label": f"Alto ({rs_counts_25['Alto']} municipios)",
+                    "value": round(rs_counts_25["Alto"] / tot_mun * 100, 1),
+                    "color": "#D96B43",
+                },
+                {
+                    "label": f"Medio ({rs_counts_25['Medio']} municipios)",
+                    "value": round(rs_counts_25["Medio"] / tot_mun * 100, 1),
+                    "color": "#D4831A",
+                },
+                {
+                    "label": f"Bajo ({rs_counts_25['Bajo']} municipios)",
+                    "value": round(rs_counts_25["Bajo"] / tot_mun * 100, 1),
+                    "color": "#3A9D8F",
+                },
+                {
+                    "label": f"Muy bajo ({rs_counts_25['Muy bajo']} municipios)",
+                    "value": round(rs_counts_25["Muy bajo"] / tot_mun * 100, 1),
+                    "color": "#0E8A72",
+                },
+            ],
+            "note": f"Clasificación oficial del Índice de Rezago Social a nivel municipal (2025) para los {tot_mun} municipios de Yucatán.",
+            "source": src_rs,
+            "mapLayerId": "rezago_social",
+        },
+        {
+            "id": "T28",
+            "axisId": "bienestar",
+            "badge": f"{mejoro_20_25} mun. mejoraron (2020–2025)",
+            "title": "Evolución del Índice de Rezago Social municipal (2015–2025)",
+            "narrative": (
+                f"Entre 2020 y 2025, {mejoro_20_25} de los {tot_mun} municipios de Yucatán ({mejoro_20_25_pct}%) "
+                f"redujeron su {{{{Índice de Rezago Social*}}}} y {mejoro_15_25} acumulan mejora neta frente a 2015. "
+                f"El promedio municipal pasó de {irs_avg_15:.3f} en 2015 a {irs_avg_20:.3f} en 2020 y descendió a "
+                f"{irs_avg_25:.3f} en 2025 (valores más negativos reflejan menor rezago)."
+            ),
+            "kpiValue": f"{mejoro_20_25} de {tot_mun}",
+            "kpiUnit": f"municipios mejoraron su Índice de Rezago Social entre 2020 y 2025 ({mejoro_20_25_pct}%)",
+            "municipalField": "IRS_2025",
+            "municipalUnit": "Índice de Rezago Social municipal 2025 (menor valor = menor rezago)",
+            "chartType": "line-time",
+            "deltaMode": "sub",
+            "series": [
+                {
+                    "label": "2015",
+                    "value": irs_avg_15,
+                    "display": f"{irs_avg_15:.3f} pts",
+                    "sub": f"{rs_alto_15} mun. en grado Alto",
+                },
+                {
+                    "label": "2020",
+                    "value": irs_avg_20,
+                    "display": f"{irs_avg_20:.3f} pts",
+                    "sub": f"{irs_dif_15_20:+.3f} pts vs 2015 · {rs_alto_20} en Alto",
+                },
+                {
+                    "label": "2025",
+                    "value": irs_avg_25,
+                    "display": f"{irs_avg_25:.3f} pts",
+                    "sub": f"{irs_dif_20_25:+.3f} pts vs 2020 · {mejoro_20_25} mejoraron",
+                },
+            ],
+            "note": (
+                "Promedio simple municipal del Índice de Rezago Social en los 106 municipios. "
+                "Un descenso hacia valores más negativos indica menor rezago social."
+            ),
+            "source": src_rs,
+            "mapLayerId": "rezago_social",
+        },
+        {
+            "id": "T29",
+            "axisId": "bienestar",
+            "badge": "Top 6 estatal · 2025",
+            "title": "Municipios con mayor rezago social en Yucatán (2025)",
+            "narrative": (
+                f"En 2025, los niveles más altos del {{{{Índice de Rezago Social*}}}} se registran en "
+                f"{top_rs[0]['NOMGEO']} ({top_rs[0]['IRS_2025']:.3f}), {top_rs[1]['NOMGEO']} "
+                f"({top_rs[1]['IRS_2025']:.3f}) y {top_rs[2]['NOMGEO']} ({top_rs[2]['IRS_2025']:.3f}), "
+                f"todos con grado Alto. En contraste, {low_rs[0]['NOMGEO']} ({low_rs[0]['IRS_2025']:.3f}), "
+                f"{low_rs[1]['NOMGEO']} ({low_rs[1]['IRS_2025']:.3f}) y {low_rs[2]['NOMGEO']} "
+                f"({low_rs[2]['IRS_2025']:.3f}) presentan el menor rezago del estado (grado Muy bajo)."
+            ),
+            "kpiValue": f"{top_rs[0]['IRS_2025']:.3f}",
+            "kpiUnit": f"índice máximo municipal en 2025 ({top_rs[0]['NOMGEO']} · lugar #1 estatal · Grado {top_rs[0]['GRS_2025']})",
+            "municipalField": "IRS_LUG_EST",
+            "municipalUnit": "lugar estatal de rezago social 2025 (1 = mayor rezago, 106 = menor rezago)",
+            "chartType": "bar-horizontal",
+            "series": [
+                {
+                    "label": m["NOMGEO"],
+                    "value": m["IRS_2025"],
+                    "display": f"{m['IRS_2025']:.3f}",
+                    "sub": (
+                        f"Grado {m['GRS_2025']} · 2020: {m['IRS_2020']:.3f} · {m['REGION']} · "
+                        f"{m['IRS_MOV_2025']} (20–25)"
+                    ),
+                    "highlight": idx < 3,
+                }
+                for idx, m in enumerate(top_rs)
+            ],
+            "note": (
+                f"Entre 2020 y 2025, los mayores avances en reducción del índice correspondieron a "
+                f"{top_mejora[0]['NOMGEO']} ({top_mejora[0]['IRS_CAMBIO_2025']:+.3f}), "
+                f"{top_mejora[1]['NOMGEO']} ({top_mejora[1]['IRS_CAMBIO_2025']:+.3f}) y "
+                f"{top_mejora[2]['NOMGEO']} ({top_mejora[2]['IRS_CAMBIO_2025']:+.3f})."
+            ),
+            "source": src_rs,
+            "mapLayerId": "rezago_social",
+        },
+    ]
+
+    # 3. Insertar tarjetas ATUS en Eje 04 (Movilidad) y tarjetas municipales RS en Eje 05 (Bienestar)
     for axis in indicators["axes"]:
         if axis["id"] == "movilidad":
             axis["cards"] = [c for c in axis["cards"] if c["id"] not in ADDED_CARD_IDS]
             axis["cards"].extend(atus_cards)
+        elif axis["id"] == "bienestar":
+            other_cards = [c for c in axis["cards"] if c["id"] not in BIENESTAR_RS_CARD_IDS]
+            axis["cards"] = bienestar_rs_cards + other_cards
 
     # 4. Insertar o reemplazar Eje 08 (Seguridad Pública) de forma idempotente
     indicators["axes"] = [a for a in indicators["axes"] if a["id"] != ADDED_AXIS_ID]
     indicators["axes"].append(seguridad_axis)
 
-    # 5. Glosario
-    indicators.setdefault("glossary", {}).update({
+    # 5. Glosario (100% municipal/regional, sin términos AGEB)
+    glossary = indicators.setdefault("glossary", {})
+    glossary.pop("AGEB", None)
+    glossary.update({
+        "CONEVAL": (
+            "Consejo Nacional de Evaluación de la Política de Desarrollo Social: instancia que diseñó la metodología "
+            "del Índice de Rezago Social municipal, actualizada en 2025 junto con el INEGI."
+        ),
+        "Índice de Rezago Social": (
+            "Medida resumen que sintetiza indicadores municipales de educación, acceso a servicios de salud, "
+            "servicios básicos, calidad de vivienda y activos en el hogar. A mayor valor positivo, mayor rezago; "
+            "valores más negativos indican menor rezago social."
+        ),
+        "Grado de Rezago Social": (
+            "Clasificación municipal en cinco estratos (Muy bajo, Bajo, Medio, Alto y Muy alto) derivada del "
+            "Índice de Rezago Social para priorizar políticas públicas territoriales."
+        ),
         "SESNSP": (
             "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública: instancia federal que recopila "
             "y publica las carpetas de investigación iniciadas del fuero común reportadas por las fiscalías estatales."
@@ -516,13 +754,18 @@ def main():
 
     # 6. Metadata
     meta = indicators.setdefault("meta", {})
+    meta.pop("totalAgebs", None)
     meta["incidenciaEstatal2023"] = inc_23
     meta["incidenciaEstatal2024"] = inc_24
     meta["incidenciaEstatal2025"] = inc_25
     meta["atusEstatal2024"] = atus_24_tot
     meta["atusEstatal2025"] = atus_25_tot
+    meta["rezagoAltoMun2025"] = rs_alto_25
+    meta["rezagoMedioMun2025"] = rs_counts_25["Medio"]
+    meta["rezagoMejoraron2025"] = mejoro_20_25
+    meta["irsPromedio2025"] = irs_avg_25
     meta_src = list(meta.get("sourceFiles", []))
-    for fname in ("INC_Delictiva_Mun.xlsx", "ATUS_Mun.xlsx"):
+    for fname in ("INC_Delictiva_Mun.xlsx", "ATUS_Mun.xlsx", "rs_25_yuc.xlsx"):
         if fname not in meta_src:
             meta_src.append(fname)
     meta["sourceFiles"] = meta_src
@@ -531,10 +774,12 @@ def main():
     INDICATORS_JSON.write_text(json.dumps(indicators, ensure_ascii=False, indent=2), encoding="utf-8")
     catalog = rebuild_catalog(indicators, mun_geojson)
 
-    print("=== Integración completada (SESNSP + ATUS) ===")
+    print("=== Integración completada (Rezago Social 2015–2025 + SESNSP + ATUS) ===")
     print(f"  Municipios actualizados: {len(mun_list)}")
     print(f"  Ejes totales:            {len(indicators['axes'])}")
     print(f"  Tarjetas totales:        {catalog['totalCards']}")
+    print(f"  Capas cartográficas:     {catalog['totalLayers']}")
+    print(f"  Rezago Alto 2025:        {rs_alto_25} mun. (IRS prom.: {irs_avg_25:.3f}; mejoraron 20-25: {mejoro_20_25})")
     print(f"  Incidencia estatal 2025: {inc_25:.1f} / 100 mil hab. (2024: {inc_24:.1f}, 2023: {inc_23:.1f})")
     print(f"  Accidentes ATUS 2025:    {atus_25_tot:,} (2024: {atus_24_tot:,}, {atus_var_tot:+.1f}%)")
 

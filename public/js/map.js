@@ -1,6 +1,20 @@
 const THEMATIC_LAYERS = [
   { id: 'pob_total', shortLabel: 'Población', field: 'POBTOT', label: 'Población total (2020)', unit: 'hab.', dot: '#11573B', breaks: [4000, 10000, 25000, 60000], palette: ['#E7F4EE', '#A9D9C4', '#58B48F', '#1B815B', '#0E4C34'], format: (v) => Number(v || 0).toLocaleString('es-MX') },
-  { id: 'rezago_alto', shortLabel: 'Rezago Social', field: 'REZAGO_ALTO_PCT', label: 'AGEB en Rezago Alto/Muy alto (%)', unit: '%', dot: '#DC4C3E', breaks: [20, 45, 70, 90], palette: ['#E8F4EE', '#AAD6C2', '#F2C15A', '#E06D44', '#A62B28'], format: (v) => `${Number(v || 0).toFixed(1)}%` },
+  {
+    id: 'rezago_social',
+    shortLabel: 'Rezago Social',
+    field: 'GRS_2025',
+    type: 'categorical',
+    categories: ['Muy bajo', 'Bajo', 'Medio', 'Alto'],
+    label: 'Grado de Rezago Social Municipal (2025)',
+    unit: '',
+    dot: '#DC4C3E',
+    palette: ['#11573B', '#45A188', '#E5A93B', '#E06D44'],
+    format: (v, p) => {
+      const irs = p && p.IRS_2025 !== undefined ? ` (IRS ${Number(p.IRS_2025).toFixed(3)})` : '';
+      return `Grado ${v || 'Sin dato'}${irs}`;
+    },
+  },
   { id: 'maya', shortLabel: 'Lengua maya', field: 'MAYA_PCT', label: 'Hablantes de lengua maya (%)', unit: '%', dot: '#8B3A62', breaks: [15, 30, 50, 70], palette: ['#F6EAF0', '#E2B7CB', '#C67B9F', '#943764', '#5F1A3B'], format: (v) => `${Number(v || 0).toFixed(1)}%` },
   { id: 'escolaridad', shortLabel: 'Escolaridad', field: 'GRAPROES', label: 'Grado promedio de escolaridad', unit: 'años', dot: '#1E64B4', breaks: [7.2, 7.9, 8.6, 9.6], palette: ['#EAF1F9', '#B9D0EC', '#7CA6DB', '#2B68B4', '#163B6E'], format: (v) => `${Number(v || 0).toFixed(1)} años` },
   { id: 'internet', shortLabel: 'Internet', field: 'INTERNET_PCT', label: 'Viviendas con internet (%)', unit: '%', dot: '#0F8B8D', breaks: [15, 25, 38, 52], palette: ['#E4F4F4', '#A6DADA', '#5BB8B9', '#198689', '#0B4E50'], format: (v) => `${Number(v || 0).toFixed(1)}%` },
@@ -15,14 +29,7 @@ const THEMATIC_LAYERS = [
   { id: 'atus_2025', shortLabel: 'Accidentes ATUS', field: 'ATUS_2025', label: 'Accidentes de tránsito ATUS (2025)', unit: 'acc.', dot: '#D97706', breaks: [0, 25, 100, 300], palette: ['#F2F4F3', '#FDE68A', '#F59E0B', '#D97706', '#92400E'], format: (v) => `${Number(v || 0).toLocaleString('es-MX')} acc.` },
 ];
 
-const REZAGO_COLORS = {
-  'Muy alto': '#A62B28',
-  Alto: '#E06D44',
-  Medio: '#E5A93B',
-  Bajo: '#45A188',
-  'Muy bajo': '#11573B',
-  'Sin dato': '#9BA8A3',
-};
+const LAYER_ALIASES = { rezago_alto: 'rezago_social' };
 
 const COLORBLIND_SCALE = ['#EFF3FF', '#BDD7E7', '#6BAED6', '#E66101', '#993404'];
 const GRAYSCALE_SCALE = ['#ECECEC', '#C4C4C4', '#969696', '#636363', '#2B2B2B'];
@@ -67,8 +74,9 @@ export class TerritoryMap {
   }
 
   async init(initialLayerId) {
-    if (initialLayerId && THEMATIC_LAYERS.some((l) => l.id === initialLayerId)) {
-      this.activeThematicId = initialLayerId;
+    const resolvedId = LAYER_ALIASES[initialLayerId] || initialLayerId;
+    if (resolvedId && THEMATIC_LAYERS.some((l) => l.id === resolvedId)) {
+      this.activeThematicId = resolvedId;
     }
 
     if (this.initialized) {
@@ -129,13 +137,17 @@ export class TerritoryMap {
 
   getScaleColors(thematic) {
     const mode = document.documentElement.getAttribute('data-color-mode') || 'normal';
-    if (mode === 'colorblind') return COLORBLIND_SCALE;
-    if (mode === 'grayscale') return GRAYSCALE_SCALE;
+    if (mode === 'colorblind') return thematic.type === 'categorical' ? COLORBLIND_SCALE.slice(1) : COLORBLIND_SCALE;
+    if (mode === 'grayscale') return thematic.type === 'categorical' ? GRAYSCALE_SCALE.slice(1) : GRAYSCALE_SCALE;
     return thematic.palette;
   }
 
   getColorForValue(val, thematic) {
     const colors = this.getScaleColors(thematic);
+    if (thematic.type === 'categorical') {
+      const idx = (thematic.categories || []).indexOf(String(val || '').trim());
+      return idx >= 0 ? colors[idx] || colors[colors.length - 1] : '#DCE4E0';
+    }
     if (val === null || val === undefined || Number.isNaN(Number(val))) return '#DCE4E0';
     const num = Number(val);
     const b = thematic.breaks;
@@ -166,7 +178,7 @@ export class TerritoryMap {
       },
       onEachFeature: (feature, layer) => {
         const p = feature.properties || {};
-        const val = thematic.format(p[thematic.field]);
+        const val = thematic.format(p[thematic.field], p);
         layer.bindTooltip(
           `<strong>${p.NOMGEO || p.CVEGEO}</strong> · ${val}<br/><span style="opacity:.78;font-size:11px">Haz clic para ver detalles</span>`,
           { sticky: true, direction: 'top', className: 'yuc-dark-tooltip' }
@@ -204,8 +216,9 @@ export class TerritoryMap {
   }
 
   setThematicLayer(layerId) {
-    if (!THEMATIC_LAYERS.some((l) => l.id === layerId)) return;
-    this.activeThematicId = layerId;
+    const resolvedId = LAYER_ALIASES[layerId] || layerId;
+    if (!THEMATIC_LAYERS.some((l) => l.id === resolvedId)) return;
+    this.activeThematicId = resolvedId;
     this.refreshThematicSelection();
   }
 
@@ -289,27 +302,7 @@ export class TerritoryMap {
     const geo = await resp.json();
 
     let layer;
-    if (layerId === 'agebs_rezago_social') {
-      layer = L.geoJSON(geo, {
-        style: (feature) => {
-          const rez = feature.properties?.REZAGO || 'Sin dato';
-          return {
-            fillColor: REZAGO_COLORS[rez] || '#9BA8A3',
-            color: 'rgba(26,36,33,0.45)',
-            weight: 0.6,
-            fillOpacity: 0.85,
-          };
-        },
-        onEachFeature: (feature, lyr) => {
-          const p = feature.properties || {};
-          lyr.bindTooltip(
-            `<strong>AGEB ${p.CVE_AGEB || p.CVEGEO} · ${p.MUNICIPIO || ''}</strong><br/>` +
-              `Rezago Social: <b>${p.REZAGO}</b> · Pob: ${Number(p.POBTOT || 0).toLocaleString('es-MX')}`,
-            { sticky: true, direction: 'top', className: 'yuc-dark-tooltip' }
-          );
-        },
-      }).addTo(this.map);
-    } else if (layerId === 'zmm_2026') {
+    if (layerId === 'zmm_2026') {
       layer = L.geoJSON(geo, {
         interactive: false,
         style: () => ({
@@ -361,21 +354,20 @@ export class TerritoryMap {
 
   renderLegend() {
     const legend = document.getElementById('map-legend');
-    const agebActive = this.overlayLayers.has('agebs_rezago_social') && this.map.hasLayer(this.overlayLayers.get('agebs_rezago_social'));
+    const thematic = this.getActiveThematic();
+    const colors = this.getScaleColors(thematic);
 
-    if (agebActive) {
-      const items = ['Muy alto', 'Alto', 'Medio', 'Bajo', 'Muy bajo'];
+    if (thematic.type === 'categorical') {
+      const cats = thematic.categories || [];
       legend.innerHTML = `
-        <p class="legend-title">AGEB · Rezago Social (CONEVAL)</p>
+        <p class="legend-title">${thematic.label}</p>
         <div class="legend-scale">
-          ${items.map((k) => `<div class="legend-item"><span class="legend-box" style="background:${REZAGO_COLORS[k]}"></span><span>${k}</span></div>`).join('')}
+          ${cats.map((c, i) => `<div class="legend-item"><span class="legend-box" style="background:${colors[i]}"></span><span>${c}</span></div>`).join('')}
         </div>
       `;
       return;
     }
 
-    const thematic = this.getActiveThematic();
-    const colors = this.getScaleColors(thematic);
     const b = thematic.breaks;
     const fmt = (n) => (Number.isInteger(n) ? n.toLocaleString('es-MX') : n);
     const ranges = [
@@ -399,12 +391,12 @@ export class TerritoryMap {
     document.getElementById('insp-card-heading').textContent = 'Ficha Territorial';
     document.getElementById('insp-name').textContent = 'Estado de Yucatán';
     document.getElementById('insp-badge').textContent = '106 mun.';
-    document.getElementById('insp-region').textContent = '7 regiones · 2,434 localidades · 1,532 AGEB';
+    document.getElementById('insp-region').textContent = '7 regiones · 106 municipios · 2,434 localidades';
     document.getElementById('insp-actions').hidden = true;
 
     const stats = [
       { label: 'Población 2020', val: Number(meta.totalPoblacion || 2320898).toLocaleString('es-MX') },
-      { label: 'Viviendas hab.', val: Number(meta.totalViviendas || 658085).toLocaleString('es-MX') },
+      { label: 'Rezago Alto 2025', val: `${Number(meta.rezagoAltoMun2025 ?? 9)} mun.` },
       { label: 'Incidencia 2025', val: `${Number(meta.incidenciaEstatal2025 || 212.8).toFixed(1)} / 100k` },
       { label: 'Accidentes ATUS 25', val: Number(meta.atusEstatal2025 || 9360).toLocaleString('es-MX') },
     ];
@@ -424,14 +416,14 @@ export class TerritoryMap {
     document.getElementById('insp-card-heading').textContent = 'Ficha Municipal';
     document.getElementById('insp-name').textContent = props.NOMGEO || 'Municipio';
     document.getElementById('insp-badge').textContent = props.EN_ZMM ? `CVE ${props.CVEGEO} · ZMM` : `CVE ${props.CVEGEO}`;
-    document.getElementById('insp-region').textContent = `Región ${props.REGION || 'Yucatán'} · ${props.AREA_KM2 || 0} km² · ${props.AGEBS_TOT || 0} AGEB`;
+    document.getElementById('insp-region').textContent = `Región ${props.REGION || 'Yucatán'} · ${props.AREA_KM2 || 0} km² · ${Number(props.LOCALIDADES || 0).toLocaleString('es-MX')} loc.`;
     document.getElementById('insp-actions').hidden = false;
 
     const stats = [
       { label: 'Población 2020', val: Number(props.POBTOT || 0).toLocaleString('es-MX') },
+      { label: 'Rezago Social 25', val: `${props.GRS_2025 || 'N/D'} (${Number(props.IRS_2025 ?? 0).toFixed(2)})` },
       { label: 'Lengua maya', val: `${Number(props.MAYA_PCT || 0).toFixed(1)}%` },
       { label: 'Escolaridad', val: `${Number(props.GRAPROES || 0).toFixed(1)} años` },
-      { label: 'Internet hogar', val: `${Number(props.INTERNET_PCT || 0).toFixed(1)}%` },
       { label: 'Incidencia 2025', val: `${Number(props.INC_DEL_2025 || 0).toFixed(1)} / 100k` },
       { label: 'Accidentes ATUS 25', val: Number(props.ATUS_2025 || 0).toLocaleString('es-MX') },
     ];
@@ -504,13 +496,15 @@ export class TerritoryMap {
       { label: 'Población total 2020', fn: (m) => Number(m.POBTOT || 0).toLocaleString('es-MX'), num: true },
       { label: 'Densidad (hab/km²)', fn: (m) => Number(m.DENSIDAD || 0).toLocaleString('es-MX'), num: true },
       { label: 'Viviendas habitadas', fn: (m) => Number(m.TVIVPARHAB || 0).toLocaleString('es-MX'), num: true },
+      { label: 'Grado de Rezago Social (2025)', fn: (m) => m.GRS_2025 || 'N/D' },
+      { label: 'Índice de Rezago Social (2025)', fn: (m) => Number(m.IRS_2025 ?? 0).toFixed(3), num: true },
+      { label: 'Tendencia Rezago (2020–2025)', fn: (m) => m.IRS_MOV_2025 || 'N/D' },
       { label: 'Grado de escolaridad', fn: (m) => `${Number(m.GRAPROES || 0).toFixed(1)} años`, num: true },
       { label: 'Hablantes de lengua maya', fn: (m) => `${Number(m.MAYA_PCT || 0).toFixed(1)}%`, num: true },
       { label: 'Viviendas con internet', fn: (m) => `${Number(m.INTERNET_PCT || 0).toFixed(1)}%`, num: true },
       { label: 'Agua entubada', fn: (m) => `${Number(m.AGUA_PCT || 0).toFixed(1)}%`, num: true },
       { label: 'Afiliación a salud', fn: (m) => `${Number(m.SALUD_PCT || 0).toFixed(1)}%`, num: true },
       { label: 'Participación económica (PEA)', fn: (m) => `${Number(m.PEA_PCT || 0).toFixed(1)}%`, num: true },
-      { label: 'AGEB en Rezago Alto/Muy alto', fn: (m) => `${Number(m.REZAGO_ALTO_PCT || 0).toFixed(1)}%`, num: true },
       { label: 'Incidencia delictiva 2025 (SESNSP)', fn: (m) => `${Number(m.INC_DEL_2025 || 0).toFixed(1)} / 100k`, num: true },
       { label: 'Incidencia delictiva 2024 (SESNSP)', fn: (m) => `${Number(m.INC_DEL_2024 || 0).toFixed(1)} / 100k`, num: true },
       { label: 'Accidentes de tránsito 2025 (ATUS)', fn: (m) => Number(m.ATUS_2025 || 0).toLocaleString('es-MX'), num: true },
@@ -552,6 +546,7 @@ export class TerritoryMap {
         (p) =>
           String(p.NOMGEO || '').toLowerCase().includes(q) ||
           String(p.REGION || '').toLowerCase().includes(q) ||
+          String(p.GRS_2025 || '').toLowerCase().includes(q) ||
           String(p.CVEGEO || '').includes(q)
       );
     }
@@ -577,6 +572,7 @@ export class TerritoryMap {
         <td><strong>${p.NOMGEO || ''}</strong></td>
         <td>${p.REGION || 'Yucatán'}</td>
         <td class="num">${Number(p.POBTOT || 0).toLocaleString('es-MX')}</td>
+        <td>${p.GRS_2025 || 'N/D'} <span class="mono-small">(${Number(p.IRS_2025 ?? 0).toFixed(2)})</span></td>
         <td class="num">${Number(p.MAYA_PCT || 0).toFixed(1)}%</td>
         <td class="num">${Number(p.GRAPROES || 0).toFixed(1)}</td>
         <td class="num">${Number(p.INTERNET_PCT || 0).toFixed(1)}%</td>

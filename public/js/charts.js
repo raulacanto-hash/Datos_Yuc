@@ -41,20 +41,32 @@ export function renderCardChart(container, card, axisColor, lang) {
 function renderTrendLineChart(container, card, pal) {
   const data = card.series;
   const vals = data.map((d) => Number(d.value) || 0);
-  const rawMax = Math.max(...vals, 1);
-  const rawMin = Math.min(...vals, 0);
-  // Escala limpia que deja ver la pendiente real sin distorsionar
-  const minAxis = rawMin > 0 && rawMin / rawMax > 0.45 ? Math.floor((rawMin * 0.75) / 10) * 10 : 0;
-  const maxAxis = Math.ceil((rawMax * 1.12) / 10) * 10 || rawMax * 1.15;
-  const span = Math.max(maxAxis - minAxis, 1);
+  const rawMax = Math.max(...vals);
+  const rawMin = Math.min(...vals);
+  const hasNegative = rawMin < 0;
+  const isDecimalScale = Math.max(Math.abs(rawMax), Math.abs(rawMin)) < 5;
+
+  let minAxis;
+  let maxAxis;
+  if (hasNegative || isDecimalScale) {
+    const pad = Math.max((rawMax - rawMin) * 0.35, 0.04);
+    const step = 0.05;
+    minAxis = Math.floor((rawMin - pad) / step) * step;
+    maxAxis = Math.ceil((rawMax + pad) / step) * step;
+    if (maxAxis < 0 && rawMax > -0.12) maxAxis = 0;
+  } else {
+    minAxis = rawMin > 0 && rawMin / Math.max(rawMax, 1) > 0.45 ? Math.floor((rawMin * 0.75) / 10) * 10 : 0;
+    maxAxis = Math.ceil((rawMax * 1.12) / 10) * 10 || rawMax * 1.15;
+  }
+  const span = Math.max(maxAxis - minAxis, 0.01);
 
   let activeIdx = data.length - 1;
 
   const svgNS = 'http://www.w3.org/2000/svg';
   const width = 460;
   const height = 158;
-  const padL = 44;
-  const padR = 30;
+  const padL = isDecimalScale ? 48 : 44;
+  const padR = 32;
   const padT = 26;
   const padB = 28;
   const plotW = width - padL - padR;
@@ -111,14 +123,17 @@ function renderTrendLineChart(container, card, pal) {
     tickLabel.setAttribute('font-family', 'JetBrains Mono, monospace');
     tickLabel.setAttribute('font-size', '9.5');
     tickLabel.setAttribute('fill', '#7B8A85');
-    tickLabel.textContent = Number.isInteger(tv) ? String(tv) : tv.toFixed(0);
+    tickLabel.textContent = isDecimalScale ? tv.toFixed(2) : Number.isInteger(tv) ? String(tv) : tv.toFixed(0);
     svg.appendChild(tickLabel);
   });
 
-  // Coordenadas de los nodos
+  // Coordenadas de los nodos (con margen interno para que las etiquetas no toquen el eje Y)
+  const insetL = 26;
+  const insetR = 16;
+  const innerW = Math.max(plotW - insetL - insetR, 40);
   const points = data.map((d, idx) => {
     const ratioX = data.length === 1 ? 0.5 : idx / (data.length - 1);
-    const x = padL + ratioX * plotW;
+    const x = padL + insetL + ratioX * innerW;
     const y = padT + plotH - (((Number(d.value) || 0) - minAxis) / span) * plotH;
     return { x, y, d };
   });
@@ -273,7 +288,11 @@ function renderTrendLineChart(container, card, pal) {
 
     const cur = data[activeIdx];
     let deltaHtml = '';
-    if (activeIdx > 0) {
+    if (card.deltaMode === 'sub') {
+      if (cur.sub) {
+        deltaHtml = ` <span class="trend-delta-pill">${cur.sub}</span>`;
+      }
+    } else if (activeIdx > 0) {
       const prev = data[activeIdx - 1];
       const prevVal = Number(prev.value);
       const curVal = Number(cur.value);
@@ -281,6 +300,8 @@ function renderTrendLineChart(container, card, pal) {
         const pctDiff = ((curVal - prevVal) / prevVal) * 100;
         const sign = pctDiff > 0 ? '+' : '';
         deltaHtml = ` <span class="trend-delta-pill">${sign}${pctDiff.toFixed(1)}% vs ${prev.label}</span>`;
+      } else if (cur.sub) {
+        deltaHtml = ` <span class="trend-delta-pill">${cur.sub}</span>`;
       }
     }
     readout.innerHTML = `<strong>${cur.label}:</strong> ${cur.display}${deltaHtml}`;

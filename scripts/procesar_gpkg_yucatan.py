@@ -1161,17 +1161,6 @@ def build_catalog(indicators, mun_gj, reg_gj, zmm_gj, ageb_gj):
             "downloadUrl": "/api/download/layer/zmm_2026",
             "file": "layers/zmm_2026.geojson",
         },
-        {
-            "id": "agebs_rezago_social",
-            "name": "AGEB Urbanas — Grado de Rezago Social (CONEVAL)",
-            "category": "Rezago Social Urbano",
-            "geometryType": "Polígonos",
-            "features": len(ageb_gj["features"]),
-            "format": "GeoJSON",
-            "sizeBytes": (LAYERS_DIR / "agebs_rezago_social.geojson").stat().st_size,
-            "downloadUrl": "/api/download/layer/agebs_rezago_social",
-            "file": "layers/agebs_rezago_social.geojson",
-        },
     ]
 
     catalog = {
@@ -1187,8 +1176,8 @@ def build_catalog(indicators, mun_gj, reg_gj, zmm_gj, ageb_gj):
 
 
 def main():
-    # Eliminar cualquier capa electoral antigua
-    for old_name in ["secciones_ine.geojson", "contorno_yucatan.geojson", "localidades_principales.geojson"]:
+    # Eliminar cualquier capa electoral antigua o capa AGEB retirada del visor
+    for old_name in ["secciones_ine.geojson", "contorno_yucatan.geojson", "localidades_principales.geojson", "agebs_rezago_social.geojson"]:
         old = LAYERS_DIR / old_name
         if old.exists():
             old.unlink()
