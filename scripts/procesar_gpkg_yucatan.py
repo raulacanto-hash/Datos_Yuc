@@ -1202,6 +1202,11 @@ def main():
     print(f"  AGEBs Rezago Social:            {len(ageb_gj['features'])}")
     print(f"  Tarjetas:                       {catalog['totalCards']}")
 
+    extra_script = ROOT / "scripts" / "integrar_indicadores_adicionales.py"
+    if extra_script.exists() and (ROOT / "data" / "raw" / "indicadores" / "INC_Delictiva_Mun.xlsx").exists():
+        print("\n→ Ejecutando integración de indicadores adicionales (SESNSP + ATUS)...")
+        subprocess.run(["python3", str(extra_script)], check=True)
+
 
 if __name__ == "__main__":
     main()

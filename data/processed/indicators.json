@@ -14,9 +14,16 @@
       "ITER_31CSV20.csv",
       "Regiones_YUc.gpkg",
       "ZMM26.gpkg",
-      "Censo2020.gpkg"
+      "Censo2020.gpkg",
+      "INC_Delictiva_Mun.xlsx",
+      "ATUS_Mun.xlsx"
     ],
-    "updatedAt": "2026-12-24T16:38:48.740876+00:00"
+    "updatedAt": "2026-12-28T19:23:06.449088+00:00",
+    "incidenciaEstatal2023": 183.5,
+    "incidenciaEstatal2024": 176.0,
+    "incidenciaEstatal2025": 212.8,
+    "atusEstatal2024": 8446,
+    "atusEstatal2025": 9360
   },
   "municipalities": [
     {
@@ -69,7 +76,15 @@
       "BICI_PCT": 47.1,
       "AGEBS_TOT": 10,
       "AGEBS_ALTO_MUYALTO": 8,
-      "REZAGO_ALTO_PCT": 80.0
+      "REZAGO_ALTO_PCT": 80.0,
+      "INC_DEL_2023": 262.8,
+      "INC_DEL_2024": 68.5,
+      "INC_DEL_2025": 91.1,
+      "INC_DEL_VAR_PCT": 33.0,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31002",
@@ -121,7 +136,15 @@
       "BICI_PCT": 57.6,
       "AGEBS_TOT": 4,
       "AGEBS_ALTO_MUYALTO": 2,
-      "REZAGO_ALTO_PCT": 50.0
+      "REZAGO_ALTO_PCT": 50.0,
+      "INC_DEL_2023": 39.1,
+      "INC_DEL_2024": 66.3,
+      "INC_DEL_2025": 132.0,
+      "INC_DEL_VAR_PCT": 99.1,
+      "ATUS_2024": 64,
+      "ATUS_2025": 68,
+      "ATUS_DIF": 4,
+      "ATUS_VAR_PCT": 6.2
     },
     {
       "CVEGEO": "31003",
@@ -173,7 +196,15 @@
       "BICI_PCT": 61.2,
       "AGEBS_TOT": 18,
       "AGEBS_ALTO_MUYALTO": 15,
-      "REZAGO_ALTO_PCT": 83.3
+      "REZAGO_ALTO_PCT": 83.3,
+      "INC_DEL_2023": 106.8,
+      "INC_DEL_2024": 130.4,
+      "INC_DEL_2025": 336.9,
+      "INC_DEL_VAR_PCT": 158.4,
+      "ATUS_2024": 46,
+      "ATUS_2025": 36,
+      "ATUS_DIF": -10,
+      "ATUS_VAR_PCT": -21.7
     },
     {
       "CVEGEO": "31004",
@@ -225,7 +256,15 @@
       "BICI_PCT": 70.8,
       "AGEBS_TOT": 5,
       "AGEBS_ALTO_MUYALTO": 1,
-      "REZAGO_ALTO_PCT": 20.0
+      "REZAGO_ALTO_PCT": 20.0,
+      "INC_DEL_2023": 511.0,
+      "INC_DEL_2024": 668.2,
+      "INC_DEL_2025": 355.2,
+      "INC_DEL_VAR_PCT": -46.8,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31005",
@@ -277,7 +316,15 @@
       "BICI_PCT": 74.3,
       "AGEBS_TOT": 3,
       "AGEBS_ALTO_MUYALTO": 3,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 699.0,
+      "INC_DEL_2024": 406.3,
+      "INC_DEL_2025": 183.1,
+      "INC_DEL_VAR_PCT": -54.9,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31006",
@@ -329,7 +376,15 @@
       "BICI_PCT": 53.8,
       "AGEBS_TOT": 8,
       "AGEBS_ALTO_MUYALTO": 7,
-      "REZAGO_ALTO_PCT": 87.5
+      "REZAGO_ALTO_PCT": 87.5,
+      "INC_DEL_2023": 111.8,
+      "INC_DEL_2024": 70.4,
+      "INC_DEL_2025": 52.8,
+      "INC_DEL_VAR_PCT": -25.0,
+      "ATUS_2024": 53,
+      "ATUS_2025": 61,
+      "ATUS_DIF": 8,
+      "ATUS_VAR_PCT": 15.1
     },
     {
       "CVEGEO": "31007",
@@ -381,7 +436,15 @@
       "BICI_PCT": 63.6,
       "AGEBS_TOT": 5,
       "AGEBS_ALTO_MUYALTO": 4,
-      "REZAGO_ALTO_PCT": 80.0
+      "REZAGO_ALTO_PCT": 80.0,
+      "INC_DEL_2023": 199.3,
+      "INC_DEL_2024": 86.2,
+      "INC_DEL_2025": 128.2,
+      "INC_DEL_VAR_PCT": 48.7,
+      "ATUS_2024": 11,
+      "ATUS_2025": 22,
+      "ATUS_DIF": 11,
+      "ATUS_VAR_PCT": 100.0
     },
     {
       "CVEGEO": "31008",
@@ -433,7 +496,15 @@
       "BICI_PCT": 61.1,
       "AGEBS_TOT": 4,
       "AGEBS_ALTO_MUYALTO": 4,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 44.9,
+      "INC_DEL_2024": 22.2,
+      "INC_DEL_2025": 75.5,
+      "INC_DEL_VAR_PCT": 240.1,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31009",
@@ -485,7 +556,15 @@
       "BICI_PCT": 71.9,
       "AGEBS_TOT": 4,
       "AGEBS_ALTO_MUYALTO": 4,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 136.1,
+      "INC_DEL_2024": 153.5,
+      "INC_DEL_2025": 229.0,
+      "INC_DEL_VAR_PCT": 49.2,
+      "ATUS_2024": 21,
+      "ATUS_2025": 20,
+      "ATUS_DIF": -1,
+      "ATUS_VAR_PCT": -4.8
     },
     {
       "CVEGEO": "31010",
@@ -537,7 +616,15 @@
       "BICI_PCT": 34.9,
       "AGEBS_TOT": 6,
       "AGEBS_ALTO_MUYALTO": 4,
-      "REZAGO_ALTO_PCT": 66.7
+      "REZAGO_ALTO_PCT": 66.7,
+      "INC_DEL_2023": 36.3,
+      "INC_DEL_2024": 35.9,
+      "INC_DEL_2025": 34.5,
+      "INC_DEL_VAR_PCT": -3.9,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31011",
@@ -589,7 +676,15 @@
       "BICI_PCT": 32.2,
       "AGEBS_TOT": 9,
       "AGEBS_ALTO_MUYALTO": 8,
-      "REZAGO_ALTO_PCT": 88.9
+      "REZAGO_ALTO_PCT": 88.9,
+      "INC_DEL_2023": 93.9,
+      "INC_DEL_2024": 69.8,
+      "INC_DEL_2025": 330.3,
+      "INC_DEL_VAR_PCT": 373.2,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31012",
@@ -641,7 +736,15 @@
       "BICI_PCT": 73.5,
       "AGEBS_TOT": 17,
       "AGEBS_ALTO_MUYALTO": 12,
-      "REZAGO_ALTO_PCT": 70.6
+      "REZAGO_ALTO_PCT": 70.6,
+      "INC_DEL_2023": 45.9,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 53.3,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 16,
+      "ATUS_2025": 9,
+      "ATUS_DIF": -7,
+      "ATUS_VAR_PCT": -43.8
     },
     {
       "CVEGEO": "31013",
@@ -693,7 +796,15 @@
       "BICI_PCT": 49.6,
       "AGEBS_TOT": 13,
       "AGEBS_ALTO_MUYALTO": 0,
-      "REZAGO_ALTO_PCT": 0.0
+      "REZAGO_ALTO_PCT": 0.0,
+      "INC_DEL_2023": 56.4,
+      "INC_DEL_2024": 8.0,
+      "INC_DEL_2025": 30.7,
+      "INC_DEL_VAR_PCT": 283.8,
+      "ATUS_2024": 138,
+      "ATUS_2025": 149,
+      "ATUS_DIF": 11,
+      "ATUS_VAR_PCT": 8.0
     },
     {
       "CVEGEO": "31014",
@@ -745,7 +856,15 @@
       "BICI_PCT": 52.4,
       "AGEBS_TOT": 2,
       "AGEBS_ALTO_MUYALTO": 1,
-      "REZAGO_ALTO_PCT": 50.0
+      "REZAGO_ALTO_PCT": 50.0,
+      "INC_DEL_2023": 56.4,
+      "INC_DEL_2024": 111.7,
+      "INC_DEL_2025": 55.6,
+      "INC_DEL_VAR_PCT": -50.2,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31015",
@@ -797,7 +916,15 @@
       "BICI_PCT": 60.5,
       "AGEBS_TOT": 2,
       "AGEBS_ALTO_MUYALTO": 2,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 70.2,
+      "INC_DEL_2024": 156.7,
+      "INC_DEL_2025": 154.7,
+      "INC_DEL_VAR_PCT": -1.3,
+      "ATUS_2024": 13,
+      "ATUS_2025": 31,
+      "ATUS_DIF": 18,
+      "ATUS_VAR_PCT": 138.5
     },
     {
       "CVEGEO": "31016",
@@ -849,7 +976,15 @@
       "BICI_PCT": 57.1,
       "AGEBS_TOT": 5,
       "AGEBS_ALTO_MUYALTO": 5,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 0.0,
+      "INC_DEL_2024": 30.2,
+      "INC_DEL_2025": 61.8,
+      "INC_DEL_VAR_PCT": 104.6,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31017",
@@ -901,7 +1036,15 @@
       "BICI_PCT": 54.4,
       "AGEBS_TOT": 2,
       "AGEBS_ALTO_MUYALTO": 2,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 79.6,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 103.2,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31018",
@@ -953,7 +1096,15 @@
       "BICI_PCT": 52.6,
       "AGEBS_TOT": 2,
       "AGEBS_ALTO_MUYALTO": 2,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 171.7,
+      "INC_DEL_2024": 84.9,
+      "INC_DEL_2025": 226.4,
+      "INC_DEL_VAR_PCT": 166.7,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31019",
@@ -1005,7 +1156,15 @@
       "BICI_PCT": 49.6,
       "AGEBS_TOT": 33,
       "AGEBS_ALTO_MUYALTO": 31,
-      "REZAGO_ALTO_PCT": 93.9
+      "REZAGO_ALTO_PCT": 93.9,
+      "INC_DEL_2023": 40.0,
+      "INC_DEL_2024": 44.7,
+      "INC_DEL_2025": 54.8,
+      "INC_DEL_VAR_PCT": 22.6,
+      "ATUS_2024": 25,
+      "ATUS_2025": 83,
+      "ATUS_DIF": 58,
+      "ATUS_VAR_PCT": 232.0
     },
     {
       "CVEGEO": "31020",
@@ -1057,7 +1216,15 @@
       "BICI_PCT": 67.5,
       "AGEBS_TOT": 5,
       "AGEBS_ALTO_MUYALTO": 1,
-      "REZAGO_ALTO_PCT": 20.0
+      "REZAGO_ALTO_PCT": 20.0,
+      "INC_DEL_2023": 80.4,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 113.4,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 3,
+      "ATUS_2025": 5,
+      "ATUS_DIF": 2,
+      "ATUS_VAR_PCT": 66.7
     },
     {
       "CVEGEO": "31021",
@@ -1109,7 +1276,15 @@
       "BICI_PCT": 63.4,
       "AGEBS_TOT": 2,
       "AGEBS_ALTO_MUYALTO": 2,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 108.6,
+      "INC_DEL_2024": 43.1,
+      "INC_DEL_2025": 96.5,
+      "INC_DEL_VAR_PCT": 123.9,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31022",
@@ -1161,7 +1336,15 @@
       "BICI_PCT": 74.4,
       "AGEBS_TOT": 2,
       "AGEBS_ALTO_MUYALTO": 2,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 0.0,
+      "INC_DEL_2024": 22.0,
+      "INC_DEL_2025": 0.0,
+      "INC_DEL_VAR_PCT": -100.0,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31023",
@@ -1213,7 +1396,15 @@
       "BICI_PCT": 71.8,
       "AGEBS_TOT": 4,
       "AGEBS_ALTO_MUYALTO": 3,
-      "REZAGO_ALTO_PCT": 75.0
+      "REZAGO_ALTO_PCT": 75.0,
+      "INC_DEL_2023": 95.6,
+      "INC_DEL_2024": 37.8,
+      "INC_DEL_2025": 177.4,
+      "INC_DEL_VAR_PCT": 369.3,
+      "ATUS_2024": 4,
+      "ATUS_2025": 11,
+      "ATUS_DIF": 7,
+      "ATUS_VAR_PCT": 175.0
     },
     {
       "CVEGEO": "31024",
@@ -1265,7 +1456,15 @@
       "BICI_PCT": 58.1,
       "AGEBS_TOT": 5,
       "AGEBS_ALTO_MUYALTO": 5,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 27.8,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 92.0,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31025",
@@ -1317,7 +1516,15 @@
       "BICI_PCT": 60.3,
       "AGEBS_TOT": 11,
       "AGEBS_ALTO_MUYALTO": 7,
-      "REZAGO_ALTO_PCT": 63.6
+      "REZAGO_ALTO_PCT": 63.6,
+      "INC_DEL_2023": 85.2,
+      "INC_DEL_2024": 50.7,
+      "INC_DEL_2025": 0.0,
+      "INC_DEL_VAR_PCT": -100.0,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31026",
@@ -1369,7 +1576,15 @@
       "BICI_PCT": 74.6,
       "AGEBS_TOT": 5,
       "AGEBS_ALTO_MUYALTO": 1,
-      "REZAGO_ALTO_PCT": 20.0
+      "REZAGO_ALTO_PCT": 20.0,
+      "INC_DEL_2023": 338.2,
+      "INC_DEL_2024": 214.5,
+      "INC_DEL_2025": 136.5,
+      "INC_DEL_VAR_PCT": -36.4,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31027",
@@ -1421,7 +1636,15 @@
       "BICI_PCT": 60.1,
       "AGEBS_TOT": 6,
       "AGEBS_ALTO_MUYALTO": 1,
-      "REZAGO_ALTO_PCT": 16.7
+      "REZAGO_ALTO_PCT": 16.7,
+      "INC_DEL_2023": 98.6,
+      "INC_DEL_2024": 184.0,
+      "INC_DEL_2025": 132.6,
+      "INC_DEL_VAR_PCT": -27.9,
+      "ATUS_2024": 55,
+      "ATUS_2025": 62,
+      "ATUS_DIF": 7,
+      "ATUS_VAR_PCT": 12.7
     },
     {
       "CVEGEO": "31028",
@@ -1473,7 +1696,15 @@
       "BICI_PCT": 40.0,
       "AGEBS_TOT": 2,
       "AGEBS_ALTO_MUYALTO": 0,
-      "REZAGO_ALTO_PCT": 0.0
+      "REZAGO_ALTO_PCT": 0.0,
+      "INC_DEL_2023": 200.7,
+      "INC_DEL_2024": 66.2,
+      "INC_DEL_2025": 163.5,
+      "INC_DEL_VAR_PCT": 147.0,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31029",
@@ -1525,7 +1756,15 @@
       "BICI_PCT": 53.9,
       "AGEBS_TOT": 13,
       "AGEBS_ALTO_MUYALTO": 11,
-      "REZAGO_ALTO_PCT": 84.6
+      "REZAGO_ALTO_PCT": 84.6,
+      "INC_DEL_2023": 119.0,
+      "INC_DEL_2024": 117.6,
+      "INC_DEL_2025": 62.9,
+      "INC_DEL_VAR_PCT": -46.5,
+      "ATUS_2024": 87,
+      "ATUS_2025": 100,
+      "ATUS_DIF": 13,
+      "ATUS_VAR_PCT": 14.9
     },
     {
       "CVEGEO": "31030",
@@ -1577,7 +1816,15 @@
       "BICI_PCT": 50.4,
       "AGEBS_TOT": 8,
       "AGEBS_ALTO_MUYALTO": 8,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 0.0,
+      "INC_DEL_2024": 94.7,
+      "INC_DEL_2025": 72.0,
+      "INC_DEL_VAR_PCT": -24.0,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31031",
@@ -1629,7 +1876,15 @@
       "BICI_PCT": 73.1,
       "AGEBS_TOT": 2,
       "AGEBS_ALTO_MUYALTO": 2,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 34.4,
+      "INC_DEL_2024": 34.0,
+      "INC_DEL_2025": 33.6,
+      "INC_DEL_VAR_PCT": -1.2,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31032",
@@ -1681,7 +1936,15 @@
       "BICI_PCT": 57.2,
       "AGEBS_TOT": 12,
       "AGEBS_ALTO_MUYALTO": 10,
-      "REZAGO_ALTO_PCT": 83.3
+      "REZAGO_ALTO_PCT": 83.3,
+      "INC_DEL_2023": 16.9,
+      "INC_DEL_2024": 61.3,
+      "INC_DEL_2025": 51.2,
+      "INC_DEL_VAR_PCT": -16.5,
+      "ATUS_2024": 71,
+      "ATUS_2025": 50,
+      "ATUS_DIF": -21,
+      "ATUS_VAR_PCT": -29.6
     },
     {
       "CVEGEO": "31033",
@@ -1733,7 +1996,15 @@
       "BICI_PCT": 54.7,
       "AGEBS_TOT": 10,
       "AGEBS_ALTO_MUYALTO": 9,
-      "REZAGO_ALTO_PCT": 90.0
+      "REZAGO_ALTO_PCT": 90.0,
+      "INC_DEL_2023": 94.2,
+      "INC_DEL_2024": 53.3,
+      "INC_DEL_2025": 125.9,
+      "INC_DEL_VAR_PCT": 136.2,
+      "ATUS_2024": 20,
+      "ATUS_2025": 31,
+      "ATUS_DIF": 11,
+      "ATUS_VAR_PCT": 55.0
     },
     {
       "CVEGEO": "31034",
@@ -1785,7 +2056,15 @@
       "BICI_PCT": 50.2,
       "AGEBS_TOT": 6,
       "AGEBS_ALTO_MUYALTO": 6,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 0.0,
+      "INC_DEL_2024": 14.5,
+      "INC_DEL_2025": 0.0,
+      "INC_DEL_VAR_PCT": -100.0,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31035",
@@ -1837,7 +2116,15 @@
       "BICI_PCT": 60.1,
       "AGEBS_TOT": 7,
       "AGEBS_ALTO_MUYALTO": 7,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 30.6,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 105.2,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31036",
@@ -1889,7 +2176,15 @@
       "BICI_PCT": 57.5,
       "AGEBS_TOT": 8,
       "AGEBS_ALTO_MUYALTO": 7,
-      "REZAGO_ALTO_PCT": 87.5
+      "REZAGO_ALTO_PCT": 87.5,
+      "INC_DEL_2023": 35.4,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 47.1,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 76,
+      "ATUS_2025": 70,
+      "ATUS_DIF": -6,
+      "ATUS_VAR_PCT": -7.9
     },
     {
       "CVEGEO": "31037",
@@ -1941,7 +2236,15 @@
       "BICI_PCT": 53.9,
       "AGEBS_TOT": 14,
       "AGEBS_ALTO_MUYALTO": 13,
-      "REZAGO_ALTO_PCT": 92.9
+      "REZAGO_ALTO_PCT": 92.9,
+      "INC_DEL_2023": 17.3,
+      "INC_DEL_2024": 34.3,
+      "INC_DEL_2025": 136.2,
+      "INC_DEL_VAR_PCT": 297.1,
+      "ATUS_2024": 4,
+      "ATUS_2025": 19,
+      "ATUS_DIF": 15,
+      "ATUS_VAR_PCT": 375.0
     },
     {
       "CVEGEO": "31038",
@@ -1993,7 +2296,15 @@
       "BICI_PCT": 60.1,
       "AGEBS_TOT": 23,
       "AGEBS_ALTO_MUYALTO": 18,
-      "REZAGO_ALTO_PCT": 78.3
+      "REZAGO_ALTO_PCT": 78.3,
+      "INC_DEL_2023": 312.1,
+      "INC_DEL_2024": 104.9,
+      "INC_DEL_2025": 239.2,
+      "INC_DEL_VAR_PCT": 128.0,
+      "ATUS_2024": 91,
+      "ATUS_2025": 123,
+      "ATUS_DIF": 32,
+      "ATUS_VAR_PCT": 35.2
     },
     {
       "CVEGEO": "31039",
@@ -2045,7 +2356,15 @@
       "BICI_PCT": 74.9,
       "AGEBS_TOT": 3,
       "AGEBS_ALTO_MUYALTO": 0,
-      "REZAGO_ALTO_PCT": 0.0
+      "REZAGO_ALTO_PCT": 0.0,
+      "INC_DEL_2023": 353.4,
+      "INC_DEL_2024": 372.0,
+      "INC_DEL_2025": 251.9,
+      "INC_DEL_VAR_PCT": -32.3,
+      "ATUS_2024": 15,
+      "ATUS_2025": 17,
+      "ATUS_DIF": 2,
+      "ATUS_VAR_PCT": 13.3
     },
     {
       "CVEGEO": "31040",
@@ -2097,7 +2416,15 @@
       "BICI_PCT": 67.0,
       "AGEBS_TOT": 18,
       "AGEBS_ALTO_MUYALTO": 13,
-      "REZAGO_ALTO_PCT": 72.2
+      "REZAGO_ALTO_PCT": 72.2,
+      "INC_DEL_2023": 271.8,
+      "INC_DEL_2024": 205.8,
+      "INC_DEL_2025": 232.1,
+      "INC_DEL_VAR_PCT": 12.8,
+      "ATUS_2024": 256,
+      "ATUS_2025": 282,
+      "ATUS_DIF": 26,
+      "ATUS_VAR_PCT": 10.2
     },
     {
       "CVEGEO": "31041",
@@ -2149,7 +2476,15 @@
       "BICI_PCT": 30.3,
       "AGEBS_TOT": 70,
       "AGEBS_ALTO_MUYALTO": 11,
-      "REZAGO_ALTO_PCT": 15.7
+      "REZAGO_ALTO_PCT": 15.7,
+      "INC_DEL_2023": 354.2,
+      "INC_DEL_2024": 388.5,
+      "INC_DEL_2025": 158.7,
+      "INC_DEL_VAR_PCT": -59.2,
+      "ATUS_2024": 1097,
+      "ATUS_2025": 1482,
+      "ATUS_DIF": 385,
+      "ATUS_VAR_PCT": 35.1
     },
     {
       "CVEGEO": "31042",
@@ -2201,7 +2536,15 @@
       "BICI_PCT": 63.7,
       "AGEBS_TOT": 9,
       "AGEBS_ALTO_MUYALTO": 9,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 16.8,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 54.5,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31043",
@@ -2253,7 +2596,15 @@
       "BICI_PCT": 52.5,
       "AGEBS_TOT": 3,
       "AGEBS_ALTO_MUYALTO": 3,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 29.3,
+      "INC_DEL_2024": 29.1,
+      "INC_DEL_2025": 110.1,
+      "INC_DEL_VAR_PCT": 278.4,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31044",
@@ -2305,7 +2656,15 @@
       "BICI_PCT": 65.4,
       "AGEBS_TOT": 3,
       "AGEBS_ALTO_MUYALTO": 3,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 265.4,
+      "INC_DEL_2024": 37.6,
+      "INC_DEL_2025": 99.7,
+      "INC_DEL_VAR_PCT": 165.2,
+      "ATUS_2024": 23,
+      "ATUS_2025": 75,
+      "ATUS_DIF": 52,
+      "ATUS_VAR_PCT": 226.1
     },
     {
       "CVEGEO": "31045",
@@ -2357,7 +2716,15 @@
       "BICI_PCT": 69.4,
       "AGEBS_TOT": 8,
       "AGEBS_ALTO_MUYALTO": 6,
-      "REZAGO_ALTO_PCT": 75.0
+      "REZAGO_ALTO_PCT": 75.0,
+      "INC_DEL_2023": 141.7,
+      "INC_DEL_2024": 35.0,
+      "INC_DEL_2025": 108.1,
+      "INC_DEL_VAR_PCT": 208.9,
+      "ATUS_2024": 10,
+      "ATUS_2025": 29,
+      "ATUS_DIF": 19,
+      "ATUS_VAR_PCT": 190.0
     },
     {
       "CVEGEO": "31046",
@@ -2409,7 +2776,15 @@
       "BICI_PCT": 48.7,
       "AGEBS_TOT": 7,
       "AGEBS_ALTO_MUYALTO": 4,
-      "REZAGO_ALTO_PCT": 57.1
+      "REZAGO_ALTO_PCT": 57.1,
+      "INC_DEL_2023": 0.0,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 29.4,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31047",
@@ -2461,7 +2836,15 @@
       "BICI_PCT": 57.1,
       "AGEBS_TOT": 7,
       "AGEBS_ALTO_MUYALTO": 5,
-      "REZAGO_ALTO_PCT": 71.4
+      "REZAGO_ALTO_PCT": 71.4,
+      "INC_DEL_2023": 48.4,
+      "INC_DEL_2024": 48.0,
+      "INC_DEL_2025": 64.1,
+      "INC_DEL_VAR_PCT": 33.5,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31048",
@@ -2513,7 +2896,15 @@
       "BICI_PCT": 44.7,
       "AGEBS_TOT": 9,
       "AGEBS_ALTO_MUYALTO": 3,
-      "REZAGO_ALTO_PCT": 33.3
+      "REZAGO_ALTO_PCT": 33.3,
+      "INC_DEL_2023": 223.7,
+      "INC_DEL_2024": 205.8,
+      "INC_DEL_2025": 195.5,
+      "INC_DEL_VAR_PCT": -5.0,
+      "ATUS_2024": 39,
+      "ATUS_2025": 51,
+      "ATUS_DIF": 12,
+      "ATUS_VAR_PCT": 30.8
     },
     {
       "CVEGEO": "31049",
@@ -2565,7 +2956,15 @@
       "BICI_PCT": 54.0,
       "AGEBS_TOT": 11,
       "AGEBS_ALTO_MUYALTO": 11,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 49.7,
+      "INC_DEL_2024": 24.7,
+      "INC_DEL_2025": 24.1,
+      "INC_DEL_VAR_PCT": -2.4,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31050",
@@ -2617,7 +3016,15 @@
       "BICI_PCT": 27.4,
       "AGEBS_TOT": 526,
       "AGEBS_ALTO_MUYALTO": 35,
-      "REZAGO_ALTO_PCT": 6.7
+      "REZAGO_ALTO_PCT": 6.7,
+      "INC_DEL_2023": 200.1,
+      "INC_DEL_2024": 198.8,
+      "INC_DEL_2025": 288.1,
+      "INC_DEL_VAR_PCT": 44.9,
+      "ATUS_2024": 2321,
+      "ATUS_2025": 2055,
+      "ATUS_DIF": -266,
+      "ATUS_VAR_PCT": -11.5
     },
     {
       "CVEGEO": "31051",
@@ -2669,7 +3076,15 @@
       "BICI_PCT": 63.5,
       "AGEBS_TOT": 2,
       "AGEBS_ALTO_MUYALTO": 0,
-      "REZAGO_ALTO_PCT": 0.0
+      "REZAGO_ALTO_PCT": 0.0,
+      "INC_DEL_2023": 219.8,
+      "INC_DEL_2024": 244.3,
+      "INC_DEL_2025": 138.8,
+      "INC_DEL_VAR_PCT": -43.2,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31052",
@@ -2721,7 +3136,15 @@
       "BICI_PCT": 55.9,
       "AGEBS_TOT": 19,
       "AGEBS_ALTO_MUYALTO": 7,
-      "REZAGO_ALTO_PCT": 36.8
+      "REZAGO_ALTO_PCT": 36.8,
+      "INC_DEL_2023": 321.7,
+      "INC_DEL_2024": 404.0,
+      "INC_DEL_2025": 307.7,
+      "INC_DEL_VAR_PCT": -23.8,
+      "ATUS_2024": 241,
+      "ATUS_2025": 212,
+      "ATUS_DIF": -29,
+      "ATUS_VAR_PCT": -12.0
     },
     {
       "CVEGEO": "31053",
@@ -2773,7 +3196,15 @@
       "BICI_PCT": 48.3,
       "AGEBS_TOT": 12,
       "AGEBS_ALTO_MUYALTO": 9,
-      "REZAGO_ALTO_PCT": 75.0
+      "REZAGO_ALTO_PCT": 75.0,
+      "INC_DEL_2023": 57.4,
+      "INC_DEL_2024": 21.3,
+      "INC_DEL_2025": 113.9,
+      "INC_DEL_VAR_PCT": 434.7,
+      "ATUS_2024": 86,
+      "ATUS_2025": 111,
+      "ATUS_DIF": 25,
+      "ATUS_VAR_PCT": 29.1
     },
     {
       "CVEGEO": "31054",
@@ -2825,7 +3256,15 @@
       "BICI_PCT": 64.1,
       "AGEBS_TOT": 2,
       "AGEBS_ALTO_MUYALTO": 1,
-      "REZAGO_ALTO_PCT": 50.0
+      "REZAGO_ALTO_PCT": 50.0,
+      "INC_DEL_2023": 31.5,
+      "INC_DEL_2024": 62.3,
+      "INC_DEL_2025": 64.4,
+      "INC_DEL_VAR_PCT": 3.4,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31055",
@@ -2877,7 +3316,15 @@
       "BICI_PCT": 58.8,
       "AGEBS_TOT": 9,
       "AGEBS_ALTO_MUYALTO": 7,
-      "REZAGO_ALTO_PCT": 77.8
+      "REZAGO_ALTO_PCT": 77.8,
+      "INC_DEL_2023": 80.2,
+      "INC_DEL_2024": 26.5,
+      "INC_DEL_2025": 66.9,
+      "INC_DEL_VAR_PCT": 152.5,
+      "ATUS_2024": 1,
+      "ATUS_2025": 2,
+      "ATUS_DIF": 1,
+      "ATUS_VAR_PCT": 100.0
     },
     {
       "CVEGEO": "31056",
@@ -2929,7 +3376,15 @@
       "BICI_PCT": 45.9,
       "AGEBS_TOT": 29,
       "AGEBS_ALTO_MUYALTO": 23,
-      "REZAGO_ALTO_PCT": 79.3
+      "REZAGO_ALTO_PCT": 79.3,
+      "INC_DEL_2023": 46.9,
+      "INC_DEL_2024": 61.0,
+      "INC_DEL_2025": 153.0,
+      "INC_DEL_VAR_PCT": 150.8,
+      "ATUS_2024": 86,
+      "ATUS_2025": 145,
+      "ATUS_DIF": 59,
+      "ATUS_VAR_PCT": 68.6
     },
     {
       "CVEGEO": "31057",
@@ -2981,7 +3436,15 @@
       "BICI_PCT": 45.6,
       "AGEBS_TOT": 7,
       "AGEBS_ALTO_MUYALTO": 1,
-      "REZAGO_ALTO_PCT": 14.3
+      "REZAGO_ALTO_PCT": 14.3,
+      "INC_DEL_2023": 82.7,
+      "INC_DEL_2024": 35.1,
+      "INC_DEL_2025": 38.2,
+      "INC_DEL_VAR_PCT": 8.8,
+      "ATUS_2024": 36,
+      "ATUS_2025": 18,
+      "ATUS_DIF": -18,
+      "ATUS_VAR_PCT": -50.0
     },
     {
       "CVEGEO": "31058",
@@ -3033,7 +3496,15 @@
       "BICI_PCT": 40.6,
       "AGEBS_TOT": 25,
       "AGEBS_ALTO_MUYALTO": 19,
-      "REZAGO_ALTO_PCT": 76.0
+      "REZAGO_ALTO_PCT": 76.0,
+      "INC_DEL_2023": 39.8,
+      "INC_DEL_2024": 28.6,
+      "INC_DEL_2025": 92.1,
+      "INC_DEL_VAR_PCT": 222.0,
+      "ATUS_2024": 105,
+      "ATUS_2025": 186,
+      "ATUS_DIF": 81,
+      "ATUS_VAR_PCT": 77.1
     },
     {
       "CVEGEO": "31059",
@@ -3085,7 +3556,15 @@
       "BICI_PCT": 35.0,
       "AGEBS_TOT": 60,
       "AGEBS_ALTO_MUYALTO": 5,
-      "REZAGO_ALTO_PCT": 8.3
+      "REZAGO_ALTO_PCT": 8.3,
+      "INC_DEL_2023": 436.6,
+      "INC_DEL_2024": 462.6,
+      "INC_DEL_2025": 297.5,
+      "INC_DEL_VAR_PCT": -35.7,
+      "ATUS_2024": 610,
+      "ATUS_2025": 672,
+      "ATUS_DIF": 62,
+      "ATUS_VAR_PCT": 10.2
     },
     {
       "CVEGEO": "31060",
@@ -3137,7 +3616,15 @@
       "BICI_PCT": 71.5,
       "AGEBS_TOT": 4,
       "AGEBS_ALTO_MUYALTO": 4,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 0.0,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 0.0,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31061",
@@ -3189,7 +3676,15 @@
       "BICI_PCT": 52.1,
       "AGEBS_TOT": 1,
       "AGEBS_ALTO_MUYALTO": 0,
-      "REZAGO_ALTO_PCT": 0.0
+      "REZAGO_ALTO_PCT": 0.0,
+      "INC_DEL_2023": 76.5,
+      "INC_DEL_2024": 25.2,
+      "INC_DEL_2025": 135.6,
+      "INC_DEL_VAR_PCT": 438.1,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31062",
@@ -3241,7 +3736,15 @@
       "BICI_PCT": 39.4,
       "AGEBS_TOT": 8,
       "AGEBS_ALTO_MUYALTO": 5,
-      "REZAGO_ALTO_PCT": 62.5
+      "REZAGO_ALTO_PCT": 62.5,
+      "INC_DEL_2023": 75.4,
+      "INC_DEL_2024": 56.0,
+      "INC_DEL_2025": 58.6,
+      "INC_DEL_VAR_PCT": 4.6,
+      "ATUS_2024": 6,
+      "ATUS_2025": 3,
+      "ATUS_DIF": -3,
+      "ATUS_VAR_PCT": -50.0
     },
     {
       "CVEGEO": "31063",
@@ -3293,7 +3796,15 @@
       "BICI_PCT": 68.4,
       "AGEBS_TOT": 3,
       "AGEBS_ALTO_MUYALTO": 3,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 0.0,
+      "INC_DEL_2024": 34.8,
+      "INC_DEL_2025": 16.9,
+      "INC_DEL_VAR_PCT": -51.4,
+      "ATUS_2024": 23,
+      "ATUS_2025": 44,
+      "ATUS_DIF": 21,
+      "ATUS_VAR_PCT": 91.3
     },
     {
       "CVEGEO": "31064",
@@ -3345,7 +3856,15 @@
       "BICI_PCT": 44.0,
       "AGEBS_TOT": 6,
       "AGEBS_ALTO_MUYALTO": 5,
-      "REZAGO_ALTO_PCT": 83.3
+      "REZAGO_ALTO_PCT": 83.3,
+      "INC_DEL_2023": 0.0,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 0.0,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31065",
@@ -3397,7 +3916,15 @@
       "BICI_PCT": 48.1,
       "AGEBS_TOT": 1,
       "AGEBS_ALTO_MUYALTO": 0,
-      "REZAGO_ALTO_PCT": 0.0
+      "REZAGO_ALTO_PCT": 0.0,
+      "INC_DEL_2023": 141.2,
+      "INC_DEL_2024": 46.6,
+      "INC_DEL_2025": 136.2,
+      "INC_DEL_VAR_PCT": 192.3,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31066",
@@ -3449,7 +3976,15 @@
       "BICI_PCT": 39.3,
       "AGEBS_TOT": 5,
       "AGEBS_ALTO_MUYALTO": 4,
-      "REZAGO_ALTO_PCT": 80.0
+      "REZAGO_ALTO_PCT": 80.0,
+      "INC_DEL_2023": 22.8,
+      "INC_DEL_2024": 67.9,
+      "INC_DEL_2025": 113.6,
+      "INC_DEL_VAR_PCT": 67.3,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31067",
@@ -3501,7 +4036,15 @@
       "BICI_PCT": 56.7,
       "AGEBS_TOT": 7,
       "AGEBS_ALTO_MUYALTO": 7,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 28.3,
+      "INC_DEL_2024": 74.7,
+      "INC_DEL_2025": 76.2,
+      "INC_DEL_VAR_PCT": 2.0,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31068",
@@ -3553,7 +4096,15 @@
       "BICI_PCT": 69.0,
       "AGEBS_TOT": 3,
       "AGEBS_ALTO_MUYALTO": 3,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 57.3,
+      "INC_DEL_2024": 84.7,
+      "INC_DEL_2025": 31.4,
+      "INC_DEL_VAR_PCT": -62.9,
+      "ATUS_2024": 33,
+      "ATUS_2025": 31,
+      "ATUS_DIF": -2,
+      "ATUS_VAR_PCT": -6.1
     },
     {
       "CVEGEO": "31069",
@@ -3605,7 +4156,15 @@
       "BICI_PCT": 53.0,
       "AGEBS_TOT": 9,
       "AGEBS_ALTO_MUYALTO": 8,
-      "REZAGO_ALTO_PCT": 88.9
+      "REZAGO_ALTO_PCT": 88.9,
+      "INC_DEL_2023": 51.1,
+      "INC_DEL_2024": 40.5,
+      "INC_DEL_2025": 11.4,
+      "INC_DEL_VAR_PCT": -71.9,
+      "ATUS_2024": 26,
+      "ATUS_2025": 39,
+      "ATUS_DIF": 13,
+      "ATUS_VAR_PCT": 50.0
     },
     {
       "CVEGEO": "31070",
@@ -3657,7 +4216,15 @@
       "BICI_PCT": 50.7,
       "AGEBS_TOT": 8,
       "AGEBS_ALTO_MUYALTO": 7,
-      "REZAGO_ALTO_PCT": 87.5
+      "REZAGO_ALTO_PCT": 87.5,
+      "INC_DEL_2023": 92.7,
+      "INC_DEL_2024": 23.0,
+      "INC_DEL_2025": 178.5,
+      "INC_DEL_VAR_PCT": 676.1,
+      "ATUS_2024": 25,
+      "ATUS_2025": 6,
+      "ATUS_DIF": -19,
+      "ATUS_VAR_PCT": -76.0
     },
     {
       "CVEGEO": "31071",
@@ -3709,7 +4276,15 @@
       "BICI_PCT": 50.3,
       "AGEBS_TOT": 2,
       "AGEBS_ALTO_MUYALTO": 2,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 266.8,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 91.6,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31072",
@@ -3761,7 +4336,15 @@
       "BICI_PCT": 75.2,
       "AGEBS_TOT": 3,
       "AGEBS_ALTO_MUYALTO": 3,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 49.1,
+      "INC_DEL_2024": 338.8,
+      "INC_DEL_2025": 0.0,
+      "INC_DEL_VAR_PCT": -100.0,
+      "ATUS_2024": 5,
+      "ATUS_2025": 12,
+      "ATUS_DIF": 7,
+      "ATUS_VAR_PCT": 140.0
     },
     {
       "CVEGEO": "31073",
@@ -3813,7 +4396,15 @@
       "BICI_PCT": 49.6,
       "AGEBS_TOT": 7,
       "AGEBS_ALTO_MUYALTO": 7,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 18.0,
+      "INC_DEL_2024": 35.8,
+      "INC_DEL_2025": 30.4,
+      "INC_DEL_VAR_PCT": -15.1,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31074",
@@ -3865,7 +4456,15 @@
       "BICI_PCT": 61.5,
       "AGEBS_TOT": 3,
       "AGEBS_ALTO_MUYALTO": 2,
-      "REZAGO_ALTO_PCT": 66.7
+      "REZAGO_ALTO_PCT": 66.7,
+      "INC_DEL_2023": 48.4,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 107.9,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31075",
@@ -3917,7 +4516,15 @@
       "BICI_PCT": 43.6,
       "AGEBS_TOT": 4,
       "AGEBS_ALTO_MUYALTO": 4,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 27.6,
+      "INC_DEL_2024": 27.3,
+      "INC_DEL_2025": 68.8,
+      "INC_DEL_VAR_PCT": 152.0,
+      "ATUS_2024": 13,
+      "ATUS_2025": 10,
+      "ATUS_DIF": -3,
+      "ATUS_VAR_PCT": -23.1
     },
     {
       "CVEGEO": "31076",
@@ -3969,7 +4576,15 @@
       "BICI_PCT": 55.8,
       "AGEBS_TOT": 6,
       "AGEBS_ALTO_MUYALTO": 6,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 41.3,
+      "INC_DEL_2024": 20.4,
+      "INC_DEL_2025": 16.0,
+      "INC_DEL_VAR_PCT": -21.6,
+      "ATUS_2024": 78,
+      "ATUS_2025": 122,
+      "ATUS_DIF": 44,
+      "ATUS_VAR_PCT": 56.4
     },
     {
       "CVEGEO": "31077",
@@ -4021,7 +4636,15 @@
       "BICI_PCT": 59.6,
       "AGEBS_TOT": 4,
       "AGEBS_ALTO_MUYALTO": 3,
-      "REZAGO_ALTO_PCT": 75.0
+      "REZAGO_ALTO_PCT": 75.0,
+      "INC_DEL_2023": 34.1,
+      "INC_DEL_2024": 33.7,
+      "INC_DEL_2025": 71.9,
+      "INC_DEL_VAR_PCT": 113.4,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31078",
@@ -4073,7 +4696,15 @@
       "BICI_PCT": 66.5,
       "AGEBS_TOT": 6,
       "AGEBS_ALTO_MUYALTO": 6,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 119.9,
+      "INC_DEL_2024": 47.4,
+      "INC_DEL_2025": 80.1,
+      "INC_DEL_VAR_PCT": 69.0,
+      "ATUS_2024": 5,
+      "ATUS_2025": 0,
+      "ATUS_DIF": -5,
+      "ATUS_VAR_PCT": -100.0
     },
     {
       "CVEGEO": "31079",
@@ -4125,7 +4756,15 @@
       "BICI_PCT": 44.0,
       "AGEBS_TOT": 26,
       "AGEBS_ALTO_MUYALTO": 15,
-      "REZAGO_ALTO_PCT": 57.7
+      "REZAGO_ALTO_PCT": 57.7,
+      "INC_DEL_2023": 269.8,
+      "INC_DEL_2024": 214.4,
+      "INC_DEL_2025": 245.7,
+      "INC_DEL_VAR_PCT": 14.6,
+      "ATUS_2024": 120,
+      "ATUS_2025": 146,
+      "ATUS_DIF": 26,
+      "ATUS_VAR_PCT": 21.7
     },
     {
       "CVEGEO": "31080",
@@ -4177,7 +4816,15 @@
       "BICI_PCT": 55.1,
       "AGEBS_TOT": 10,
       "AGEBS_ALTO_MUYALTO": 9,
-      "REZAGO_ALTO_PCT": 90.0
+      "REZAGO_ALTO_PCT": 90.0,
+      "INC_DEL_2023": 17.8,
+      "INC_DEL_2024": 8.8,
+      "INC_DEL_2025": 68.9,
+      "INC_DEL_VAR_PCT": 683.0,
+      "ATUS_2024": 20,
+      "ATUS_2025": 26,
+      "ATUS_DIF": 6,
+      "ATUS_VAR_PCT": 30.0
     },
     {
       "CVEGEO": "31081",
@@ -4229,7 +4876,15 @@
       "BICI_PCT": 59.7,
       "AGEBS_TOT": 3,
       "AGEBS_ALTO_MUYALTO": 3,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 28.3,
+      "INC_DEL_2024": 28.0,
+      "INC_DEL_2025": 85.7,
+      "INC_DEL_VAR_PCT": 206.1,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31082",
@@ -4281,7 +4936,15 @@
       "BICI_PCT": 67.5,
       "AGEBS_TOT": 4,
       "AGEBS_ALTO_MUYALTO": 2,
-      "REZAGO_ALTO_PCT": 50.0
+      "REZAGO_ALTO_PCT": 50.0,
+      "INC_DEL_2023": 47.4,
+      "INC_DEL_2024": 163.5,
+      "INC_DEL_2025": 112.5,
+      "INC_DEL_VAR_PCT": -31.2,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31083",
@@ -4333,7 +4996,15 @@
       "BICI_PCT": 49.5,
       "AGEBS_TOT": 13,
       "AGEBS_ALTO_MUYALTO": 5,
-      "REZAGO_ALTO_PCT": 38.5
+      "REZAGO_ALTO_PCT": 38.5,
+      "INC_DEL_2023": 305.8,
+      "INC_DEL_2024": 202.0,
+      "INC_DEL_2025": 347.1,
+      "INC_DEL_VAR_PCT": 71.8,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31084",
@@ -4385,7 +5056,15 @@
       "BICI_PCT": 65.5,
       "AGEBS_TOT": 5,
       "AGEBS_ALTO_MUYALTO": 4,
-      "REZAGO_ALTO_PCT": 80.0
+      "REZAGO_ALTO_PCT": 80.0,
+      "INC_DEL_2023": 112.2,
+      "INC_DEL_2024": 12.3,
+      "INC_DEL_2025": 141.2,
+      "INC_DEL_VAR_PCT": 1048.0,
+      "ATUS_2024": 48,
+      "ATUS_2025": 33,
+      "ATUS_DIF": -15,
+      "ATUS_VAR_PCT": -31.2
     },
     {
       "CVEGEO": "31085",
@@ -4437,7 +5116,15 @@
       "BICI_PCT": 64.5,
       "AGEBS_TOT": 8,
       "AGEBS_ALTO_MUYALTO": 7,
-      "REZAGO_ALTO_PCT": 87.5
+      "REZAGO_ALTO_PCT": 87.5,
+      "INC_DEL_2023": 29.4,
+      "INC_DEL_2024": 40.8,
+      "INC_DEL_2025": 96.8,
+      "INC_DEL_VAR_PCT": 137.3,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31086",
@@ -4489,7 +5176,15 @@
       "BICI_PCT": 68.0,
       "AGEBS_TOT": 7,
       "AGEBS_ALTO_MUYALTO": 6,
-      "REZAGO_ALTO_PCT": 85.7
+      "REZAGO_ALTO_PCT": 85.7,
+      "INC_DEL_2023": 81.1,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 46.8,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 1,
+      "ATUS_2025": 8,
+      "ATUS_DIF": 7,
+      "ATUS_VAR_PCT": 700.0
     },
     {
       "CVEGEO": "31087",
@@ -4541,7 +5236,15 @@
       "BICI_PCT": 68.1,
       "AGEBS_TOT": 8,
       "AGEBS_ALTO_MUYALTO": 8,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 107.8,
+      "INC_DEL_2024": 17.8,
+      "INC_DEL_2025": 122.9,
+      "INC_DEL_VAR_PCT": 590.4,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31088",
@@ -4593,7 +5296,15 @@
       "BICI_PCT": 71.1,
       "AGEBS_TOT": 2,
       "AGEBS_ALTO_MUYALTO": 2,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 0.0,
+      "INC_DEL_2024": 91.6,
+      "INC_DEL_2025": 52.7,
+      "INC_DEL_VAR_PCT": -42.5,
+      "ATUS_2024": 5,
+      "ATUS_2025": 1,
+      "ATUS_DIF": -4,
+      "ATUS_VAR_PCT": -80.0
     },
     {
       "CVEGEO": "31089",
@@ -4645,7 +5356,15 @@
       "BICI_PCT": 51.1,
       "AGEBS_TOT": 23,
       "AGEBS_ALTO_MUYALTO": 13,
-      "REZAGO_ALTO_PCT": 56.5
+      "REZAGO_ALTO_PCT": 56.5,
+      "INC_DEL_2023": 149.4,
+      "INC_DEL_2024": 134.6,
+      "INC_DEL_2025": 200.2,
+      "INC_DEL_VAR_PCT": 48.7,
+      "ATUS_2024": 444,
+      "ATUS_2025": 511,
+      "ATUS_DIF": 67,
+      "ATUS_VAR_PCT": 15.1
     },
     {
       "CVEGEO": "31090",
@@ -4697,7 +5416,15 @@
       "BICI_PCT": 64.3,
       "AGEBS_TOT": 3,
       "AGEBS_ALTO_MUYALTO": 2,
-      "REZAGO_ALTO_PCT": 66.7
+      "REZAGO_ALTO_PCT": 66.7,
+      "INC_DEL_2023": 12.3,
+      "INC_DEL_2024": 24.4,
+      "INC_DEL_2025": 51.2,
+      "INC_DEL_VAR_PCT": 109.8,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31091",
@@ -4749,7 +5476,15 @@
       "BICI_PCT": 43.0,
       "AGEBS_TOT": 18,
       "AGEBS_ALTO_MUYALTO": 15,
-      "REZAGO_ALTO_PCT": 83.3
+      "REZAGO_ALTO_PCT": 83.3,
+      "INC_DEL_2023": 15.2,
+      "INC_DEL_2024": 30.2,
+      "INC_DEL_2025": 60.1,
+      "INC_DEL_VAR_PCT": 99.0,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31092",
@@ -4801,7 +5536,15 @@
       "BICI_PCT": 63.3,
       "AGEBS_TOT": 4,
       "AGEBS_ALTO_MUYALTO": 3,
-      "REZAGO_ALTO_PCT": 75.0
+      "REZAGO_ALTO_PCT": 75.0,
+      "INC_DEL_2023": 76.7,
+      "INC_DEL_2024": 25.4,
+      "INC_DEL_2025": 35.2,
+      "INC_DEL_VAR_PCT": 38.6,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31093",
@@ -4853,7 +5596,15 @@
       "BICI_PCT": 51.4,
       "AGEBS_TOT": 8,
       "AGEBS_ALTO_MUYALTO": 1,
-      "REZAGO_ALTO_PCT": 12.5
+      "REZAGO_ALTO_PCT": 12.5,
+      "INC_DEL_2023": 60.1,
+      "INC_DEL_2024": 24.8,
+      "INC_DEL_2025": 46.9,
+      "INC_DEL_VAR_PCT": 89.1,
+      "ATUS_2024": 85,
+      "ATUS_2025": 136,
+      "ATUS_DIF": 51,
+      "ATUS_VAR_PCT": 60.0
     },
     {
       "CVEGEO": "31094",
@@ -4905,7 +5656,15 @@
       "BICI_PCT": 48.5,
       "AGEBS_TOT": 5,
       "AGEBS_ALTO_MUYALTO": 5,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 37.4,
+      "INC_DEL_2024": 55.6,
+      "INC_DEL_2025": 0.0,
+      "INC_DEL_VAR_PCT": -100.0,
+      "ATUS_2024": 14,
+      "ATUS_2025": 1,
+      "ATUS_DIF": -13,
+      "ATUS_VAR_PCT": -92.9
     },
     {
       "CVEGEO": "31095",
@@ -4957,7 +5716,15 @@
       "BICI_PCT": 61.1,
       "AGEBS_TOT": 4,
       "AGEBS_ALTO_MUYALTO": 0,
-      "REZAGO_ALTO_PCT": 0.0
+      "REZAGO_ALTO_PCT": 0.0,
+      "INC_DEL_2023": 49.1,
+      "INC_DEL_2024": 16.2,
+      "INC_DEL_2025": 0.0,
+      "INC_DEL_VAR_PCT": -100.0,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31096",
@@ -5009,7 +5776,15 @@
       "BICI_PCT": 43.8,
       "AGEBS_TOT": 37,
       "AGEBS_ALTO_MUYALTO": 22,
-      "REZAGO_ALTO_PCT": 59.5
+      "REZAGO_ALTO_PCT": 59.5,
+      "INC_DEL_2023": 162.2,
+      "INC_DEL_2024": 94.3,
+      "INC_DEL_2025": 98.6,
+      "INC_DEL_VAR_PCT": 4.6,
+      "ATUS_2024": 386,
+      "ATUS_2025": 509,
+      "ATUS_DIF": 123,
+      "ATUS_VAR_PCT": 31.9
     },
     {
       "CVEGEO": "31097",
@@ -5061,7 +5836,15 @@
       "BICI_PCT": 66.2,
       "AGEBS_TOT": 5,
       "AGEBS_ALTO_MUYALTO": 5,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 51.7,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 79.6,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31098",
@@ -5113,7 +5896,15 @@
       "BICI_PCT": 55.3,
       "AGEBS_TOT": 9,
       "AGEBS_ALTO_MUYALTO": 9,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 31.1,
+      "INC_DEL_2024": 43.1,
+      "INC_DEL_2025": 187.6,
+      "INC_DEL_VAR_PCT": 335.3,
+      "ATUS_2024": 16,
+      "ATUS_2025": 7,
+      "ATUS_DIF": -9,
+      "ATUS_VAR_PCT": -56.2
     },
     {
       "CVEGEO": "31099",
@@ -5165,7 +5956,15 @@
       "BICI_PCT": 63.8,
       "AGEBS_TOT": 3,
       "AGEBS_ALTO_MUYALTO": 3,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 110.3,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 68.4,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31100",
@@ -5217,7 +6016,15 @@
       "BICI_PCT": 63.8,
       "AGEBS_TOT": 6,
       "AGEBS_ALTO_MUYALTO": 2,
-      "REZAGO_ALTO_PCT": 33.3
+      "REZAGO_ALTO_PCT": 33.3,
+      "INC_DEL_2023": 24.4,
+      "INC_DEL_2024": 0.0,
+      "INC_DEL_2025": 22.9,
+      "INC_DEL_VAR_PCT": null,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31101",
@@ -5269,7 +6076,15 @@
       "BICI_PCT": 42.6,
       "AGEBS_TOT": 32,
       "AGEBS_ALTO_MUYALTO": 1,
-      "REZAGO_ALTO_PCT": 3.1
+      "REZAGO_ALTO_PCT": 3.1,
+      "INC_DEL_2023": 175.5,
+      "INC_DEL_2024": 194.3,
+      "INC_DEL_2025": 207.5,
+      "INC_DEL_VAR_PCT": 6.8,
+      "ATUS_2024": 315,
+      "ATUS_2025": 311,
+      "ATUS_DIF": -4,
+      "ATUS_VAR_PCT": -1.3
     },
     {
       "CVEGEO": "31102",
@@ -5321,7 +6136,15 @@
       "BICI_PCT": 51.2,
       "AGEBS_TOT": 45,
       "AGEBS_ALTO_MUYALTO": 11,
-      "REZAGO_ALTO_PCT": 24.4
+      "REZAGO_ALTO_PCT": 24.4,
+      "INC_DEL_2023": 306.6,
+      "INC_DEL_2024": 343.3,
+      "INC_DEL_2025": 308.2,
+      "INC_DEL_VAR_PCT": -10.2,
+      "ATUS_2024": 1036,
+      "ATUS_2025": 1099,
+      "ATUS_DIF": 63,
+      "ATUS_VAR_PCT": 6.1
     },
     {
       "CVEGEO": "31103",
@@ -5373,7 +6196,15 @@
       "BICI_PCT": 50.9,
       "AGEBS_TOT": 5,
       "AGEBS_ALTO_MUYALTO": 5,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 25.9,
+      "INC_DEL_2024": 51.3,
+      "INC_DEL_2025": 150.5,
+      "INC_DEL_VAR_PCT": 193.4,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31104",
@@ -5425,7 +6256,15 @@
       "BICI_PCT": 48.5,
       "AGEBS_TOT": 6,
       "AGEBS_ALTO_MUYALTO": 6,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 59.7,
+      "INC_DEL_2024": 23.7,
+      "INC_DEL_2025": 11.6,
+      "INC_DEL_VAR_PCT": -51.1,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31105",
@@ -5477,7 +6316,15 @@
       "BICI_PCT": 62.9,
       "AGEBS_TOT": 4,
       "AGEBS_ALTO_MUYALTO": 1,
-      "REZAGO_ALTO_PCT": 25.0
+      "REZAGO_ALTO_PCT": 25.0,
+      "INC_DEL_2023": 114.2,
+      "INC_DEL_2024": 112.9,
+      "INC_DEL_2025": 175.7,
+      "INC_DEL_VAR_PCT": 55.6,
+      "ATUS_2024": 0,
+      "ATUS_2025": 0,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": null
     },
     {
       "CVEGEO": "31106",
@@ -5529,7 +6376,15 @@
       "BICI_PCT": 60.0,
       "AGEBS_TOT": 3,
       "AGEBS_ALTO_MUYALTO": 3,
-      "REZAGO_ALTO_PCT": 100.0
+      "REZAGO_ALTO_PCT": 100.0,
+      "INC_DEL_2023": 39.7,
+      "INC_DEL_2024": 117.5,
+      "INC_DEL_2025": 268.2,
+      "INC_DEL_VAR_PCT": 128.3,
+      "ATUS_2024": 18,
+      "ATUS_2025": 18,
+      "ATUS_DIF": 0,
+      "ATUS_VAR_PCT": 0.0
     }
   ],
   "glossary": {
@@ -5537,7 +6392,10 @@
     "AGEB": "Área Geoestadística Básica: unidad territorial del Marco Geoestadístico del INEGI que agrupa manzanas urbanas para el análisis censal y de rezago social.",
     "CONEVAL": "Consejo Nacional de Evaluación de la Política de Desarrollo Social, responsable del Índice de Rezago Social urbano por AGEB.",
     "Grado de escolaridad": "Número promedio de años aprobados en el Sistema Educativo Nacional por la población de 15 años y más (6 = primaria, 9 = secundaria, 12 = preparatoria).",
-    "PEA": "Población Económicamente Activa: personas de 12 años y más que durante la semana de referencia trabajaron o buscaron empleo."
+    "PEA": "Población Económicamente Activa: personas de 12 años y más que durante la semana de referencia trabajaron o buscaron empleo.",
+    "SESNSP": "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública: instancia federal que recopila y publica las carpetas de investigación iniciadas del fuero común reportadas por las fiscalías estatales.",
+    "Tasa de incidencia delictiva": "Número de presuntos delitos registrados en carpetas de investigación por cada 100,000 habitantes, lo que permite comparar la seguridad entre municipios de distinto tamaño poblacional.",
+    "ATUS": "Estadística de Accidentes de Tránsito Terrestre en Zonas Urbanas y Suburbanas (INEGI): registro anual de siniestros viales levantado a partir de reportes de tránsito municipales y estatales."
   },
   "axes": [
     {
@@ -6294,6 +7152,131 @@
           "note": "Municipios con más de 5,000 habitantes ordenados por porcentaje de población con discapacidad.",
           "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
           "mapLayerId": "discapacidad"
+        },
+        {
+          "id": "T23",
+          "axisId": "movilidad",
+          "badge": "+10.8% vs 2024 · 53 mun. con registro",
+          "title": "Accidentes de tránsito terrestre en Yucatán (ATUS)",
+          "narrative": "Durante 2025, la estadística {{ATUS*}} del INEGI registró 9,360 accidentes de tránsito terrestre en zonas urbanas y suburbanas de Yucatán, un incremento de 914 siniestros (+10.8%) frente a 2024 (8,446). Seis municipios concentran el 67.6% de todos los hechos viales del estado.",
+          "kpiValue": "9,360",
+          "kpiUnit": "accidentes de tránsito registrados en 2025 (+10.8% vs 2024)",
+          "municipalField": "ATUS_2025",
+          "municipalUnit": "accidentes de tránsito terrestre (ATUS 2025)",
+          "chartType": "bar-horizontal",
+          "series": [
+            {
+              "label": "Mérida",
+              "value": 2055,
+              "display": "2,055",
+              "sub": "2024: 2,321 (-11.5%) · Noroeste",
+              "highlight": true
+            },
+            {
+              "label": "Kanasín",
+              "value": 1482,
+              "display": "1,482",
+              "sub": "2024: 1,097 (+35.1%) · Noroeste",
+              "highlight": true
+            },
+            {
+              "label": "Valladolid",
+              "value": 1099,
+              "display": "1,099",
+              "sub": "2024: 1,036 (+6.1%) · Oriente",
+              "highlight": false
+            },
+            {
+              "label": "Progreso",
+              "value": 672,
+              "display": "672",
+              "sub": "2024: 610 (+10.2%) · Noroeste",
+              "highlight": false
+            },
+            {
+              "label": "Ticul",
+              "value": 511,
+              "display": "511",
+              "sub": "2024: 444 (+15.1%) · Sur",
+              "highlight": false
+            },
+            {
+              "label": "Tizimín",
+              "value": 509,
+              "display": "509",
+              "sub": "2024: 386 (+31.9%) · Noreste",
+              "highlight": false
+            }
+          ],
+          "note": "Se registraron siniestros en 53 municipios en 2025 (los 53 restantes reportaron 0 en zonas urbanas y suburbanas). Destaca el descenso en Mérida (-11.5%) y el repunte en Kanasín (+35.1%).",
+          "source": "INEGI, Accidentes de Tránsito Terrestre en Zonas Urbanas y Suburbanas (ATUS 2024–2025)",
+          "mapLayerId": "atus_2025"
+        },
+        {
+          "id": "T24",
+          "axisId": "movilidad",
+          "badge": "2024: 8,446 → 2025: 9,360",
+          "title": "Distribución regional de accidentes viales (ATUS 2024–2025)",
+          "narrative": "La región Noroeste concentra 5,118 siniestros (54.7% del total estatal), impulsada por la dinámica metropolitana de Mérida, Kanasín, Progreso y Umán. En 2025 crecieron los registros en 6 de las 7 regiones, con mayor alza porcentual en Poniente (+73.5%) y Sur (+23.6%).",
+          "kpiValue": "+914",
+          "kpiUnit": "variación estatal 2024–2025 (de 8,446 a 9,360 accidentes)",
+          "municipalField": "ATUS_2024",
+          "municipalUnit": "accidentes de tránsito registrados en 2024 (ATUS)",
+          "chartType": "bar-horizontal",
+          "series": [
+            {
+              "label": "Noroeste",
+              "value": 5118,
+              "display": "5,118",
+              "sub": "2024: 4,815 (+6.3%) · 54.7% estatal",
+              "highlight": true
+            },
+            {
+              "label": "Oriente",
+              "value": 1221,
+              "display": "1,221",
+              "sub": "2024: 1,087 (+12.3%) · 13.0% estatal",
+              "highlight": false
+            },
+            {
+              "label": "Sur",
+              "value": 1182,
+              "display": "1,182",
+              "sub": "2024: 956 (+23.6%) · 12.6% estatal",
+              "highlight": false
+            },
+            {
+              "label": "Noreste",
+              "value": 653,
+              "display": "653",
+              "sub": "2024: 587 (+11.2%) · 7.0% estatal",
+              "highlight": false
+            },
+            {
+              "label": "Litoral Centro",
+              "value": 510,
+              "display": "510",
+              "sub": "2024: 519 (-1.7%) · 5.4% estatal",
+              "highlight": false
+            },
+            {
+              "label": "Poniente",
+              "value": 366,
+              "display": "366",
+              "sub": "2024: 211 (+73.5%) · 3.9% estatal",
+              "highlight": false
+            },
+            {
+              "label": "Centro",
+              "value": 310,
+              "display": "310",
+              "sub": "2024: 271 (+14.4%) · 3.3% estatal",
+              "highlight": false
+            }
+          ],
+          "note": "Agregación por las 7 regiones oficiales de Yucatán a partir de la base municipal ATUS 2024–2025.",
+          "source": "INEGI, Accidentes de Tránsito Terrestre en Zonas Urbanas y Suburbanas (ATUS 2024–2025)",
+          "mapLayerId": "atus_2025"
         }
       ]
     },
@@ -6754,6 +7737,173 @@
           "note": "Rango municipal (mínimo, promedio y máximo) del porcentaje de hablantes por región.",
           "source": "INEGI, Censo de Población y Vivienda 2020 (ITER Yucatán · 106 municipios)",
           "mapLayerId": "maya"
+        }
+      ]
+    },
+    {
+      "id": "seguridad",
+      "number": "08",
+      "title": {
+        "es": "Seguridad Pública",
+        "en": "Public Safety",
+        "maya": "Kanan Kaaj"
+      },
+      "color": "#A62B28",
+      "tint": "#FFFFFF",
+      "icon": "lock",
+      "cards": [
+        {
+          "id": "T25",
+          "axisId": "seguridad",
+          "badge": "+20.9% vs 2024 · 106 municipios",
+          "title": "Evolución de la tasa de incidencia delictiva estatal",
+          "narrative": "De acuerdo con el {{SESNSP*}}, Yucatán registró una {{Tasa de incidencia delictiva*}} de 212.8 delitos por cada 100 mil habitantes en 2025, manteniéndose entre las tasas más bajas del país pese al repunte de +20.9% frente a 2024 (176.0). En 2023 la tasa estatal fue de 183.5.",
+          "kpiValue": "212.8",
+          "kpiUnit": "delitos por cada 100 mil habitantes en Yucatán (2025)",
+          "municipalField": "INC_DEL_2025",
+          "municipalUnit": "tasa de incidencia delictiva por 100 mil hab. (2025)",
+          "chartType": "bar-time",
+          "series": [
+            {
+              "label": "2023",
+              "value": 183.5,
+              "display": "183.5 / 100 mil hab.",
+              "sub": "Tasa estatal anual SESNSP"
+            },
+            {
+              "label": "2024",
+              "value": 176.0,
+              "display": "176.0 / 100 mil hab.",
+              "sub": "-4.1% respecto a 2023"
+            },
+            {
+              "label": "2025",
+              "value": 212.8,
+              "display": "212.8 / 100 mil hab.",
+              "sub": "+20.9% respecto a 2024"
+            }
+          ],
+          "note": "Tasa anual estatal del fuero común por cada 100,000 habitantes (carpeta de investigación iniciada).",
+          "source": "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública (SESNSP, 2023–2025)",
+          "mapLayerId": "incidencia_delictiva"
+        },
+        {
+          "id": "T26",
+          "axisId": "seguridad",
+          "badge": "8 mun. con tasa 0 en 2025",
+          "title": "Municipios con mayor tasa de incidencia delictiva (2025)",
+          "narrative": "Al ajustar por población, las tasas municipales más altas de 2025 se observaron en Baca (355.2), Telchac Puerto (347.1) y Akil (336.9) por cada 100 mil habitantes; Mérida registró 288.1. En contraste, 8 municipios no reportaron delitos en 2025.",
+          "kpiValue": "355.2",
+          "kpiUnit": "tasa máxima municipal por 100 mil hab. (Baca, 2025)",
+          "municipalField": "INC_DEL_2024",
+          "municipalUnit": "tasa de incidencia delictiva por 100 mil hab. (2024)",
+          "chartType": "bar-horizontal",
+          "series": [
+            {
+              "label": "Baca",
+              "value": 355.2,
+              "display": "355.2",
+              "sub": "2024: 668.2 · 2023: 511.0 · Noroeste",
+              "highlight": true
+            },
+            {
+              "label": "Telchac Puerto",
+              "value": 347.1,
+              "display": "347.1",
+              "sub": "2024: 202.0 · 2023: 305.8 · Litoral Centro",
+              "highlight": true
+            },
+            {
+              "label": "Akil",
+              "value": 336.9,
+              "display": "336.9",
+              "sub": "2024: 130.4 · 2023: 106.8 · Sur",
+              "highlight": false
+            },
+            {
+              "label": "Celestún",
+              "value": 330.3,
+              "display": "330.3",
+              "sub": "2024: 69.8 · 2023: 93.9 · Poniente",
+              "highlight": false
+            },
+            {
+              "label": "Valladolid",
+              "value": 308.2,
+              "display": "308.2",
+              "sub": "2024: 343.3 · 2023: 306.6 · Oriente",
+              "highlight": false
+            },
+            {
+              "label": "Motul",
+              "value": 307.7,
+              "display": "307.7",
+              "sub": "2024: 404.0 · 2023: 321.7 · Litoral Centro",
+              "highlight": false
+            }
+          ],
+          "note": "En municipios poco poblados, pocos registros anuales generan variaciones amplias en la tasa por 100 mil hab.",
+          "source": "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública (SESNSP, 2023–2025)",
+          "mapLayerId": "incidencia_delictiva"
+        },
+        {
+          "id": "T27",
+          "axisId": "seguridad",
+          "badge": "Distribución en 7 regiones",
+          "title": "Brecha regional de la incidencia delictiva (2025)",
+          "narrative": "El promedio municipal de incidencia delictiva en 2025 es más elevado en las regiones Poniente (148.3), Litoral Centro (146.4) y Noroeste (132.8), mientras que Oriente (70.8) y Centro (86.4) registran los promedios municipales más bajos del estado.",
+          "kpiValue": "212.8",
+          "kpiUnit": "tasa estatal 2025 · compara el rango mínimo, promedio y máximo regional",
+          "municipalField": "INC_DEL_2023",
+          "municipalUnit": "tasa de incidencia delictiva por 100 mil hab. (2023)",
+          "chartType": "dot-range",
+          "rangeData": [
+            {
+              "label": "Poniente",
+              "min": 16.9,
+              "avg": 148.3,
+              "max": 330.3
+            },
+            {
+              "label": "Litoral Centro",
+              "min": 0.0,
+              "avg": 146.4,
+              "max": 347.1
+            },
+            {
+              "label": "Noroeste",
+              "min": 0.0,
+              "avg": 132.8,
+              "max": 355.2
+            },
+            {
+              "label": "Sur",
+              "min": 0.0,
+              "avg": 108.4,
+              "max": 336.9
+            },
+            {
+              "label": "Noreste",
+              "min": 38.2,
+              "avg": 91.1,
+              "max": 178.5
+            },
+            {
+              "label": "Centro",
+              "min": 0.0,
+              "avg": 86.4,
+              "max": 232.1
+            },
+            {
+              "label": "Oriente",
+              "min": 0.0,
+              "avg": 70.8,
+              "max": 308.2
+            }
+          ],
+          "note": "Rango municipal (mínimo, promedio simple regional y máximo) de la tasa de incidencia delictiva 2025 por región.",
+          "source": "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública (SESNSP, 2023–2025)",
+          "mapLayerId": "incidencia_delictiva"
         }
       ]
     }

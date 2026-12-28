@@ -199,7 +199,7 @@ app.get('/api/download/bundle', (req, res) => {
     }
 
     archive.append(
-      'Datos Abiertos — Portal Datos Yucatán\nLicencia: CC BY 4.0\nFuente base: INEGI (Censo de Población y Vivienda 2020 y Marco Geoestadístico)\n',
+      'Datos Abiertos — Portal Datos Yucatán\nLicencia: CC BY 4.0\nFuentes base: INEGI (Censo de Población y Vivienda 2020, Marco Geoestadístico y ATUS 2024–2025), CONEVAL y SESNSP (Incidencia Delictiva 2023–2025)\n',
       { name: 'LEEME_LICENCIA.txt' }
     );
 

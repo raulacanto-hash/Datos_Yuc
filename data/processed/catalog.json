@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-24T16:38:48.751810+00:00",
+  "updatedAt": "2026-12-28T19:23:06.513890+00:00",
   "license": "CC BY 4.0",
-  "totalCards": 22,
+  "totalCards": 27,
   "totalLayers": 4,
   "cards": [
     {
@@ -148,6 +148,28 @@
       "downloadUrl": "/api/download/card/T13"
     },
     {
+      "id": "T23",
+      "axisId": "movilidad",
+      "axisNumber": "04",
+      "axisTitle": "Movilidad y Accesibilidad",
+      "title": "Accidentes de tránsito terrestre en Yucatán (ATUS)",
+      "source": "INEGI, Accidentes de Tránsito Terrestre en Zonas Urbanas y Suburbanas (ATUS 2024–2025)",
+      "format": "CSV",
+      "sizeBytes": 1339,
+      "downloadUrl": "/api/download/card/T23"
+    },
+    {
+      "id": "T24",
+      "axisId": "movilidad",
+      "axisNumber": "04",
+      "axisTitle": "Movilidad y Accesibilidad",
+      "title": "Distribución regional de accidentes viales (ATUS 2024–2025)",
+      "source": "INEGI, Accidentes de Tránsito Terrestre en Zonas Urbanas y Suburbanas (ATUS 2024–2025)",
+      "format": "CSV",
+      "sizeBytes": 1490,
+      "downloadUrl": "/api/download/card/T24"
+    },
+    {
       "id": "T14",
       "axisId": "bienestar",
       "axisNumber": "05",
@@ -245,17 +267,50 @@
       "format": "CSV",
       "sizeBytes": 1067,
       "downloadUrl": "/api/download/card/T22"
+    },
+    {
+      "id": "T25",
+      "axisId": "seguridad",
+      "axisNumber": "08",
+      "axisTitle": "Seguridad Pública",
+      "title": "Evolución de la tasa de incidencia delictiva estatal",
+      "source": "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública (SESNSP, 2023–2025)",
+      "format": "CSV",
+      "sizeBytes": 951,
+      "downloadUrl": "/api/download/card/T25"
+    },
+    {
+      "id": "T26",
+      "axisId": "seguridad",
+      "axisNumber": "08",
+      "axisTitle": "Seguridad Pública",
+      "title": "Municipios con mayor tasa de incidencia delictiva (2025)",
+      "source": "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública (SESNSP, 2023–2025)",
+      "format": "CSV",
+      "sizeBytes": 1408,
+      "downloadUrl": "/api/download/card/T26"
+    },
+    {
+      "id": "T27",
+      "axisId": "seguridad",
+      "axisNumber": "08",
+      "axisTitle": "Seguridad Pública",
+      "title": "Brecha regional de la incidencia delictiva (2025)",
+      "source": "Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública (SESNSP, 2023–2025)",
+      "format": "CSV",
+      "sizeBytes": 1077,
+      "downloadUrl": "/api/download/card/T27"
     }
   ],
   "layers": [
     {
       "id": "municipios",
-      "name": "106 Municipios de Yucatán (INEGI 31mun + ITER 2020)",
+      "name": "106 Municipios de Yucatán (INEGI + SESNSP + ATUS)",
       "category": "Marco Geoestadístico / Censo 2020",
       "geometryType": "Polígonos",
       "features": 106,
       "format": "GeoJSON",
-      "sizeBytes": 1558727,
+      "sizeBytes": 1576069,
       "downloadUrl": "/api/download/layer/municipios",
       "file": "municipios.geojson"
     },

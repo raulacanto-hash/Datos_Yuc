@@ -11,6 +11,8 @@ const THEMATIC_LAYERS = [
   { id: 'pea', shortLabel: 'Empleo PEA', field: 'PEA_PCT', label: 'Participación económica PEA (%)', unit: '%', dot: '#D49A2A', breaks: [54, 60, 65, 70], palette: ['#FBF4E4', '#F1D79F', '#E2B04F', '#BC7B14', '#784A06'], format: (v) => `${Number(v || 0).toFixed(1)}%` },
   { id: 'migracion', shortLabel: 'Migración', field: 'PNACOE_PCT', label: 'Nacidos en otra entidad (%)', unit: '%', dot: '#C85A32', breaks: [2, 5, 10, 18], palette: ['#F9EFE9', '#EBC4AE', '#DB8E66', '#B85629', '#732F0E'], format: (v) => `${Number(v || 0).toFixed(1)}%` },
   { id: 'densidad', shortLabel: 'Densidad', field: 'DENSIDAD', label: 'Densidad poblacional (hab/km²)', unit: 'hab/km²', dot: '#2E7D32', breaks: [15, 35, 75, 200], palette: ['#E8F5E9', '#B1DFB4', '#6EC074', '#2E8B35', '#15541A'], format: (v) => `${Number(v || 0).toLocaleString('es-MX')} hab/km²` },
+  { id: 'incidencia_delictiva', shortLabel: 'Incidencia del.', field: 'INC_DEL_2025', label: 'Incidencia delictiva 2025 (tasa / 100k)', unit: '/ 100k', dot: '#A62B28', breaks: [40, 75, 125, 200], palette: ['#FDECEC', '#F8BFBF', '#EB7A7A', '#C83737', '#7F1D1D'], format: (v) => `${Number(v || 0).toFixed(1)} / 100k` },
+  { id: 'atus_2025', shortLabel: 'Accidentes ATUS', field: 'ATUS_2025', label: 'Accidentes de tránsito ATUS (2025)', unit: 'acc.', dot: '#D97706', breaks: [0, 25, 100, 300], palette: ['#F2F4F3', '#FDE68A', '#F59E0B', '#D97706', '#92400E'], format: (v) => `${Number(v || 0).toLocaleString('es-MX')} acc.` },
 ];
 
 const REZAGO_COLORS = {
@@ -377,8 +379,8 @@ export class TerritoryMap {
     const b = thematic.breaks;
     const fmt = (n) => (Number.isInteger(n) ? n.toLocaleString('es-MX') : n);
     const ranges = [
-      `≤ ${fmt(b[0])} ${thematic.unit}`,
-      `${fmt(b[0])} – ${fmt(b[1])} ${thematic.unit}`,
+      b[0] === 0 ? `0 ${thematic.unit}` : `≤ ${fmt(b[0])} ${thematic.unit}`,
+      `${b[0] === 0 ? 1 : fmt(b[0])} – ${fmt(b[1])} ${thematic.unit}`,
       `${fmt(b[1])} – ${fmt(b[2])} ${thematic.unit}`,
       `${fmt(b[2])} – ${fmt(b[3])} ${thematic.unit}`,
       `> ${fmt(b[3])} ${thematic.unit}`,
@@ -403,8 +405,8 @@ export class TerritoryMap {
     const stats = [
       { label: 'Población 2020', val: Number(meta.totalPoblacion || 2320898).toLocaleString('es-MX') },
       { label: 'Viviendas hab.', val: Number(meta.totalViviendas || 658085).toLocaleString('es-MX') },
-      { label: 'Escolaridad', val: '9.6 años' },
-      { label: 'Lengua maya', val: '23.7%' },
+      { label: 'Incidencia 2025', val: `${Number(meta.incidenciaEstatal2025 || 212.8).toFixed(1)} / 100k` },
+      { label: 'Accidentes ATUS 25', val: Number(meta.atusEstatal2025 || 9360).toLocaleString('es-MX') },
     ];
     document.getElementById('insp-metrics').innerHTML = stats
       .map((s) => `<div class="insp-stat"><span class="insp-stat-label">${s.label}</span><span class="insp-stat-val">${s.val}</span></div>`)
@@ -430,8 +432,8 @@ export class TerritoryMap {
       { label: 'Lengua maya', val: `${Number(props.MAYA_PCT || 0).toFixed(1)}%` },
       { label: 'Escolaridad', val: `${Number(props.GRAPROES || 0).toFixed(1)} años` },
       { label: 'Internet hogar', val: `${Number(props.INTERNET_PCT || 0).toFixed(1)}%` },
-      { label: 'Viviendas hab.', val: Number(props.TVIVPARHAB || 0).toLocaleString('es-MX') },
-      { label: 'AGEB rezago alto', val: `${Number(props.REZAGO_ALTO_PCT || 0).toFixed(1)}%` },
+      { label: 'Incidencia 2025', val: `${Number(props.INC_DEL_2025 || 0).toFixed(1)} / 100k` },
+      { label: 'Accidentes ATUS 25', val: Number(props.ATUS_2025 || 0).toLocaleString('es-MX') },
     ];
 
     document.getElementById('insp-metrics').innerHTML = stats
@@ -509,6 +511,10 @@ export class TerritoryMap {
       { label: 'Afiliación a salud', fn: (m) => `${Number(m.SALUD_PCT || 0).toFixed(1)}%`, num: true },
       { label: 'Participación económica (PEA)', fn: (m) => `${Number(m.PEA_PCT || 0).toFixed(1)}%`, num: true },
       { label: 'AGEB en Rezago Alto/Muy alto', fn: (m) => `${Number(m.REZAGO_ALTO_PCT || 0).toFixed(1)}%`, num: true },
+      { label: 'Incidencia delictiva 2025 (SESNSP)', fn: (m) => `${Number(m.INC_DEL_2025 || 0).toFixed(1)} / 100k`, num: true },
+      { label: 'Incidencia delictiva 2024 (SESNSP)', fn: (m) => `${Number(m.INC_DEL_2024 || 0).toFixed(1)} / 100k`, num: true },
+      { label: 'Accidentes de tránsito 2025 (ATUS)', fn: (m) => Number(m.ATUS_2025 || 0).toLocaleString('es-MX'), num: true },
+      { label: 'Accidentes de tránsito 2024 (ATUS)', fn: (m) => Number(m.ATUS_2024 || 0).toLocaleString('es-MX'), num: true },
     ];
 
     body.innerHTML = `
@@ -574,6 +580,8 @@ export class TerritoryMap {
         <td class="num">${Number(p.MAYA_PCT || 0).toFixed(1)}%</td>
         <td class="num">${Number(p.GRAPROES || 0).toFixed(1)}</td>
         <td class="num">${Number(p.INTERNET_PCT || 0).toFixed(1)}%</td>
+        <td class="num">${Number(p.INC_DEL_2025 || 0).toFixed(1)}</td>
+        <td class="num">${Number(p.ATUS_2025 || 0).toLocaleString('es-MX')}</td>
       </tr>`
       )
       .join('');

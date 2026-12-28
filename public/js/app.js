@@ -18,6 +18,8 @@ const AXIS_ICONS = {
     '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
   sun:
     '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+  lock:
+    '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.8-3 8.4-7 10-4-1.6-7-5.2-7-10V6l7-3Z"/><path d="M12 8v4"/><circle cx="12" cy="15.5" r="0.8" fill="currentColor"/></svg>',
 };
 
 const state = {
@@ -33,9 +35,9 @@ const state = {
 
 function formatMunicipalValue(field, val) {
   if (val === null || val === undefined) return 'N/D';
-  if (field === 'CREC_10_20') return `${val > 0 ? '+' : ''}${Number(val).toFixed(1)}%`;
+  if (field === 'CREC_10_20' || field.endsWith('_VAR_PCT')) return `${val > 0 ? '+' : ''}${Number(val).toFixed(1)}%`;
   if (field.endsWith('_PCT')) return `${Number(val).toFixed(1)}%`;
-  if (field === 'GRAPROES') return `${Number(val).toFixed(1)}`;
+  if (field === 'GRAPROES' || field.startsWith('INC_DEL_')) return `${Number(val).toFixed(1)}`;
   return Number(val).toLocaleString('es-MX');
 }
 
@@ -136,7 +138,7 @@ function renderActiveAxis() {
   document.documentElement.style.setProperty('--active-axis-color', axis.color);
   document.documentElement.style.setProperty('--active-axis-tint', axis.tint);
 
-  document.getElementById('axis-counter').textContent = `${t(state.lang, 'axisPrefix')} ${axis.number} / 0${axes.length}`;
+  document.getElementById('axis-counter').textContent = `${t(state.lang, 'axisPrefix')} ${axis.number} / ${String(axes.length).padStart(2, '0')}`;
   document.getElementById('axis-heading').textContent = axis.title[state.lang] || axis.title.es;
   document.getElementById('axis-count-pill').textContent = `${axis.cards.length} ${t(state.lang, 'topicsWord')}`;
 

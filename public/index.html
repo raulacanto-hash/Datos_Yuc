@@ -105,7 +105,7 @@
                 <span class="hero-highlight" data-i18n="heroAccent">Yucatán</span><span class="hero-dot">.</span>
               </h1>
               <p class="hero-lead" data-i18n="heroDesc">
-                Indicadores sociodemográficos del <strong>INEGI</strong> (Censo 2020 y Marco Geoestadístico), CONEVAL y regionalización estatal en los 106 municipios.
+                Indicadores sociodemográficos del <strong>INEGI</strong> (Censo 2020, Marco Geoestadístico y ATUS), <strong>SESNSP</strong> y <strong>CONEVAL</strong> en los 106 municipios.
               </p>
               <p class="data-source-note" id="source-mode-indicator"></p>
             </div>
@@ -143,7 +143,7 @@
       <div class="container">
         <div class="axis-banner" id="axis-banner">
           <div class="axis-banner-left">
-            <span class="axis-counter" id="axis-counter">EJE 01 / 07</span>
+            <span class="axis-counter" id="axis-counter">EJE 01 / 08</span>
             <h2 class="axis-heading" id="axis-heading">Demografía y Sociedad</h2>
           </div>
           <div class="axis-banner-right">
@@ -339,6 +339,8 @@
                   <th data-sort="MAYA_PCT" class="num" data-i18n="colMaya">Lengua maya %</th>
                   <th data-sort="GRAPROES" class="num" data-i18n="colEsc">Escolaridad</th>
                   <th data-sort="INTERNET_PCT" class="num" data-i18n="colNet">Internet %</th>
+                  <th data-sort="INC_DEL_2025" class="num" data-i18n="colIncidencia">Incidencia 25</th>
+                  <th data-sort="ATUS_2025" class="num" data-i18n="colAtus">ATUS 25</th>
                 </tr>
               </thead>
               <tbody id="map-table-body"></tbody>
@@ -354,14 +356,14 @@
     <div class="modal-card modal-wide">
       <div class="modal-header">
         <div>
-          <p class="eyebrow">COMPARATIVA MUNICIPAL · INEGI 2020</p>
+          <p class="eyebrow">COMPARATIVA MUNICIPAL · INEGI · SESNSP · ATUS</p>
           <h2 id="compare-modal-title">Comparar municipios de Yucatán</h2>
         </div>
         <button type="button" class="icon-close-btn" id="close-compare-modal" aria-label="Cerrar comparador">✕</button>
       </div>
       <div class="modal-body" id="compare-modal-body"></div>
       <div class="modal-footer">
-        <span class="mono-small">Fuente: INEGI ITER 2020 · Marco Geoestadístico · CONEVAL AGEB</span>
+        <span class="mono-small">Fuente: INEGI (ITER 2020 y ATUS 2024–2025) · CONEVAL AGEB · SESNSP (2023–2025)</span>
         <button type="button" class="btn-outline btn-sm" id="close-compare-footer-btn">Cerrar</button>
       </div>
     </div>
@@ -389,7 +391,7 @@
 
       <div class="modal-tabs" role="tablist">
         <button type="button" class="modal-tab is-active" data-tab="cards" role="tab" aria-selected="true" id="tab-cards">
-          <span data-i18n="tabCards">Tarjetas</span> <span class="tab-count" id="tab-cards-count">22</span>
+          <span data-i18n="tabCards">Tarjetas</span> <span class="tab-count" id="tab-cards-count">27</span>
         </button>
         <button type="button" class="modal-tab" data-tab="layers" role="tab" aria-selected="false" id="tab-layers">
           <span data-i18n="tabLayers">Capas del mapa</span> <span class="tab-count" id="tab-layers-count">4</span>
@@ -424,10 +426,10 @@
       <div class="footer-brand">
         <div class="footer-logo-row">
           <span class="brand-pill footer-brand-pill">DATOS YUCATÁN</span>
-          <span class="version-pill">v 2.1</span>
+          <span class="version-pill">v 2.2</span>
         </div>
         <p class="footer-desc" data-i18n="footerDesc">
-          Plataforma abierta de indicadores territoriales y cartografía estadística del Estado de Yucatán basada en insumos oficiales del INEGI y CONEVAL.
+          Plataforma abierta de indicadores territoriales y cartografía estadística del Estado de Yucatán basada en insumos oficiales del INEGI, CONEVAL y SESNSP.
         </p>
       </div>
       <div class="footer-col">
@@ -441,8 +443,8 @@
       <div class="footer-col">
         <p class="footer-heading" data-i18n="footerSources">FUENTES Y LICENCIA</p>
         <ul>
-          <li>INEGI · Censo de Población y Vivienda 2020 (ITER)</li>
-          <li>INEGI · Marco Geoestadístico (106 municipios)</li>
+          <li>INEGI · Censo 2020 (ITER), Marco Geoestadístico y ATUS (2024–2025)</li>
+          <li>SESNSP · Incidencia Delictiva Municipal (2023–2025)</li>
           <li>CONEVAL · Rezago Social Urbano por AGEB</li>
           <li data-i18n="footerLicense">Datos abiertos bajo licencia CC BY 4.0</li>
         </ul>
