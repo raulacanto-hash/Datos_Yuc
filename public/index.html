@@ -3,64 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Las Claves | Datos Yucatán — Indicadores y Cartografía del INEGI</title>
-  <meta name="description" content="Biblioteca editorial de indicadores socioeconómicos, datos abiertos del INEGI y visor cartográfico interactivo para el Estado de Yucatán y sus 106 municipios." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpolygon points='20,2 35,10.5 35,29.5 20,38 5,29.5 5,10.5' fill='%231B8A5A'/%3E%3Cpolygon points='20,10 28,14.8 28,25.2 20,30 12,25.2 12,14.8' fill='%23FAF8F3'/%3E%3Cpolygon points='20,14 25,17 25,23 20,26 15,23 15,17' fill='%23D95D48'/%3E%3C/svg%3E" />
+  <title>Datos Yucatán — Indicadores y Visor Territorial del INEGI</title>
+  <meta name="description" content="Portal de indicadores sociodemográficos del INEGI y visor cartográfico interactivo del Estado de Yucatán y sus 106 municipios." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2311573B'/%3E%3Ccircle cx='20' cy='20' r='9' fill='none' stroke='%23FFFFFF' stroke-width='3'/%3E%3Ccircle cx='20' cy='20' r='3.5' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skipToContent">Saltar al contenido principal</a>
 
-  <!-- Sticky Editorial Header -->
+  <!-- Ultra-Clean White Top Navigation Bar (inspired by reference) -->
   <header class="site-header" role="banner">
     <div class="header-inner">
       <div class="header-left">
-        <a href="/temas" class="brand-link" id="brand-home" aria-label="Datos Yucatán Inicio">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
-              <polygon points="20,2 35,10.5 35,29.5 20,38 5,29.5 5,10.5" fill="var(--brand-green)" />
-              <polygon points="20,9 29,14.2 29,25.8 20,31 11,25.8 11,14.2" fill="var(--bg-canvas)" />
-              <polygon points="20,14 25,17 25,23 20,26 15,23 15,17" fill="var(--brand-coral)" />
-            </svg>
-          </span>
+        <a href="/temas" class="brand-pill" id="brand-home" aria-label="Datos Yucatán Inicio">
           <span class="brand-wordmark">DATOS YUCATÁN</span>
         </a>
 
-        <nav class="module-switcher" aria-label="Módulos del portal">
-          <a href="/temas" class="module-pill is-active" id="nav-temas" data-route="temas">
-            <span class="pill-num">01</span>
-            <span data-i18n="navClaves">Las Claves</span>
-          </a>
-          <a href="/mapa" class="module-pill" id="nav-mapa" data-route="mapa">
-            <span class="pill-num">02</span>
-            <span data-i18n="navTerritorio">El Territorio</span>
-          </a>
-        </nav>
+        <!-- Location Selector right next to brand -->
+        <div class="header-location">
+          <svg class="loc-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          <label for="municipality-select" class="sr-only" data-i18n="scopeLabel">Ámbito territorial</label>
+          <select id="municipality-select" class="header-loc-select" aria-label="Seleccionar municipio de Yucatán">
+            <option value="estatal">Todo Yucatán (106 mun.)</option>
+          </select>
+          <button type="button" id="scope-reset-btn" class="loc-reset-btn" hidden title="Volver a estatal">✕</button>
+        </div>
       </div>
 
-      <div class="header-right">
-        <span class="state-chip" title="Entidad federativa 31">
-          <span class="state-chip-dot" aria-hidden="true"></span>
-          <span data-i18n="stateBadge">YUCATÁN · 106 MUN.</span>
-        </span>
+      <!-- Center Underlined Tabs -->
+      <nav class="header-tabs" aria-label="Módulos del portal">
+        <a href="/temas" class="header-tab is-active" id="nav-temas" data-route="temas" data-i18n="navClaves">Las Claves</a>
+        <a href="/mapa" class="header-tab" id="nav-mapa" data-route="mapa" data-i18n="navTerritorio">El Territorio</a>
+      </nav>
 
-        <!-- Accessibility Dropdown -->
+      <!-- Right Utility Actions -->
+      <div class="header-right">
+        <button type="button" class="header-text-link" id="header-open-dl" data-i18n="openDataShort">Datos Abiertos</button>
+
         <div class="a11y-wrapper">
-          <button
-            type="button"
-            class="header-btn"
-            id="a11y-toggle"
-            aria-expanded="false"
-            aria-controls="a11y-menu"
-          >
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="4.5" r="2" />
-              <path d="M4 9h16M12 9v11M9 20l3-6 3 6" />
-            </svg>
+          <button type="button" class="header-text-link" id="a11y-toggle" aria-expanded="false" aria-controls="a11y-menu">
             <span data-i18n="a11yBtn">Accesibilidad</span>
           </button>
 
@@ -94,53 +82,65 @@
           </div>
         </div>
 
-        <!-- Language Switcher -->
         <div class="lang-switcher" role="group" aria-label="Idioma">
           <button type="button" class="lang-btn is-active" data-lang="es" id="lang-es">ES</button>
-          <span class="lang-sep" aria-hidden="true">·</span>
           <button type="button" class="lang-btn" data-lang="en" id="lang-en">EN</button>
-          <span class="lang-sep" aria-hidden="true">·</span>
           <button type="button" class="lang-btn" data-lang="maya" id="lang-maya">MAYA</button>
         </div>
       </div>
     </div>
-    <div class="header-stripe" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
     <!-- ==================== MÓDULO 01: LAS CLAVES (/temas) ==================== -->
     <section id="view-temas" class="view-section">
-      <div class="container">
-        <!-- Editorial Hero -->
-        <div class="hero-grid">
-          <div class="hero-left">
-            <p class="eyebrow" data-i18n="heroEyebrow">MÓDULO 01 · BIBLIOTECA DE INDICADORES</p>
-            <h1 class="hero-title">
-              <span data-i18n="heroLine1">Temas para entender</span>
-              <span class="hero-highlight" data-i18n="heroAccent">Yucatán</span><span class="hero-dot">.</span>
-            </h1>
-          </div>
-          <div class="hero-right">
-            <p class="hero-lead" data-i18n="heroDesc">
-              Los temas reúnen indicadores del <strong>INEGI</strong> (Censo de Población y Vivienda 2020 y Marco Geoestadístico), CONAPO, INAH y fuentes oficiales estatales. Recórrelos <em>eje por eje</em> a nivel estatal o filtra por municipio.
-            </p>
-            <div class="scope-bar">
-              <label for="municipality-select" class="scope-label" data-i18n="scopeLabel">ÁMBITO TERRITORIAL</label>
-              <div class="scope-controls">
-                <select id="municipality-select" class="scope-select" aria-label="Seleccionar ámbito territorial">
-                  <option value="estatal">Todo el estado de Yucatán (Estatal)</option>
-                </select>
-                <button type="button" id="scope-reset-btn" class="scope-reset" hidden data-i18n="scopeReset">Ver estatal</button>
-              </div>
+      <!-- Clean Light Editorial Summary Header -->
+      <div class="temas-header-band">
+        <div class="container">
+          <div class="temas-hero-row">
+            <div class="temas-hero-copy">
+              <p class="eyebrow" data-i18n="heroEyebrow">MÓDULO 01 · BIBLIOTECA DE INDICADORES</p>
+              <h1 class="hero-title">
+                <span data-i18n="heroLine1">Temas para entender</span>
+                <span class="hero-highlight" data-i18n="heroAccent">Yucatán</span><span class="hero-dot">.</span>
+              </h1>
+              <p class="hero-lead" data-i18n="heroDesc">
+                Indicadores sociodemográficos del <strong>INEGI</strong> (Censo 2020 y Marco Geoestadístico), CONEVAL y regionalización estatal en los 106 municipios.
+              </p>
               <p class="data-source-note" id="source-mode-indicator"></p>
+            </div>
+
+            <!-- 4 Crisp Floating KPI Cards -->
+            <div class="hero-kpi-grid" id="hero-kpi-strip" aria-live="polite">
+              <div class="hero-kpi-card">
+                <span class="hero-kpi-label">Población 2020</span>
+                <strong class="hero-kpi-num" id="hkpi-pob">2,320,898</strong>
+              </div>
+              <div class="hero-kpi-card">
+                <span class="hero-kpi-label">Viviendas habitadas</span>
+                <strong class="hero-kpi-num" id="hkpi-viv">658,085</strong>
+              </div>
+              <div class="hero-kpi-card">
+                <span class="hero-kpi-label">Escolaridad promedio</span>
+                <strong class="hero-kpi-num" id="hkpi-esc">9.6 años</strong>
+              </div>
+              <div class="hero-kpi-card">
+                <span class="hero-kpi-label">Lengua maya (3+ años)</span>
+                <strong class="hero-kpi-num" id="hkpi-maya">23.7%</strong>
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- 7-Axis Horizontal Selector -->
-        <nav class="axes-nav" id="axes-nav" aria-label="Ejes de Las Claves"></nav>
+      <!-- Sticky Pill-Bar Axis Selector -->
+      <div class="axes-bar-wrap">
+        <div class="container">
+          <nav class="axes-nav" id="axes-nav" aria-label="Ejes temáticos"></nav>
+        </div>
+      </div>
 
-        <!-- Active Axis Header -->
+      <div class="container">
         <div class="axis-banner" id="axis-banner">
           <div class="axis-banner-left">
             <span class="axis-counter" id="axis-counter">EJE 01 / 07</span>
@@ -151,10 +151,8 @@
           </div>
         </div>
 
-        <!-- 2-Column Editorial Indicator Cards Grid -->
         <div class="cards-grid" id="cards-grid" aria-live="polite"></div>
 
-        <!-- Next Axis CTA -->
         <button type="button" class="next-axis-card" id="next-axis-btn">
           <div class="next-axis-meta">
             <span class="next-axis-eyebrow" data-i18n="nextAxisLabel">SIGUIENTE EJE</span>
@@ -166,7 +164,6 @@
           </div>
         </button>
 
-        <!-- Open Data Banner -->
         <section class="opendata-banner" aria-labelledby="opendata-title">
           <div class="opendata-text">
             <p class="eyebrow" data-i18n="openDataEyebrow">DATOS ABIERTOS · CC BY 4.0</p>
@@ -195,125 +192,186 @@
 
     <!-- ==================== MÓDULO 02: EL TERRITORIO (/mapa) ==================== -->
     <section id="view-mapa" class="view-section" hidden>
-      <div class="map-workspace">
-        <!-- Left Floating Layer Control Panel -->
-        <aside class="map-sidebar" id="map-sidebar" aria-label="Capas activas del mapa">
-          <div class="map-sidebar-header">
+      <div class="map-workspace" id="map-workspace">
+        <!-- Full-Bleed Map Canvas -->
+        <div id="leaflet-map" class="leaflet-container-box" role="application" aria-label="Mapa interactivo de Yucatán"></div>
+
+        <!-- Top-Left Floating Map Controls (Fullscreen + Map/Satellite segmented toggle) -->
+        <div class="map-topleft-controls">
+          <button type="button" class="map-square-btn" id="map-fullscreen-btn" title="Pantalla completa" aria-label="Pantalla completa">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/>
+            </svg>
+          </button>
+
+          <div class="basemap-segmented" role="group" aria-label="Mapa base">
+            <button type="button" class="basemap-btn is-active" data-basemap="osm" data-i18n="baseVector">OpenStreetMap</button>
+            <button type="button" class="basemap-btn" data-basemap="light" data-i18n="baseLight">Gris claro</button>
+            <button type="button" class="basemap-btn" data-basemap="satellite" data-i18n="baseSat">Satélite</button>
+            <button type="button" class="basemap-btn" data-basemap="none" data-i18n="baseDark">Sin mapa</button>
+          </div>
+
+          <button type="button" class="map-pill-ctrl" id="toggle-table-btn">
+            <span data-i18n="viewTableBtn">Ver tabla</span>
+          </button>
+        </div>
+
+        <!-- Bottom-Left Floating Legend Card -->
+        <div class="map-legend" id="map-legend" aria-live="polite"></div>
+
+        <!-- Right Floating Panel Stack with "> Ocultar" Edge Handle -->
+        <div class="map-right-dock" id="map-right-dock">
+          <button type="button" class="dock-toggle-handle" id="dock-toggle-btn" aria-expanded="true" aria-controls="map-cards-stack">
+            <span class="dock-chevron" id="dock-chevron">›</span>
+            <span class="dock-handle-label" id="dock-handle-label">Ocultar</span>
+          </button>
+
+          <aside class="map-cards-stack" id="map-cards-stack" aria-label="Panel de control territorial">
+            <!-- 1. Floating Search Bar Card -->
+            <form class="dock-search-card" id="map-search-form">
+              <label for="map-mun-search" class="sr-only">Buscar municipio, región o CVEGEO</label>
+              <input type="search" id="map-mun-search" class="dock-search-input" placeholder="Municipio, región o CVEGEO..." autocomplete="off" />
+              <button type="submit" class="dock-go-btn">Ir</button>
+            </form>
+
+            <!-- 2. Collapsible Card: Ficha Territorial (Active State / Selected Municipality) -->
+            <section class="dock-card" data-collapsible>
+              <div class="dock-card-head">
+                <div class="dock-card-title-wrap">
+                  <svg class="dock-card-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 9h3M15 13h3M7 16c.8-1.5 3.2-1.5 4 0"/></svg>
+                  <h2 class="dock-card-title" id="insp-card-heading">Yucatán · Resumen</h2>
+                </div>
+                <button type="button" class="dock-collapse-btn" aria-label="Contraer sección">−</button>
+              </div>
+              <div class="dock-card-body" id="insp-card-body">
+                <div class="insp-summary-top">
+                  <div>
+                    <div class="insp-name-row">
+                      <strong id="insp-name">Estado de Yucatán</strong>
+                      <span class="insp-badge" id="insp-badge">106 mun.</span>
+                    </div>
+                    <p class="insp-sub" id="insp-region">7 regiones · 2,434 localidades · 1,532 AGEB</p>
+                  </div>
+                </div>
+                <div class="insp-mini-grid" id="insp-metrics"></div>
+                <div class="insp-card-actions" id="insp-actions" hidden>
+                  <button type="button" class="btn-outline btn-xs" id="insp-add-compare">+ Comparar</button>
+                  <button type="button" class="btn-forest-link" id="insp-goto-temas" data-i18n="inspViewIndicators">Ver en Las Claves →</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 3. Collapsible Card: Indicadores Coropléticos (2-Column Color-Dot Grid like reference Products) -->
+            <section class="dock-card" data-collapsible>
+              <div class="dock-card-head">
+                <div class="dock-card-title-wrap">
+                  <svg class="dock-card-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                  <h2 class="dock-card-title">Indicadores</h2>
+                </div>
+                <button type="button" class="dock-collapse-btn" aria-label="Contraer indicadores">−</button>
+              </div>
+              <div class="dock-card-body">
+                <div class="dot-grid-2col" id="thematic-layer-list"></div>
+                <div class="dock-opacity-row">
+                  <label for="layer-opacity" class="dock-micro-note">Opacidad</label>
+                  <input type="range" id="layer-opacity" min="25" max="100" value="72" class="opacity-slider" />
+                  <span class="mono-small" id="opacity-value">72%</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4. Collapsible Card: Capas Vectoriales -->
+            <section class="dock-card" data-collapsible>
+              <div class="dock-card-head">
+                <div class="dock-card-title-wrap">
+                  <svg class="dock-card-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+                  <h2 class="dock-card-title">Capas del mapa</h2>
+                </div>
+                <button type="button" class="dock-collapse-btn" aria-label="Contraer capas">−</button>
+              </div>
+              <div class="dock-card-body">
+                <div class="overlay-check-list" id="overlay-layer-list"></div>
+                <button type="button" class="btn-forest-link dock-link-mt" id="map-open-downloads">
+                  Descargar capas GeoJSON →
+                </button>
+              </div>
+            </section>
+
+            <!-- 5. Collapsible Card: Comparar Municipios (inspired by Compare card) -->
+            <section class="dock-card" data-collapsible>
+              <div class="dock-card-head">
+                <div class="dock-card-title-wrap">
+                  <svg class="dock-card-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                  <h2 class="dock-card-title">Comparar</h2>
+                </div>
+                <button type="button" class="dock-collapse-btn" aria-label="Contraer comparador">−</button>
+              </div>
+              <div class="dock-card-body">
+                <div class="compare-list" id="compare-list"></div>
+                <button type="button" class="btn-forest-pill btn-full" id="open-compare-modal-btn" disabled>
+                  Comparar municipios
+                </button>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <!-- Collapsible Data Table Drawer -->
+        <div class="map-table-drawer" id="map-table-drawer" hidden>
+          <div class="table-drawer-head">
             <div>
-              <p class="eyebrow" data-i18n="mapEyebrow">MÓDULO 02 · EL TERRITORIO</p>
-              <h1 class="map-sidebar-title" data-i18n="mapTitle">Capas cartográficas</h1>
+              <p class="eyebrow" data-i18n="tableTitle">TABLA DE ATRIBUTOS MUNICIPALES</p>
+              <p class="mono-small" id="table-count-label"></p>
             </div>
-            <button type="button" class="icon-close-btn mobile-only" id="toggle-sidebar-btn" aria-label="Ocultar panel">✕</button>
-          </div>
-
-          <div class="map-search-box">
-            <label for="map-mun-search" class="sr-only">Buscar municipio de Yucatán</label>
-            <input type="search" id="map-mun-search" class="map-search-input" placeholder="Buscar municipio (ej. Mérida, Valladolid)..." />
-          </div>
-
-          <div class="map-panel-section">
-            <p class="map-section-label" data-i18n="mapThematicLabel">INDICADOR COROPLÉTICO (MUNICIPIOS)</p>
-            <div class="layer-radio-list" id="thematic-layer-list"></div>
-          </div>
-
-          <div class="map-panel-section">
-            <p class="map-section-label" data-i18n="mapOverlayLabel">CAPAS VECTORIALES ADICIONALES</p>
-            <div class="layer-toggle-list" id="overlay-layer-list"></div>
-          </div>
-
-          <div class="map-panel-section">
-            <div class="opacity-row">
-              <label for="layer-opacity" class="map-section-label" data-i18n="mapOpacity">OPACIDAD DE CAPA</label>
-              <span class="mono-small" id="opacity-value">80%</span>
-            </div>
-            <input type="range" id="layer-opacity" min="20" max="100" value="80" class="opacity-slider" />
-          </div>
-
-          <div class="map-panel-footer">
-            <button type="button" class="btn-outline btn-sm btn-full" id="map-open-downloads">
-              <span data-i18n="mapDownloadLayer">Descargar capas GeoJSON</span>
-            </button>
-          </div>
-        </aside>
-
-        <!-- Main Map Canvas Area -->
-        <div class="map-stage">
-          <div id="leaflet-map" class="leaflet-container-box" role="application" aria-label="Mapa interactivo de Yucatán"></div>
-
-          <!-- Top-Right Basemap & Table Controls -->
-          <div class="map-top-controls">
-            <button type="button" class="map-ctrl-btn mobile-only" id="open-sidebar-btn" data-i18n="mapLayersBtn">Capas</button>
-            <div class="basemap-group" role="group" aria-label="Mapa base">
-              <button type="button" class="basemap-btn is-active" data-basemap="vector" data-i18n="baseVector">Vector</button>
-              <button type="button" class="basemap-btn" data-basemap="light" data-i18n="baseLight">Claro</button>
-              <button type="button" class="basemap-btn" data-basemap="dark" data-i18n="baseDark">Oscuro</button>
-              <button type="button" class="basemap-btn" data-basemap="satellite" data-i18n="baseSat">Satélite</button>
-            </div>
-            <button type="button" class="map-ctrl-btn" id="toggle-table-btn">
-              <span data-i18n="viewTableBtn">Ver tabla</span>
-            </button>
-          </div>
-
-          <!-- Bottom-Left Dynamic Legend -->
-          <div class="map-legend" id="map-legend" aria-live="polite"></div>
-
-          <!-- Right Floating Municipality Inspector -->
-          <div class="map-inspector" id="map-inspector" hidden>
-            <div class="inspector-head">
-              <div>
-                <span class="mono-small" id="insp-cvegeo">CVEGEO 31050</span>
-                <h2 class="inspector-title" id="insp-name">Mérida</h2>
-                <p class="inspector-region" id="insp-region">Noroeste (ZM Mérida)</p>
-              </div>
-              <button type="button" class="icon-close-btn" id="insp-close" aria-label="Cerrar ficha">✕</button>
-            </div>
-            <div class="inspector-metrics" id="insp-metrics"></div>
-            <div class="inspector-actions">
-              <button type="button" class="btn-primary btn-sm btn-full" id="insp-goto-temas" data-i18n="inspViewIndicators">
-                Ver indicadores de este municipio →
-              </button>
+            <div class="table-drawer-actions">
+              <a href="/api/download/layer/municipios" class="btn-outline btn-sm" data-i18n="dlGeoJson">GeoJSON</a>
+              <button type="button" class="icon-close-btn" id="close-table-btn" aria-label="Cerrar tabla">✕</button>
             </div>
           </div>
-
-          <!-- Collapsible Data Table Drawer -->
-          <div class="map-table-drawer" id="map-table-drawer" hidden>
-            <div class="table-drawer-head">
-              <div>
-                <p class="eyebrow" data-i18n="tableTitle">TABLA DE ATRIBUTOS MUNICIPALES</p>
-                <p class="mono-small" id="table-count-label"></p>
-              </div>
-              <div class="table-drawer-actions">
-                <a href="/api/download/layer/municipios" class="btn-outline btn-sm" data-i18n="dlGeoJson">GeoJSON</a>
-                <button type="button" class="icon-close-btn" id="close-table-btn" aria-label="Cerrar tabla">✕</button>
-              </div>
-            </div>
-            <div class="table-scroll">
-              <table class="data-table" id="map-data-table">
-                <thead>
-                  <tr>
-                    <th data-sort="CVEGEO">CVEGEO</th>
-                    <th data-sort="NOMGEO" data-i18n="colMunicipio">Municipio</th>
-                    <th data-sort="REGION" data-i18n="colRegion">Región</th>
-                    <th data-sort="POBTOT" class="num" data-i18n="colPob">Población 2020</th>
-                    <th data-sort="MAYA_PCT" class="num" data-i18n="colMaya">Lengua maya %</th>
-                    <th data-sort="GRAPROES" class="num" data-i18n="colEsc">Escolaridad</th>
-                    <th data-sort="INTERNET_PCT" class="num" data-i18n="colNet">Internet %</th>
-                  </tr>
-                </thead>
-                <tbody id="map-table-body"></tbody>
-              </table>
-            </div>
+          <div class="table-scroll">
+            <table class="data-table" id="map-data-table">
+              <thead>
+                <tr>
+                  <th data-sort="CVEGEO">CVEGEO</th>
+                  <th data-sort="NOMGEO" data-i18n="colMunicipio">Municipio</th>
+                  <th data-sort="REGION" data-i18n="colRegion">Región</th>
+                  <th data-sort="POBTOT" class="num" data-i18n="colPob">Población 2020</th>
+                  <th data-sort="MAYA_PCT" class="num" data-i18n="colMaya">Lengua maya %</th>
+                  <th data-sort="GRAPROES" class="num" data-i18n="colEsc">Escolaridad</th>
+                  <th data-sort="INTERNET_PCT" class="num" data-i18n="colNet">Internet %</th>
+                </tr>
+              </thead>
+              <tbody id="map-table-body"></tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Municipality Comparison Modal -->
+  <div class="modal-backdrop" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" hidden>
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">COMPARATIVA MUNICIPAL · INEGI 2020</p>
+          <h2 id="compare-modal-title">Comparar municipios de Yucatán</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="close-compare-modal" aria-label="Cerrar comparador">✕</button>
+      </div>
+      <div class="modal-body" id="compare-modal-body"></div>
+      <div class="modal-footer">
+        <span class="mono-small">Fuente: INEGI ITER 2020 · Marco Geoestadístico · CONEVAL AGEB</span>
+        <button type="button" class="btn-outline btn-sm" id="close-compare-footer-btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Glossary Popover -->
   <div class="glossary-popover" id="glossary-popover" role="dialog" aria-live="polite" hidden>
     <div class="glossary-head">
       <strong id="glossary-term"></strong>
-      <button type="button" class="icon-close-btn" id="glossary-close" aria-label="Cerrar definición">✕</button>
+      <button type="button" class="icon-close-btn icon-close-light" id="glossary-close" aria-label="Cerrar definición">✕</button>
     </div>
     <p id="glossary-def"></p>
   </div>
@@ -334,7 +392,7 @@
           <span data-i18n="tabCards">Tarjetas</span> <span class="tab-count" id="tab-cards-count">22</span>
         </button>
         <button type="button" class="modal-tab" data-tab="layers" role="tab" aria-selected="false" id="tab-layers">
-          <span data-i18n="tabLayers">Capas del mapa</span> <span class="tab-count" id="tab-layers-count">3</span>
+          <span data-i18n="tabLayers">Capas del mapa</span> <span class="tab-count" id="tab-layers-count">4</span>
         </button>
       </div>
 
@@ -360,16 +418,16 @@
     </div>
   </div>
 
-  <!-- Editorial Dark Footer -->
+  <!-- Clean Light-Bordered Footer -->
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-grid">
       <div class="footer-brand">
         <div class="footer-logo-row">
-          <span class="brand-wordmark footer-wordmark">DATOS YUCATÁN</span>
-          <span class="version-pill">v 1.0</span>
+          <span class="brand-pill footer-brand-pill">DATOS YUCATÁN</span>
+          <span class="version-pill">v 2.1</span>
         </div>
         <p class="footer-desc" data-i18n="footerDesc">
-          Plataforma abierta de indicadores territoriales y cartografía estadística del Estado de Yucatán basada en insumos oficiales del INEGI.
+          Plataforma abierta de indicadores territoriales y cartografía estadística del Estado de Yucatán basada en insumos oficiales del INEGI y CONEVAL.
         </p>
       </div>
       <div class="footer-col">
@@ -383,8 +441,9 @@
       <div class="footer-col">
         <p class="footer-heading" data-i18n="footerSources">FUENTES Y LICENCIA</p>
         <ul>
-          <li>INEGI · Censo de Población y Vivienda 2020</li>
-          <li>INEGI · Marco Geoestadístico (Entidad 31)</li>
+          <li>INEGI · Censo de Población y Vivienda 2020 (ITER)</li>
+          <li>INEGI · Marco Geoestadístico (106 municipios)</li>
+          <li>CONEVAL · Rezago Social Urbano por AGEB</li>
           <li data-i18n="footerLicense">Datos abiertos bajo licencia CC BY 4.0</li>
         </ul>
       </div>

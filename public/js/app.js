@@ -100,7 +100,30 @@ function renderAxesNav() {
   });
 }
 
+function updateHeroKpiStrip() {
+  const mun = getSelectedMunObj();
+  const pobEl = document.getElementById('hkpi-pob');
+  const vivEl = document.getElementById('hkpi-viv');
+  const escEl = document.getElementById('hkpi-esc');
+  const mayaEl = document.getElementById('hkpi-maya');
+  if (!pobEl) return;
+
+  if (mun) {
+    pobEl.textContent = Number(mun.POBTOT || 0).toLocaleString('es-MX');
+    vivEl.textContent = Number(mun.TVIVPARHAB || 0).toLocaleString('es-MX');
+    escEl.textContent = `${Number(mun.GRAPROES || 0).toFixed(1)} años`;
+    mayaEl.textContent = `${Number(mun.MAYA_PCT || 0).toFixed(1)}%`;
+  } else {
+    const meta = state.indicators?.meta || {};
+    pobEl.textContent = Number(meta.totalPoblacion || 2320898).toLocaleString('es-MX');
+    vivEl.textContent = Number(meta.totalViviendas || 658085).toLocaleString('es-MX');
+    escEl.textContent = '9.6 años';
+    mayaEl.textContent = '23.7%';
+  }
+}
+
 function renderActiveAxis() {
+  updateHeroKpiStrip();
   const axes = state.indicators.axes;
   const axisIdx = Math.max(
     0,
@@ -319,6 +342,7 @@ async function bootstrap() {
   state.downloadsModal = new DownloadsModal(state.catalog);
   state.territoryMap = new TerritoryMap({
     catalog: state.catalog,
+    indicators: state.indicators,
     onSelectMunicipalityForTemas: (cvegeo) => {
       state.selectedMunicipality = cvegeo;
       const sel = document.getElementById('municipality-select');
@@ -335,19 +359,26 @@ async function bootstrap() {
   renderAxesNav();
   renderActiveAxis();
 
-  // Scope selector
+  // Scope selector (works across both Las Claves and El Territorio!)
   const select = document.getElementById('municipality-select');
   const resetBtn = document.getElementById('scope-reset-btn');
   select.addEventListener('change', () => {
     state.selectedMunicipality = select.value;
     resetBtn.hidden = select.value === 'estatal';
     renderActiveAxis();
+    if (state.route === 'mapa' && state.territoryMap?.initialized) {
+      if (select.value === 'estatal') state.territoryMap.renderStateSummary();
+      else state.territoryMap.focusMunicipalityByCvegeo(select.value);
+    }
   });
   resetBtn.addEventListener('click', () => {
     state.selectedMunicipality = 'estatal';
     select.value = 'estatal';
     resetBtn.hidden = true;
     renderActiveAxis();
+    if (state.route === 'mapa' && state.territoryMap?.initialized) {
+      state.territoryMap.renderStateSummary();
+    }
   });
 
   // Navigation links
@@ -363,10 +394,13 @@ async function bootstrap() {
     navigateTo('temas');
   });
 
-  document.getElementById('open-picker-btn').addEventListener('click', () => {
+  document.getElementById('open-picker-btn')?.addEventListener('click', () => {
     state.downloadsModal.open('cards');
   });
-  document.getElementById('footer-open-dl').addEventListener('click', () => {
+  document.getElementById('header-open-dl')?.addEventListener('click', () => {
+    state.downloadsModal.open('cards');
+  });
+  document.getElementById('footer-open-dl')?.addEventListener('click', () => {
     state.downloadsModal.open('cards');
   });
 
